@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10131c">
+    <title>Murder Mystery — Lobby</title>
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <div>
+          <p class="eyebrow">MISTERI DIMULAI DI SINI</p>
+          <h1>Murder Mystery</h1>
+        </div>
+      </header>
+
+      <p id="notice" class="notice" role="status" aria-live="polite"></p>
+
+      <section id="home-screen" class="panel" aria-labelledby="home-title">
+        <p class="eyebrow">BUAT LOBBY BARU ATAU GABUNG</p>
+        <h2 id="home-title">Siap memecahkan misteri?</h2>
+        <p class="muted">Buat room bersama teman, lalu kumpulkan semua pemain di lobby.</p>
+
+        <label for="player-name">Nama pemain</label>
+        <input id="player-name" name="name" type="text" autocomplete="nickname"
+               placeholder="Masukkan nama">
+
+        <div class="home-actions">
+          <button id="create-room" class="button button-primary" type="button">Buat room</button>
+          <div class="join-form">
+            <label for="room-code">Kode room</label>
+            <div class="join-controls">
+              <input id="room-code" name="code" type="text" autocomplete="off"
+                     placeholder="ABCD" aria-label="Kode room">
+              <button id="join-room" class="button button-secondary" type="button">Gabung</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="lobby-screen" class="panel" aria-labelledby="lobby-title" hidden>
+        <div class="lobby-heading">
+          <div>
+            <p class="eyebrow">LOBBY PEMAIN</p>
+            <h2 id="lobby-title">Menunggu pemain</h2>
+          </div>
+          <div class="room-code-block">
+            <span class="muted">KODE ROOM</span>
+            <strong id="room-code-display" class="room-code"></strong>
+          </div>
+        </div>
+
+        <p id="lobby-help" class="muted"></p>
+        <ul id="player-list" class="player-list" aria-live="polite"></ul>
+
+        <div class="lobby-actions">
+          <button id="ready-button" class="button button-secondary" type="button"></button>
+          <button id="start-button" class="button button-primary" type="button" hidden>Mulai</button>
+          <button id="leave-button" class="button button-quiet" type="button">Keluar room</button>
+        </div>
+        <p class="footnote">Status pemain akan diperbarui otomatis untuk semua orang di room.</p>
+      </section>
+
+      <footer class="page-footer">Game sosial untuk dimainkan bersama teman.</footer>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>
