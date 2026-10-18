@@ -3,5 +3,34 @@ module.exports = Object.freeze({
   minPlayers: 3,
   maxPlayers: 6,
   roomCodeLength: 4,
-  playerNameMaxLength: 20
+  playerNameMaxLength: 20,
+  characterOptions: Object.freeze({
+    colors: Object.freeze([
+      Object.freeze({ id: "plum", label: "Ungu", value: "#a879d5" }),
+      Object.freeze({ id: "ocean", label: "Biru", value: "#5c9ed6" }),
+      Object.freeze({ id: "mint", label: "Mint", value: "#58b99a" }),
+      Object.freeze({ id: "sun", label: "Kuning", value: "#e5b84f" }),
+      Object.freeze({ id: "rose", label: "Merah muda", value: "#dc7892" }),
+      Object.freeze({ id: "coral", label: "Jingga", value: "#e78655" }),
+      Object.freeze({ id: "slate", label: "Abu-abu", value: "#8493a8" }),
+      Object.freeze({ id: "berry", label: "Merah", value: "#c45d69" })
+    ]),
+    eyes: Object.freeze([
+      Object.freeze({ id: "round", label: "Bulat" }),
+      Object.freeze({ id: "line", label: "Garis" }),
+      Object.freeze({ id: "angry", label: "Marah" }),
+      Object.freeze({ id: "surprised", label: "Kaget" })
+    ]),
+    accessories: Object.freeze([
+      Object.freeze({ id: "none", label: "Tidak ada" }),
+      Object.freeze({ id: "hat", label: "Topi" }),
+      Object.freeze({ id: "crown", label: "Mahkota" }),
+      Object.freeze({ id: "headband", label: "Bando" })
+    ])
+  }),
+  defaultCharacter: Object.freeze({
+    color: "plum",
+    eyes: "round",
+    accessory: "none"
+  })
 });

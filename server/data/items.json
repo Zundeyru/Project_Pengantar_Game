@@ -1,0 +1,8 @@
+[
+  { "id": "notebook", "name": "Buku catatan", "suspicious": false },
+  { "id": "umbrella", "name": "Payung", "suspicious": false },
+  { "id": "room-key", "name": "Kunci kamar", "suspicious": false },
+  { "id": "tea-glass", "name": "Gelas teh", "suspicious": false },
+  { "id": "rope", "name": "Tali tambang", "suspicious": true },
+  { "id": "stained-gloves", "name": "Sarung tangan bernoda", "suspicious": true }
+]

@@ -1,4 +1,15 @@
-export function renderLobby(room, socketId, actions) {
+import { createCharacterSvg } from "../character.js";
+
+export function show({ room, socketId, config, actions }) {
+  document.querySelector("#lobby-screen").hidden = false;
+  renderLobby(room, socketId, config, actions);
+}
+
+export function hide() {
+  document.querySelector("#lobby-screen").hidden = true;
+}
+
+export function renderLobby(room, socketId, config, actions) {
   const codeDisplay = document.querySelector("#room-code-display");
   const help = document.querySelector("#lobby-help");
   const playerList = document.querySelector("#player-list");
@@ -22,10 +33,14 @@ export function renderLobby(room, socketId, actions) {
     const row = document.createElement("li");
     row.className = "player-row";
 
+    const identity = document.createElement("div");
+    identity.className = "player-identity";
+    identity.append(createCharacterSvg(player.character, config?.characterOptions));
     const name = document.createElement("span");
     name.className = "player-name";
     name.textContent = player.name;
-    row.append(name);
+    identity.append(name);
+    row.append(identity);
 
     const tags = document.createElement("span");
     tags.className = "player-tags";
@@ -37,7 +52,7 @@ export function renderLobby(room, socketId, actions) {
     playerList.append(row);
   }
 
-  readyButton.hidden = isHost;
+  readyButton.hidden = false;
   readyButton.textContent = self?.ready ? "Batal Ready" : "Saya Ready";
   readyButton.onclick = () => actions.onReady(!self?.ready);
 

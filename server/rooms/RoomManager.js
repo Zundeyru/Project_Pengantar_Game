@@ -1,5 +1,5 @@
 const { randomInt } = require("node:crypto");
-const config = require("./config");
+const config = require("../config");
 
 const ROOM_CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ";
 const rooms = new Map();
@@ -27,6 +27,10 @@ function normalizeName(name) {
   return cleaned;
 }
 
+function isCharacterChoice(value, options) {
+  return typeof value === "string" && options.some((option) => option.id === value);
+}
+
 function publicRoom(room) {
   return {
     code: room.code,
@@ -35,7 +39,8 @@ function publicRoom(room) {
       id: player.id,
       name: player.name,
       ready: player.ready,
-      isHost: player.id === room.hostId
+      isHost: player.id === room.hostId,
+      character: { ...player.character }
     })),
     limits: {
       minPlayers: config.minPlayers,
@@ -86,7 +91,10 @@ function create(socketId, name) {
   const room = {
     code,
     hostId: socketId,
-    players: new Map([[socketId, { id: socketId, name: cleanedName, ready: true }]])
+    players: new Map([[
+      socketId,
+      { id: socketId, name: cleanedName, ready: true, character: { ...config.defaultCharacter } }
+    ]])
   };
   rooms.set(code, room);
   socketRooms.set(socketId, code);
@@ -114,11 +122,19 @@ function join(socketId, name, rawCode) {
   if (!room) {
     return { error: "Room tidak ditemukan." };
   }
+  if (room.started) {
+    return { error: "Game di room ini sudah dimulai." };
+  }
   if (room.players.size >= config.maxPlayers) {
     return { error: "Room sudah penuh." };
   }
 
-  room.players.set(socketId, { id: socketId, name: cleanedName, ready: false });
+  room.players.set(socketId, {
+    id: socketId,
+    name: cleanedName,
+    ready: false,
+    character: { ...config.defaultCharacter }
+  });
   socketRooms.set(socketId, code);
   return { room: publicRoom(room) };
 }
@@ -128,14 +144,48 @@ function setReady(socketId, ready) {
   if (!room) {
     return { error: "Kamu belum berada di room." };
   }
-  if (socketId === room.hostId) {
-    return { error: "Host tidak perlu mengubah status Ready." };
+  if (room.started) {
+    return { error: "Game di room ini sudah dimulai." };
   }
   if (typeof ready !== "boolean") {
     return { error: "Status Ready tidak valid." };
   }
 
   room.players.get(socketId).ready = ready;
+  return { code: room.code, state: publicRoom(room) };
+}
+
+function setCharacter(socketId, character) {
+  const room = getRoomForSocket(socketId);
+  if (!room) {
+    return { error: "Kamu belum berada di room." };
+  }
+  if (room.started) {
+    return { error: "Game di room ini sudah dimulai." };
+  }
+  if (!character || typeof character !== "object" || Array.isArray(character)) {
+    return { error: "Pilihan karakter tidak valid." };
+  }
+
+  const { colors, eyes, accessories } = config.characterOptions;
+  const characterKeys = Object.keys(character);
+  if (
+    characterKeys.length !== 3 ||
+    !characterKeys.includes("color") ||
+    !characterKeys.includes("eyes") ||
+    !characterKeys.includes("accessory") ||
+    !isCharacterChoice(character.color, colors) ||
+    !isCharacterChoice(character.eyes, eyes) ||
+    !isCharacterChoice(character.accessory, accessories)
+  ) {
+    return { error: "Pilihan karakter tidak valid." };
+  }
+
+  room.players.get(socketId).character = {
+    color: character.color,
+    eyes: character.eyes,
+    accessory: character.accessory
+  };
   return { code: room.code, state: publicRoom(room) };
 }
 
@@ -147,6 +197,9 @@ function start(socketId) {
   if (room.hostId !== socketId) {
     return { error: "Hanya host yang dapat memulai." };
   }
+  if (room.started) {
+    return { error: "Game di room ini sudah dimulai." };
+  }
   if (room.players.size < config.minPlayers) {
     return { error: `Dibutuhkan minimal ${config.minPlayers} pemain.` };
   }
@@ -154,10 +207,12 @@ function start(socketId) {
     return { error: "Semua pemain harus Ready sebelum mulai." };
   }
 
+  room.started = true;
   return {
     code: room.code,
-    message: "Syarat lobby terpenuhi. Fase permainan tersedia pada tahap berikutnya."
+    message: "Game dimulai.",
+    room: publicRoom(room)
   };
 }
 
-module.exports = { create, join, setReady, start, removePlayer };
+module.exports = { create, join, setReady, setCharacter, start, removePlayer };

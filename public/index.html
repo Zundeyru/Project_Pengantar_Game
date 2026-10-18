@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#10131c">
-    <title>Murder Mystery — Lobby</title>
+    <title>Murder Mystery</title>
     <link rel="stylesheet" href="/css/style.css">
   </head>
   <body>
     <main class="app-shell">
-      <header class="brand">
+      <header id="site-brand" class="brand">
         <span class="brand-mark" aria-hidden="true">✦</span>
         <div>
           <p class="eyebrow">MISTERI DIMULAI DI SINI</p>
@@ -19,10 +19,70 @@
 
       <p id="notice" class="notice" role="status" aria-live="polite"></p>
 
-      <section id="home-screen" class="panel" aria-labelledby="home-title">
-        <p class="eyebrow">BUAT LOBBY BARU ATAU GABUNG</p>
-        <h2 id="home-title">Siap memecahkan misteri?</h2>
-        <p class="muted">Buat room bersama teman, lalu kumpulkan semua pemain di lobby.</p>
+      <section id="start-screen" class="start-screen" aria-labelledby="start-title">
+        <p class="eyebrow">SEBUAH MISTERI MENUNGGU</p>
+        <h2 id="start-title" class="start-title">Murder<br>Mystery</h2>
+        <p class="start-prompt" aria-hidden="true">Press any key to start</p>
+        <span class="sr-only">Tekan tombol apa saja atau sentuh layar untuk mulai.</span>
+      </section>
+
+      <section id="menu-screen" class="panel menu-screen" aria-labelledby="menu-title" hidden>
+        <p class="eyebrow">SELAMAT DATANG KEMBALI</p>
+        <h2 id="menu-title">Menu utama</h2>
+        <p class="muted">Pilih langkah berikutnya untuk memulai misteri.</p>
+        <nav id="main-menu" class="main-menu" aria-label="Menu utama">
+          <button class="menu-option is-selected" type="button" data-menu-action="play"
+                  aria-current="true">Play</button>
+          <button class="menu-option" type="button" data-menu-action="customize"
+                  aria-current="false">Kustomisasi karakter</button>
+          <button class="menu-option" type="button" data-menu-action="settings"
+                  aria-current="false">Pengaturan</button>
+        </nav>
+        <p class="footnote">Gunakan panah atas/bawah lalu Enter, atau pilih dengan mouse.</p>
+      </section>
+
+      <section id="placeholder-screen" class="panel placeholder-screen"
+               aria-labelledby="placeholder-title" hidden>
+        <p class="eyebrow">SEGERA HADIR</p>
+        <h2 id="placeholder-title"></h2>
+        <p id="placeholder-message" class="muted"></p>
+        <button id="placeholder-back" class="button button-secondary" type="button">Kembali</button>
+      </section>
+
+      <section id="customize-screen" class="panel" aria-labelledby="customize-title" hidden>
+        <p class="eyebrow">PROFIL KARAKTER</p>
+        <h2 id="customize-title">Kustomisasi karakter</h2>
+        <p id="customize-help" class="muted">Memuat pilihan karakter...</p>
+        <section id="profile-customizer" class="customizer" aria-label="Editor karakter">
+          <div class="customizer-preview">
+            <div class="character-preview"></div>
+            <div>
+              <h3>Pratinjau</h3>
+              <p class="muted">Karakter ini akan dipakai di lobby.</p>
+            </div>
+          </div>
+          <fieldset class="color-picker">
+            <legend>Warna</legend>
+            <div class="color-options"></div>
+          </fieldset>
+          <div class="character-selects">
+            <label>Mata
+              <select class="character-eyes"></select>
+            </label>
+            <label>Aksesori kepala
+              <select class="character-accessory"></select>
+            </label>
+          </div>
+        </section>
+        <button id="customize-back" class="button button-secondary back-button" type="button">
+          Kembali
+        </button>
+      </section>
+
+      <section id="home-screen" class="panel" aria-labelledby="home-title" hidden>
+        <p class="eyebrow">MAIN DENGAN PEMAIN</p>
+        <h2 id="home-title">Buat lobby atau gabung</h2>
+        <p class="muted">Buat room bersama teman atau masukkan kode room mereka.</p>
 
         <label for="player-name">Nama pemain</label>
         <input id="player-name" name="name" type="text" autocomplete="nickname"
@@ -39,6 +99,9 @@
             </div>
           </div>
         </div>
+        <button id="online-back" class="button button-quiet back-button" type="button">
+          Kembali
+        </button>
       </section>
 
       <section id="lobby-screen" class="panel" aria-labelledby="lobby-title" hidden>
@@ -59,9 +122,26 @@
         <div class="lobby-actions">
           <button id="ready-button" class="button button-secondary" type="button"></button>
           <button id="start-button" class="button button-primary" type="button" hidden>Mulai</button>
-          <button id="leave-button" class="button button-quiet" type="button">Keluar room</button>
+          <button id="leave-button" class="button button-quiet" type="button">Keluar</button>
         </div>
         <p class="footnote">Status pemain akan diperbarui otomatis untuk semua orang di room.</p>
+      </section>
+
+      <section id="game-screen" class="panel game-screen" aria-labelledby="game-title" hidden>
+        <p class="eyebrow">PERMAINAN DIMULAI</p>
+        <h2 id="game-title">Rahasia kamu</h2>
+        <p class="muted">Jangan tunjukkan kartu ini kepada pemain lain.</p>
+
+        <section class="secret-card" aria-label="Rahasia kamu">
+          <p class="eyebrow">PERAN</p>
+          <strong id="secret-role">Menyiapkan rahasia...</strong>
+          <p class="eyebrow">BARANG YANG KAMU PEGANG</p>
+          <strong id="secret-item">Menyiapkan rahasia...</strong>
+        </section>
+
+        <h3>Pemain dalam game</h3>
+        <ul id="game-player-list" class="player-list"></ul>
+        <p class="footnote">Clue dan diskusi akan tersedia pada tahap berikutnya.</p>
       </section>
 
       <footer class="page-footer">Game sosial untuk dimainkan bersama teman.</footer>
