@@ -1,0 +1,681 @@
+{
+ "tinggi": 1080,
+ "garisLantai": 880,
+ "garisKaki": 920,
+ "map": [
+  {
+   "id": "taman",
+   "lokasi": "Taman Kota",
+   "nama": "Taman Kota",
+   "lebar": 4200,
+   "batas": [
+    120,
+    4080
+   ],
+   "muncul": 1700,
+   "teleport": true,
+   "tkp": {
+    "nama": "Dekat air mancur",
+    "x": 2520
+   },
+   "pintu": [],
+   "saksi": [
+    {
+     "nama": "Pejalan kaki",
+     "x": 1000
+    }
+   ],
+   "petunjuk": [
+    {
+     "nama": "Bangku taman",
+     "x": 1220
+    },
+    {
+     "nama": "Semak",
+     "x": 3130
+    },
+    {
+     "nama": "Tempat sampah",
+     "x": 2890
+    }
+   ]
+  },
+  {
+   "id": "pertokoan",
+   "lokasi": "Jalan Utama",
+   "nama": "Jalan Utama dan Pertokoan",
+   "lebar": 4700,
+   "batas": [
+    120,
+    4580
+   ],
+   "muncul": 2350,
+   "teleport": true,
+   "tkp": {
+    "nama": "Depan toko bunga",
+    "x": 2540
+   },
+   "pintu": [],
+   "saksi": [
+    {
+     "nama": "Penjaga toko",
+     "x": 1010
+    },
+    {
+     "nama": "Pedagang bunga",
+     "x": 2020
+    },
+    {
+     "nama": "Penjaga toko buku",
+     "x": 3420
+    },
+    {
+     "nama": "Pejalan kaki",
+     "x": 2900
+    }
+   ],
+   "petunjuk": [
+    {
+     "nama": "Kotak pos",
+     "x": 1130
+    },
+    {
+     "nama": "Rak buku",
+     "x": 3700
+    },
+    {
+     "nama": "Kulkas kelontong",
+     "x": 580
+    }
+   ]
+  },
+  {
+   "id": "kafe",
+   "lokasi": "Kafe",
+   "nama": "Kafe",
+   "lebar": 3820,
+   "batas": [
+    120,
+    3700
+   ],
+   "muncul": 900,
+   "teleport": true,
+   "tkp": {
+    "nama": "Dapur kafe",
+    "x": 3300
+   },
+   "pintu": [
+    {
+     "nama": "Keluar",
+     "x": 330,
+     "ke": "kafe-depan"
+    },
+    {
+     "nama": "Ke gang",
+     "x": 3510,
+     "ke": "gang"
+    }
+   ],
+   "saksi": [
+    {
+     "nama": "Pegawai kafe",
+     "x": 1700
+    },
+    {
+     "nama": "Pengunjung",
+     "x": 1130
+    }
+   ],
+   "petunjuk": [
+    {
+     "nama": "Meja kasir",
+     "x": 1500
+    },
+    {
+     "nama": "Rak kopi",
+     "x": 2420
+    },
+    {
+     "nama": "Kulkas dapur",
+     "x": 2790
+    }
+   ]
+  },
+  {
+   "id": "kafe-depan",
+   "lokasi": "Kafe",
+   "nama": "Jalan depan kafe",
+   "lebar": 3300,
+   "batas": [
+    120,
+    3180
+   ],
+   "muncul": 1300,
+   "teleport": true,
+   "tkp": {
+    "nama": "Meja luar kafe",
+    "x": 2250
+   },
+   "pintu": [
+    {
+     "nama": "Masuk kafe",
+     "x": 1650,
+     "ke": "kafe"
+    }
+   ],
+   "saksi": [
+    {
+     "nama": "Pejalan kaki",
+     "x": 1020
+    }
+   ],
+   "petunjuk": [
+    {
+     "nama": "Meja luar",
+     "x": 2130
+    },
+    {
+     "nama": "Gerobak kardus",
+     "x": 700
+    }
+   ]
+  },
+  {
+   "id": "kantor",
+   "lokasi": "Gedung Kantor",
+   "nama": "Gedung Kantor",
+   "lebar": 4400,
+   "batas": [
+    120,
+    4280
+   ],
+   "muncul": 900,
+   "teleport": true,
+   "tkp": {
+    "nama": "Ruang arsip",
+    "x": 3830
+   },
+   "pintu": [
+    {
+     "nama": "Keluar",
+     "x": 310,
+     "ke": "kantor-depan"
+    }
+   ],
+   "saksi": [
+    {
+     "nama": "Resepsionis",
+     "x": 900
+    },
+    {
+     "nama": "Koordinator Kasus",
+     "x": 1980
+    }
+   ],
+   "petunjuk": [
+    {
+     "nama": "Meja resepsionis",
+     "x": 1000
+    },
+    {
+     "nama": "Meja kerja",
+     "x": 2720
+    },
+    {
+     "nama": "Lemari arsip",
+     "x": 3640
+    }
+   ]
+  },
+  {
+   "id": "kantor-depan",
+   "lokasi": "Gedung Kantor",
+   "nama": "Jalan depan gedung kantor",
+   "lebar": 3700,
+   "batas": [
+    120,
+    3580
+   ],
+   "muncul": 1500,
+   "teleport": true,
+   "tkp": {
+    "nama": "Samping mobil",
+    "x": 2700
+   },
+   "pintu": [
+    {
+     "nama": "Masuk kantor",
+     "x": 1850,
+     "ke": "kantor"
+    }
+   ],
+   "saksi": [
+    {
+     "nama": "Satpam",
+     "x": 1500
+    }
+   ],
+   "petunjuk": [
+    {
+     "nama": "Mobil parkir",
+     "x": 2520
+    },
+    {
+     "nama": "Pagar rel",
+     "x": 520
+    }
+   ]
+  },
+  {
+   "id": "apartemen",
+   "lokasi": "Apartemen",
+   "nama": "Apartemen",
+   "lebar": 4200,
+   "batas": [
+    120,
+    4080
+   ],
+   "muncul": 800,
+   "teleport": true,
+   "tkp": {
+    "nama": "Kamar 04",
+    "x": 3000
+   },
+   "pintu": [
+    {
+     "nama": "Keluar",
+     "x": 320,
+     "ke": "apartemen-depan"
+    }
+   ],
+   "saksi": [
+    {
+     "nama": "Penghuni apartemen",
+     "x": 2300
+    }
+   ],
+   "petunjuk": [
+    {
+     "nama": "Kotak surat",
+     "x": 640
+    },
+    {
+     "nama": "Lemari kamar 02",
+     "x": 1960
+    },
+    {
+     "nama": "Kardus lorong",
+     "x": 3640
+    }
+   ]
+  },
+  {
+   "id": "apartemen-depan",
+   "lokasi": "Apartemen",
+   "nama": "Jalan depan apartemen",
+   "lebar": 3700,
+   "batas": [
+    120,
+    3580
+   ],
+   "muncul": 1300,
+   "teleport": true,
+   "tkp": {
+    "nama": "Halaman apartemen",
+    "x": 2350
+   },
+   "pintu": [
+    {
+     "nama": "Masuk apartemen",
+     "x": 1810,
+     "ke": "apartemen"
+    }
+   ],
+   "saksi": [
+    {
+     "nama": "Penghuni apartemen",
+     "x": 2200
+    }
+   ],
+   "petunjuk": [
+    {
+     "nama": "Semak halaman",
+     "x": 1280
+    },
+    {
+     "nama": "Kantong sampah",
+     "x": 760
+    }
+   ]
+  },
+  {
+   "id": "gang",
+   "lokasi": "Gang Belakang",
+   "nama": "Gang Belakang",
+   "lebar": 3900,
+   "batas": [
+    120,
+    3780
+   ],
+   "muncul": 1900,
+   "teleport": true,
+   "tkp": {
+    "nama": "Di antara kardus",
+    "x": 1420
+   },
+   "pintu": [
+    {
+     "nama": "Dapur kafe",
+     "x": 2560,
+     "ke": "kafe"
+    }
+   ],
+   "saksi": [
+    {
+     "nama": "Pemulung",
+     "x": 2900
+    }
+   ],
+   "petunjuk": [
+    {
+     "nama": "Kontainer sampah",
+     "x": 990
+    },
+    {
+     "nama": "Tumpukan kardus",
+     "x": 3080
+    },
+    {
+     "nama": "Pipa bocor",
+     "x": 2100
+    }
+   ]
+  },
+  {
+   "id": "rs",
+   "lokasi": "Rumah Sakit",
+   "nama": "Rumah Sakit",
+   "lebar": 4740,
+   "batas": [
+    120,
+    4620
+   ],
+   "muncul": 900,
+   "teleport": true,
+   "tkp": {
+    "nama": "Ruang obat",
+    "x": 2790
+   },
+   "pintu": [
+    {
+     "nama": "Keluar",
+     "x": 320,
+     "ke": "rs-depan"
+    }
+   ],
+   "saksi": [
+    {
+     "nama": "Perawat",
+     "x": 960
+    },
+    {
+     "nama": "Dokter",
+     "x": 2270
+    }
+   ],
+   "petunjuk": [
+    {
+     "nama": "Meja pendaftaran",
+     "x": 1000
+    },
+    {
+     "nama": "Lemari obat",
+     "x": 3020
+    },
+    {
+     "nama": "Laci kamar mayat",
+     "x": 3740
+    }
+   ]
+  },
+  {
+   "id": "rs-depan",
+   "lokasi": "Rumah Sakit",
+   "nama": "Jalan depan rumah sakit",
+   "lebar": 3800,
+   "batas": [
+    120,
+    3680
+   ],
+   "muncul": 1300,
+   "teleport": true,
+   "tkp": {
+    "nama": "Samping ambulans",
+    "x": 2550
+   },
+   "pintu": [
+    {
+     "nama": "Masuk rumah sakit",
+     "x": 1900,
+     "ke": "rs"
+    }
+   ],
+   "saksi": [
+    {
+     "nama": "Perawat",
+     "x": 1560
+    }
+   ],
+   "petunjuk": [
+    {
+     "nama": "Ambulans",
+     "x": 2300
+    },
+    {
+     "nama": "Bangku depan",
+     "x": 1330
+    }
+   ]
+  },
+  {
+   "id": "polisi",
+   "lokasi": "Kantor Polisi",
+   "nama": "Kantor Polisi",
+   "lebar": 4400,
+   "batas": [
+    120,
+    4280
+   ],
+   "muncul": 800,
+   "teleport": true,
+   "tkp": {
+    "nama": "Ruang interogasi",
+    "x": 2050
+   },
+   "pintu": [
+    {
+     "nama": "Keluar",
+     "x": 320,
+     "ke": "polisi-depan"
+    }
+   ],
+   "saksi": [
+    {
+     "nama": "Petugas polisi",
+     "x": 1240
+    }
+   ],
+   "petunjuk": [
+    {
+     "nama": "Papan kasus",
+     "x": 1010
+    },
+    {
+     "nama": "Lemari berkas",
+     "x": 2620
+    },
+    {
+     "nama": "Sel kosong",
+     "x": 3600
+    }
+   ]
+  },
+  {
+   "id": "polisi-depan",
+   "lokasi": "Kantor Polisi",
+   "nama": "Jalan depan kantor polisi",
+   "lebar": 3700,
+   "batas": [
+    120,
+    3580
+   ],
+   "muncul": 1300,
+   "teleport": true,
+   "tkp": {
+    "nama": "Samping mobil patroli",
+    "x": 2600
+   },
+   "pintu": [
+    {
+     "nama": "Masuk kantor polisi",
+     "x": 1850,
+     "ke": "polisi"
+    }
+   ],
+   "saksi": [
+    {
+     "nama": "Petugas polisi",
+     "x": 1500
+    }
+   ],
+   "petunjuk": [
+    {
+     "nama": "Mobil patroli",
+     "x": 2350
+    },
+    {
+     "nama": "Pagar taman",
+     "x": 560
+    }
+   ]
+  },
+  {
+   "id": "stasiun",
+   "lokasi": "Stasiun Kereta",
+   "nama": "Peron stasiun",
+   "lebar": 4400,
+   "batas": [
+    120,
+    4280
+   ],
+   "muncul": 1300,
+   "teleport": true,
+   "tkp": {
+    "nama": "Peron",
+    "x": 2900
+   },
+   "pintu": [
+    {
+     "nama": "Keluar",
+     "x": 330,
+     "ke": "stasiun-depan"
+    }
+   ],
+   "saksi": [
+    {
+     "nama": "Petugas stasiun",
+     "x": 1330
+    },
+    {
+     "nama": "Penumpang",
+     "x": 2560
+    }
+   ],
+   "petunjuk": [
+    {
+     "nama": "Koper tertinggal",
+     "x": 2280
+    },
+    {
+     "nama": "Loket tiket",
+     "x": 900
+    },
+    {
+     "nama": "Troli barang",
+     "x": 3660
+    }
+   ]
+  },
+  {
+   "id": "stasiun-depan",
+   "lokasi": "Stasiun Kereta",
+   "nama": "Jalan depan stasiun",
+   "lebar": 3600,
+   "batas": [
+    120,
+    3480
+   ],
+   "muncul": 1200,
+   "teleport": true,
+   "tkp": {
+    "nama": "Depan gerbang",
+    "x": 2420
+   },
+   "pintu": [
+    {
+     "nama": "Masuk stasiun",
+     "x": 1800,
+     "ke": "stasiun"
+    }
+   ],
+   "saksi": [
+    {
+     "nama": "Penumpang",
+     "x": 2160
+    }
+   ],
+   "petunjuk": [
+    {
+     "nama": "Papan peta",
+     "x": 1330
+    },
+    {
+     "nama": "Lorong gang",
+     "x": 860
+    }
+   ]
+  },
+  {
+   "id": "lobi",
+   "lokasi": "Lobi",
+   "nama": "Lobi NSIU",
+   "lebar": 3000,
+   "batas": [
+    120,
+    2880
+   ],
+   "muncul": 1500,
+   "teleport": false,
+   "tkp": null,
+   "pintu": [],
+   "saksi": [],
+   "petunjuk": []
+  },
+  {
+   "id": "sidang",
+   "lokasi": "Ruang Sidang",
+   "nama": "Ruang sidang (diskusi dan voting)",
+   "lebar": 3000,
+   "batas": [
+    120,
+    2880
+   ],
+   "muncul": 700,
+   "teleport": false,
+   "tkp": null,
+   "pintu": [],
+   "saksi": [],
+   "petunjuk": []
+  }
+ ]
+}

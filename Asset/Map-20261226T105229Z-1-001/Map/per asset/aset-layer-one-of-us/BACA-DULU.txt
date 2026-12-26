@@ -1,0 +1,38 @@
+ASET MAP ONE OF US, DIPISAH PER LAYER
+
+Folder siang dan malam isinya sama susunannya:
+  layer-1-langit               langit, awan, matahari atau bulan
+  layer-2-bangunan-latar       siluet kota di kejauhan (-1-jauh di belakang -2-dekat)
+  layer-3-tembok-dan-lantai    dinding, sekat, rangka gedung, pagar, trotoar, lantai
+  layer-4-dekorasi-belakang    benda di belakang bangunan, seperti kereta dan pohon
+  layer-5-bangunan             gedung, pintu, jendela, etalase, tangga, gerbang
+  layer-6-dekorasi             perabot, lampu, tanaman, kendaraan, papan nama
+  layer-7-npc                  karakter NPC
+  layer-8-cahaya               pendar lampu (hanya di folder malam)
+
+Isi tiap layer:
+  per-map   satu gambar per map, seukuran map penuh. Tumpuk semuanya di posisi 0,0
+            dari layer 1 (paling belakang) sampai layer 8 (paling depan).
+  satuan    aset satu per satu, latar transparan. Tidak ada di layer 1, 2, dan 8.
+Kalau sebuah map tidak punya file di suatu layer, layer itu memang kosong di map tersebut.
+
+Layer 8: pakai mode Additive (di Photoshop atau Figma: Linear Dodge / Plus Lighter).
+Karakter pemain diletakkan di atas layer 7 dan di bawah layer 8.
+
+NPC (layer-7-npc/satuan/<nama>):
+  diam.png             satu pose, 512 x 512
+  animasi-diam.png     8 frame berjajar, tiap frame 512 x 512
+  animasi-jalan.png    8 frame berjajar, tiap frame 512 x 512
+  Semua menghadap kanan. Untuk menghadap kiri, balik gambarnya secara horizontal.
+  Di map, NPC tampil dengan ukuran 440 x 440.
+
+Jendela ruangan: kacanya tembus pandang. Tembok di folder per-map sudah dilubangi,
+sedangkan tembok di folder satuan masih utuh.
+
+Versi malam di folder satuan memakai warna malam yang rata. Gambar per-map malam
+memakai cahaya lampu sesuai letaknya, jadi warnanya bisa sedikit berbeda.
+
+susunan-map.json: daftar setiap aset di setiap map beserta posisi x dan y
+(sudut kiri atas gambar, dalam piksel). Tinggi semua map 1080 px.
+hanyaSaatTKP = garis polisi, hanya dipasang saat map itu menjadi TKP.
+terpotongDiBawahY = NPC yang berdiri di belakang meja, bagian bawahnya disembunyikan.

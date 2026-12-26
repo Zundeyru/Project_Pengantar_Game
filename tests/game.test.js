@@ -43,7 +43,7 @@ test("setiap pemain mendapat satu rahasia, hanya satu impostor, dan dua barang m
     assert.equal(suspiciousSecrets.length, 2);
     assert.ok(suspiciousItems.has(impostor.item));
     assert.equal(
-      suspiciousSecrets.filter((secret) => secret.role === "citizen").length,
+      suspiciousSecrets.filter((secret) => secret.role === "investigator").length,
       1
     );
 

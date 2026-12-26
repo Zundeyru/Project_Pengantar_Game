@@ -1,0 +1,9 @@
+UI One Of Us
+layar/    15 layar jadi, 1920 x 1080, ditambah 00-alur-layar.png
+elemen/   potongan UI untuk dipasang di game
+  logo, tombol, papan-menu, ikon, ikon-putih, panel, kendali : PNG transparan, ukuran asli di layar 1920 x 1080
+  latar : gambar latar tanpa tombol, 1920 x 1080
+Tombol "kosong" tidak berisi teks, jadi tulisannya bisa diganti lewat kode.
+Status tombol: normal, sorot (kursor di atasnya), tekan, mati (belum bisa dipakai).
+font/     Lilita One untuk judul dan tombol, Rubik 500 dan 700 untuk teks. Keduanya gratis (lisensi OFL).
+Warna     garis #2B2233, kuning #F7CB45, merah #E8604A, toska #3FB3A6, kertas #FBF7F0, malam #2A2548
