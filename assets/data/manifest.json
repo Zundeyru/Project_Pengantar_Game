@@ -1,0 +1,3045 @@
+{
+ "catatan": "Path relatif terhadap folder assets. Muat hanya map dan suasana yang sedang dipakai.",
+ "map": {
+  "taman": {
+   "siang": {
+    "byte": 222214,
+    "npc": [
+     "pejalan-kaki"
+    ],
+    "file": [
+     {
+      "file": "map/bersama/siang/langit-4200.webp",
+      "byte": 14968,
+      "lebar": 2642,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/siang/latar-jauh-4200.webp",
+      "byte": 3220,
+      "lebar": 2888,
+      "tinggi": 961
+     },
+     {
+      "file": "map/taman/siang/latar-sedang.webp",
+      "byte": 8902,
+      "lebar": 3380,
+      "tinggi": 724
+     },
+     {
+      "file": "map/taman/siang/utama.webp",
+      "byte": 167336,
+      "lebar": 4200,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/siang/garis-polisi.webp",
+      "byte": 10456,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/siang/dekat-semak.webp",
+      "byte": 9050,
+      "lebar": 394,
+      "tinggi": 277
+     },
+     {
+      "file": "map/bersama/siang/dekat-lampu-jalan.webp",
+      "byte": 8282,
+      "lebar": 198,
+      "tinggi": 1106
+     }
+    ]
+   },
+   "malam": {
+    "byte": 281852,
+    "npc": [
+     "pejalan-kaki"
+    ],
+    "file": [
+     {
+      "file": "map/bersama/malam/langit-4200.webp",
+      "byte": 9112,
+      "lebar": 2642,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/malam/latar-jauh-4200.webp",
+      "byte": 3340,
+      "lebar": 2888,
+      "tinggi": 961
+     },
+     {
+      "file": "map/taman/malam/latar-sedang.webp",
+      "byte": 10618,
+      "lebar": 3380,
+      "tinggi": 724
+     },
+     {
+      "file": "map/taman/malam/utama.webp",
+      "byte": 181134,
+      "lebar": 4200,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/malam/garis-polisi.webp",
+      "byte": 9594,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/malam/dekat-semak.webp",
+      "byte": 10198,
+      "lebar": 394,
+      "tinggi": 277
+     },
+     {
+      "file": "map/bersama/malam/dekat-lampu-jalan.webp",
+      "byte": 10488,
+      "lebar": 198,
+      "tinggi": 1106
+     },
+     {
+      "file": "map/taman/malam/cahaya.webp",
+      "byte": 47368,
+      "lebar": 2100,
+      "tinggi": 265
+     }
+    ]
+   }
+  },
+  "pertokoan": {
+   "siang": {
+    "byte": 241718,
+    "npc": [
+     "penjaga-toko",
+     "pedagang-bunga",
+     "penjaga-toko-buku",
+     "pejalan-kaki"
+    ],
+    "file": [
+     {
+      "file": "map/pertokoan/siang/langit.webp",
+      "byte": 14662,
+      "lebar": 2667,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/pertokoan/siang/latar-jauh.webp",
+      "byte": 3396,
+      "lebar": 2988,
+      "tinggi": 1020
+     },
+     {
+      "file": "map/pertokoan/siang/latar-sedang.webp",
+      "byte": 2756,
+      "lebar": 3630,
+      "tinggi": 860
+     },
+     {
+      "file": "map/pertokoan/siang/utama.webp",
+      "byte": 180350,
+      "lebar": 4700,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/pertokoan/siang/depan-rak.webp",
+      "byte": 2164,
+      "lebar": 224,
+      "tinggi": 216
+     },
+     {
+      "file": "map/bersama/siang/garis-polisi.webp",
+      "byte": 10456,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/siang/dekat-semak.webp",
+      "byte": 9050,
+      "lebar": 394,
+      "tinggi": 277
+     },
+     {
+      "file": "map/bersama/siang/dekat-lampu-jalan.webp",
+      "byte": 8282,
+      "lebar": 198,
+      "tinggi": 1106
+     },
+     {
+      "file": "map/bersama/siang/dekat-tanaman-pot.webp",
+      "byte": 10602,
+      "lebar": 227,
+      "tinggi": 427
+     }
+    ]
+   },
+   "malam": {
+    "byte": 390554,
+    "npc": [
+     "penjaga-toko",
+     "pedagang-bunga",
+     "penjaga-toko-buku",
+     "pejalan-kaki"
+    ],
+    "file": [
+     {
+      "file": "map/pertokoan/malam/langit.webp",
+      "byte": 9144,
+      "lebar": 2667,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/pertokoan/malam/latar-jauh.webp",
+      "byte": 3516,
+      "lebar": 2988,
+      "tinggi": 1020
+     },
+     {
+      "file": "map/pertokoan/malam/latar-sedang.webp",
+      "byte": 2802,
+      "lebar": 3630,
+      "tinggi": 860
+     },
+     {
+      "file": "map/pertokoan/malam/utama.webp",
+      "byte": 205604,
+      "lebar": 4700,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/pertokoan/malam/depan-rak.webp",
+      "byte": 3578,
+      "lebar": 224,
+      "tinggi": 216
+     },
+     {
+      "file": "map/bersama/malam/garis-polisi.webp",
+      "byte": 9594,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/malam/dekat-semak.webp",
+      "byte": 10198,
+      "lebar": 394,
+      "tinggi": 277
+     },
+     {
+      "file": "map/bersama/malam/dekat-lampu-jalan.webp",
+      "byte": 10488,
+      "lebar": 198,
+      "tinggi": 1106
+     },
+     {
+      "file": "map/bersama/malam/dekat-tanaman-pot.webp",
+      "byte": 12268,
+      "lebar": 227,
+      "tinggi": 427
+     },
+     {
+      "file": "map/pertokoan/malam/cahaya.webp",
+      "byte": 123362,
+      "lebar": 2350,
+      "tinggi": 404
+     }
+    ]
+   }
+  },
+  "kafe": {
+   "siang": {
+    "byte": 148420,
+    "npc": [
+     "pegawai-kafe",
+     "pengunjung"
+    ],
+    "file": [
+     {
+      "file": "map/kafe/siang/langit.webp",
+      "byte": 14432,
+      "lebar": 2623,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/kafe/siang/latar-jauh.webp",
+      "byte": 3118,
+      "lebar": 2812,
+      "tinggi": 961
+     },
+     {
+      "file": "map/kafe/siang/utama.webp",
+      "byte": 92940,
+      "lebar": 3820,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/kafe/siang/depan-meja-konter.webp",
+      "byte": 5428,
+      "lebar": 654,
+      "tinggi": 351
+     },
+     {
+      "file": "map/kafe/siang/depan-etalase.webp",
+      "byte": 3648,
+      "lebar": 344,
+      "tinggi": 242
+     },
+     {
+      "file": "map/kafe/siang/depan-meja-bundar.webp",
+      "byte": 2572,
+      "lebar": 166,
+      "tinggi": 225
+     },
+     {
+      "file": "map/kafe/siang/depan-meja-bundar-kanan.webp",
+      "byte": 2572,
+      "lebar": 166,
+      "tinggi": 225
+     },
+     {
+      "file": "map/kafe/siang/depan-meja-konter-2.webp",
+      "byte": 2652,
+      "lebar": 254,
+      "tinggi": 256
+     },
+     {
+      "file": "map/bersama/siang/garis-polisi.webp",
+      "byte": 10456,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/siang/dekat-tanaman-pot.webp",
+      "byte": 10602,
+      "lebar": 227,
+      "tinggi": 427
+     }
+    ]
+   },
+   "malam": {
+    "byte": 196322,
+    "npc": [
+     "pegawai-kafe",
+     "pengunjung"
+    ],
+    "file": [
+     {
+      "file": "map/kafe/malam/langit.webp",
+      "byte": 9090,
+      "lebar": 2623,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/kafe/malam/latar-jauh.webp",
+      "byte": 3244,
+      "lebar": 2812,
+      "tinggi": 961
+     },
+     {
+      "file": "map/kafe/malam/utama.webp",
+      "byte": 97778,
+      "lebar": 3820,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/kafe/malam/depan-meja-konter.webp",
+      "byte": 8900,
+      "lebar": 654,
+      "tinggi": 351
+     },
+     {
+      "file": "map/kafe/malam/depan-etalase.webp",
+      "byte": 3640,
+      "lebar": 344,
+      "tinggi": 242
+     },
+     {
+      "file": "map/kafe/malam/depan-meja-bundar.webp",
+      "byte": 2696,
+      "lebar": 166,
+      "tinggi": 225
+     },
+     {
+      "file": "map/kafe/malam/depan-meja-bundar-kanan.webp",
+      "byte": 3224,
+      "lebar": 166,
+      "tinggi": 225
+     },
+     {
+      "file": "map/kafe/malam/depan-meja-konter-2.webp",
+      "byte": 3644,
+      "lebar": 254,
+      "tinggi": 256
+     },
+     {
+      "file": "map/bersama/malam/garis-polisi.webp",
+      "byte": 9594,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/malam/dekat-tanaman-pot.webp",
+      "byte": 12268,
+      "lebar": 227,
+      "tinggi": 427
+     },
+     {
+      "file": "map/kafe/malam/cahaya.webp",
+      "byte": 42244,
+      "lebar": 1910,
+      "tinggi": 432
+     }
+    ]
+   }
+  },
+  "kafe-depan": {
+   "siang": {
+    "byte": 148438,
+    "npc": [
+     "pejalan-kaki-2"
+    ],
+    "file": [
+     {
+      "file": "map/kafe-depan/siang/langit.webp",
+      "byte": 14326,
+      "lebar": 2597,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/kafe-depan/siang/latar-jauh.webp",
+      "byte": 3032,
+      "lebar": 2708,
+      "tinggi": 961
+     },
+     {
+      "file": "map/kafe-depan/siang/latar-sedang.webp",
+      "byte": 2374,
+      "lebar": 2930,
+      "tinggi": 860
+     },
+     {
+      "file": "map/kafe-depan/siang/utama.webp",
+      "byte": 90316,
+      "lebar": 3300,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/siang/garis-polisi.webp",
+      "byte": 10456,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/siang/dekat-semak.webp",
+      "byte": 9050,
+      "lebar": 394,
+      "tinggi": 277
+     },
+     {
+      "file": "map/bersama/siang/dekat-lampu-jalan.webp",
+      "byte": 8282,
+      "lebar": 198,
+      "tinggi": 1106
+     },
+     {
+      "file": "map/bersama/siang/dekat-tanaman-pot.webp",
+      "byte": 10602,
+      "lebar": 227,
+      "tinggi": 427
+     }
+    ]
+   },
+   "malam": {
+    "byte": 228812,
+    "npc": [
+     "pejalan-kaki-2"
+    ],
+    "file": [
+     {
+      "file": "map/kafe-depan/malam/langit.webp",
+      "byte": 9144,
+      "lebar": 2597,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/kafe-depan/malam/latar-jauh.webp",
+      "byte": 3136,
+      "lebar": 2708,
+      "tinggi": 961
+     },
+     {
+      "file": "map/kafe-depan/malam/latar-sedang.webp",
+      "byte": 2400,
+      "lebar": 2930,
+      "tinggi": 860
+     },
+     {
+      "file": "map/kafe-depan/malam/utama.webp",
+      "byte": 116612,
+      "lebar": 3300,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/malam/garis-polisi.webp",
+      "byte": 9594,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/malam/dekat-semak.webp",
+      "byte": 10198,
+      "lebar": 394,
+      "tinggi": 277
+     },
+     {
+      "file": "map/bersama/malam/dekat-lampu-jalan.webp",
+      "byte": 10488,
+      "lebar": 198,
+      "tinggi": 1106
+     },
+     {
+      "file": "map/bersama/malam/dekat-tanaman-pot.webp",
+      "byte": 12268,
+      "lebar": 227,
+      "tinggi": 427
+     },
+     {
+      "file": "map/kafe-depan/malam/cahaya.webp",
+      "byte": 54972,
+      "lebar": 1650,
+      "tinggi": 406
+     }
+    ]
+   }
+  },
+  "kantor": {
+   "siang": {
+    "byte": 128720,
+    "npc": [
+     "resepsionis",
+     "koordinator-kasus"
+    ],
+    "file": [
+     {
+      "file": "map/bersama/siang/langit-4400.webp",
+      "byte": 14994,
+      "lebar": 2652,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/siang/latar-jauh-4400.webp",
+      "byte": 3252,
+      "lebar": 2928,
+      "tinggi": 961
+     },
+     {
+      "file": "map/kantor/siang/utama.webp",
+      "byte": 81086,
+      "lebar": 4400,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/kantor/siang/depan-meja-konter-3.webp",
+      "byte": 2662,
+      "lebar": 514,
+      "tinggi": 296
+     },
+     {
+      "file": "map/kantor/siang/depan-meja-kerja.webp",
+      "byte": 2824,
+      "lebar": 364,
+      "tinggi": 266
+     },
+     {
+      "file": "map/kantor/siang/depan-meja-kerja-2.webp",
+      "byte": 2844,
+      "lebar": 364,
+      "tinggi": 266
+     },
+     {
+      "file": "map/bersama/siang/garis-polisi.webp",
+      "byte": 10456,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/siang/dekat-tanaman-pot.webp",
+      "byte": 10602,
+      "lebar": 227,
+      "tinggi": 427
+     }
+    ]
+   },
+   "malam": {
+    "byte": 215626,
+    "npc": [
+     "resepsionis",
+     "koordinator-kasus"
+    ],
+    "file": [
+     {
+      "file": "map/bersama/malam/langit-4400.webp",
+      "byte": 9224,
+      "lebar": 2652,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/malam/latar-jauh-4400.webp",
+      "byte": 3364,
+      "lebar": 2928,
+      "tinggi": 961
+     },
+     {
+      "file": "map/kantor/malam/utama.webp",
+      "byte": 91176,
+      "lebar": 4400,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/kantor/malam/depan-meja-konter-3.webp",
+      "byte": 3020,
+      "lebar": 514,
+      "tinggi": 296
+     },
+     {
+      "file": "map/kantor/malam/depan-meja-kerja.webp",
+      "byte": 4788,
+      "lebar": 364,
+      "tinggi": 266
+     },
+     {
+      "file": "map/kantor/malam/depan-meja-kerja-2.webp",
+      "byte": 4708,
+      "lebar": 364,
+      "tinggi": 266
+     },
+     {
+      "file": "map/bersama/malam/garis-polisi.webp",
+      "byte": 9594,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/malam/dekat-tanaman-pot.webp",
+      "byte": 12268,
+      "lebar": 227,
+      "tinggi": 427
+     },
+     {
+      "file": "map/kantor/malam/cahaya.webp",
+      "byte": 77484,
+      "lebar": 2200,
+      "tinggi": 382
+     }
+    ]
+   }
+  },
+  "kantor-depan": {
+   "siang": {
+    "byte": 126654,
+    "npc": [
+     "satpam"
+    ],
+    "file": [
+     {
+      "file": "map/bersama/siang/langit-3700.webp",
+      "byte": 14412,
+      "lebar": 2617,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/siang/latar-jauh-3700.webp",
+      "byte": 3068,
+      "lebar": 2788,
+      "tinggi": 961
+     },
+     {
+      "file": "map/bersama/siang/latar-sedang-3700.webp",
+      "byte": 2488,
+      "lebar": 3130,
+      "tinggi": 860
+     },
+     {
+      "file": "map/kantor-depan/siang/utama.webp",
+      "byte": 68296,
+      "lebar": 3700,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/siang/garis-polisi.webp",
+      "byte": 10456,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/siang/dekat-semak.webp",
+      "byte": 9050,
+      "lebar": 394,
+      "tinggi": 277
+     },
+     {
+      "file": "map/bersama/siang/dekat-lampu-jalan.webp",
+      "byte": 8282,
+      "lebar": 198,
+      "tinggi": 1106
+     },
+     {
+      "file": "map/bersama/siang/dekat-tanaman-pot.webp",
+      "byte": 10602,
+      "lebar": 227,
+      "tinggi": 427
+     }
+    ]
+   },
+   "malam": {
+    "byte": 223286,
+    "npc": [
+     "satpam"
+    ],
+    "file": [
+     {
+      "file": "map/bersama/malam/langit-3700.webp",
+      "byte": 9174,
+      "lebar": 2617,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/malam/latar-jauh-3700.webp",
+      "byte": 3172,
+      "lebar": 2788,
+      "tinggi": 961
+     },
+     {
+      "file": "map/bersama/malam/latar-sedang-3700.webp",
+      "byte": 2524,
+      "lebar": 3130,
+      "tinggi": 860
+     },
+     {
+      "file": "map/kantor-depan/malam/utama.webp",
+      "byte": 104216,
+      "lebar": 3700,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/malam/garis-polisi.webp",
+      "byte": 9594,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/malam/dekat-semak.webp",
+      "byte": 10198,
+      "lebar": 394,
+      "tinggi": 277
+     },
+     {
+      "file": "map/bersama/malam/dekat-lampu-jalan.webp",
+      "byte": 10488,
+      "lebar": 198,
+      "tinggi": 1106
+     },
+     {
+      "file": "map/bersama/malam/dekat-tanaman-pot.webp",
+      "byte": 12268,
+      "lebar": 227,
+      "tinggi": 427
+     },
+     {
+      "file": "map/kantor-depan/malam/cahaya.webp",
+      "byte": 61652,
+      "lebar": 1850,
+      "tinggi": 418
+     }
+    ]
+   }
+  },
+  "apartemen": {
+   "siang": {
+    "byte": 95246,
+    "npc": [
+     "penghuni-apartemen"
+    ],
+    "file": [
+     {
+      "file": "map/bersama/siang/langit-4200.webp",
+      "byte": 14968,
+      "lebar": 2642,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/siang/latar-jauh-4200.webp",
+      "byte": 3220,
+      "lebar": 2888,
+      "tinggi": 961
+     },
+     {
+      "file": "map/apartemen/siang/utama.webp",
+      "byte": 53818,
+      "lebar": 4200,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/apartemen/siang/depan-meja-televisi.webp",
+      "byte": 2182,
+      "lebar": 234,
+      "tinggi": 280
+     },
+     {
+      "file": "map/bersama/siang/garis-polisi.webp",
+      "byte": 10456,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/siang/dekat-tanaman-pot.webp",
+      "byte": 10602,
+      "lebar": 227,
+      "tinggi": 427
+     }
+    ]
+   },
+   "malam": {
+    "byte": 175662,
+    "npc": [
+     "penghuni-apartemen"
+    ],
+    "file": [
+     {
+      "file": "map/bersama/malam/langit-4200.webp",
+      "byte": 9112,
+      "lebar": 2642,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/malam/latar-jauh-4200.webp",
+      "byte": 3340,
+      "lebar": 2888,
+      "tinggi": 961
+     },
+     {
+      "file": "map/apartemen/malam/utama.webp",
+      "byte": 87264,
+      "lebar": 4200,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/apartemen/malam/depan-meja-televisi.webp",
+      "byte": 2202,
+      "lebar": 234,
+      "tinggi": 280
+     },
+     {
+      "file": "map/bersama/malam/garis-polisi.webp",
+      "byte": 9594,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/malam/dekat-tanaman-pot.webp",
+      "byte": 12268,
+      "lebar": 227,
+      "tinggi": 427
+     },
+     {
+      "file": "map/apartemen/malam/cahaya.webp",
+      "byte": 51882,
+      "lebar": 2100,
+      "tinggi": 408
+     }
+    ]
+   }
+  },
+  "apartemen-depan": {
+   "siang": {
+    "byte": 146784,
+    "npc": [
+     "penghuni-apartemen-2"
+    ],
+    "file": [
+     {
+      "file": "map/bersama/siang/langit-3700.webp",
+      "byte": 14412,
+      "lebar": 2617,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/siang/latar-jauh-3700.webp",
+      "byte": 3068,
+      "lebar": 2788,
+      "tinggi": 961
+     },
+     {
+      "file": "map/bersama/siang/latar-sedang-3700.webp",
+      "byte": 2488,
+      "lebar": 3130,
+      "tinggi": 860
+     },
+     {
+      "file": "map/apartemen-depan/siang/utama.webp",
+      "byte": 88426,
+      "lebar": 3700,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/siang/garis-polisi.webp",
+      "byte": 10456,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/siang/dekat-semak.webp",
+      "byte": 9050,
+      "lebar": 394,
+      "tinggi": 277
+     },
+     {
+      "file": "map/bersama/siang/dekat-lampu-jalan.webp",
+      "byte": 8282,
+      "lebar": 198,
+      "tinggi": 1106
+     },
+     {
+      "file": "map/bersama/siang/dekat-tanaman-pot.webp",
+      "byte": 10602,
+      "lebar": 227,
+      "tinggi": 427
+     }
+    ]
+   },
+   "malam": {
+    "byte": 232472,
+    "npc": [
+     "penghuni-apartemen-2"
+    ],
+    "file": [
+     {
+      "file": "map/bersama/malam/langit-3700.webp",
+      "byte": 9174,
+      "lebar": 2617,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/malam/latar-jauh-3700.webp",
+      "byte": 3172,
+      "lebar": 2788,
+      "tinggi": 961
+     },
+     {
+      "file": "map/bersama/malam/latar-sedang-3700.webp",
+      "byte": 2524,
+      "lebar": 3130,
+      "tinggi": 860
+     },
+     {
+      "file": "map/apartemen-depan/malam/utama.webp",
+      "byte": 125446,
+      "lebar": 3700,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/malam/garis-polisi.webp",
+      "byte": 9594,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/malam/dekat-semak.webp",
+      "byte": 10198,
+      "lebar": 394,
+      "tinggi": 277
+     },
+     {
+      "file": "map/bersama/malam/dekat-lampu-jalan.webp",
+      "byte": 10488,
+      "lebar": 198,
+      "tinggi": 1106
+     },
+     {
+      "file": "map/bersama/malam/dekat-tanaman-pot.webp",
+      "byte": 12268,
+      "lebar": 227,
+      "tinggi": 427
+     },
+     {
+      "file": "map/apartemen-depan/malam/cahaya.webp",
+      "byte": 49608,
+      "lebar": 1850,
+      "tinggi": 371
+     }
+    ]
+   }
+  },
+  "gang": {
+   "siang": {
+    "byte": 138042,
+    "npc": [
+     "pemulung"
+    ],
+    "file": [
+     {
+      "file": "map/gang/siang/langit.webp",
+      "byte": 14486,
+      "lebar": 2627,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/gang/siang/latar-jauh.webp",
+      "byte": 3128,
+      "lebar": 2828,
+      "tinggi": 961
+     },
+     {
+      "file": "map/gang/siang/latar-sedang.webp",
+      "byte": 2514,
+      "lebar": 3230,
+      "tinggi": 860
+     },
+     {
+      "file": "map/gang/siang/utama.webp",
+      "byte": 90012,
+      "lebar": 3900,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/siang/garis-polisi.webp",
+      "byte": 10456,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/siang/dekat-tempat-sampah.webp",
+      "byte": 5758,
+      "lebar": 227,
+      "tinggi": 305
+     },
+     {
+      "file": "map/bersama/siang/dekat-lampu-jalan.webp",
+      "byte": 8282,
+      "lebar": 198,
+      "tinggi": 1106
+     },
+     {
+      "file": "map/bersama/siang/dekat-kardus.webp",
+      "byte": 3406,
+      "lebar": 295,
+      "tinggi": 359
+     }
+    ]
+   },
+   "malam": {
+    "byte": 220246,
+    "npc": [
+     "pemulung"
+    ],
+    "file": [
+     {
+      "file": "map/gang/malam/langit.webp",
+      "byte": 9130,
+      "lebar": 2627,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/gang/malam/latar-jauh.webp",
+      "byte": 3248,
+      "lebar": 2828,
+      "tinggi": 961
+     },
+     {
+      "file": "map/gang/malam/latar-sedang.webp",
+      "byte": 2540,
+      "lebar": 3230,
+      "tinggi": 860
+     },
+     {
+      "file": "map/gang/malam/utama.webp",
+      "byte": 93632,
+      "lebar": 3900,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/malam/garis-polisi.webp",
+      "byte": 9594,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/malam/dekat-tempat-sampah.webp",
+      "byte": 7066,
+      "lebar": 227,
+      "tinggi": 305
+     },
+     {
+      "file": "map/bersama/malam/dekat-lampu-jalan.webp",
+      "byte": 10488,
+      "lebar": 198,
+      "tinggi": 1106
+     },
+     {
+      "file": "map/bersama/malam/dekat-kardus.webp",
+      "byte": 4378,
+      "lebar": 295,
+      "tinggi": 359
+     },
+     {
+      "file": "map/gang/malam/cahaya.webp",
+      "byte": 80170,
+      "lebar": 1950,
+      "tinggi": 355
+     }
+    ]
+   }
+  },
+  "rs": {
+   "siang": {
+    "byte": 125618,
+    "npc": [
+     "perawat",
+     "dokter"
+    ],
+    "file": [
+     {
+      "file": "map/rs/siang/langit.webp",
+      "byte": 14464,
+      "lebar": 2669,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/rs/siang/latar-jauh.webp",
+      "byte": 3386,
+      "lebar": 2996,
+      "tinggi": 1020
+     },
+     {
+      "file": "map/rs/siang/utama.webp",
+      "byte": 78752,
+      "lebar": 4740,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/rs/siang/depan-meja-konter-4.webp",
+      "byte": 2730,
+      "lebar": 534,
+      "tinggi": 296
+     },
+     {
+      "file": "map/rs/siang/depan-meja-otopsi.webp",
+      "byte": 5228,
+      "lebar": 404,
+      "tinggi": 202
+     },
+     {
+      "file": "map/bersama/siang/garis-polisi.webp",
+      "byte": 10456,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/siang/dekat-tanaman-pot.webp",
+      "byte": 10602,
+      "lebar": 227,
+      "tinggi": 427
+     }
+    ]
+   },
+   "malam": {
+    "byte": 261224,
+    "npc": [
+     "perawat",
+     "dokter"
+    ],
+    "file": [
+     {
+      "file": "map/rs/malam/langit.webp",
+      "byte": 9192,
+      "lebar": 2669,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/rs/malam/latar-jauh.webp",
+      "byte": 3506,
+      "lebar": 2996,
+      "tinggi": 1020
+     },
+     {
+      "file": "map/rs/malam/utama.webp",
+      "byte": 103052,
+      "lebar": 4740,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/rs/malam/depan-meja-konter-4.webp",
+      "byte": 2664,
+      "lebar": 534,
+      "tinggi": 296
+     },
+     {
+      "file": "map/rs/malam/depan-meja-otopsi.webp",
+      "byte": 8370,
+      "lebar": 404,
+      "tinggi": 202
+     },
+     {
+      "file": "map/bersama/malam/garis-polisi.webp",
+      "byte": 9594,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/malam/dekat-tanaman-pot.webp",
+      "byte": 12268,
+      "lebar": 227,
+      "tinggi": 427
+     },
+     {
+      "file": "map/rs/malam/cahaya.webp",
+      "byte": 112578,
+      "lebar": 2370,
+      "tinggi": 371
+     }
+    ]
+   }
+  },
+  "rs-depan": {
+   "siang": {
+    "byte": 107616,
+    "npc": [
+     "perawat"
+    ],
+    "file": [
+     {
+      "file": "map/rs-depan/siang/langit.webp",
+      "byte": 14822,
+      "lebar": 2622,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/rs-depan/siang/latar-jauh.webp",
+      "byte": 3118,
+      "lebar": 2808,
+      "tinggi": 961
+     },
+     {
+      "file": "map/rs-depan/siang/latar-sedang.webp",
+      "byte": 2496,
+      "lebar": 3180,
+      "tinggi": 860
+     },
+     {
+      "file": "map/rs-depan/siang/utama.webp",
+      "byte": 48790,
+      "lebar": 3800,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/siang/garis-polisi.webp",
+      "byte": 10456,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/siang/dekat-semak.webp",
+      "byte": 9050,
+      "lebar": 394,
+      "tinggi": 277
+     },
+     {
+      "file": "map/bersama/siang/dekat-lampu-jalan.webp",
+      "byte": 8282,
+      "lebar": 198,
+      "tinggi": 1106
+     },
+     {
+      "file": "map/bersama/siang/dekat-tanaman-pot.webp",
+      "byte": 10602,
+      "lebar": 227,
+      "tinggi": 427
+     }
+    ]
+   },
+   "malam": {
+    "byte": 236686,
+    "npc": [
+     "perawat"
+    ],
+    "file": [
+     {
+      "file": "map/rs-depan/malam/langit.webp",
+      "byte": 9172,
+      "lebar": 2622,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/rs-depan/malam/latar-jauh.webp",
+      "byte": 3246,
+      "lebar": 2808,
+      "tinggi": 961
+     },
+     {
+      "file": "map/rs-depan/malam/latar-sedang.webp",
+      "byte": 2528,
+      "lebar": 3180,
+      "tinggi": 860
+     },
+     {
+      "file": "map/rs-depan/malam/utama.webp",
+      "byte": 104056,
+      "lebar": 3800,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/malam/garis-polisi.webp",
+      "byte": 9594,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/malam/dekat-semak.webp",
+      "byte": 10198,
+      "lebar": 394,
+      "tinggi": 277
+     },
+     {
+      "file": "map/bersama/malam/dekat-lampu-jalan.webp",
+      "byte": 10488,
+      "lebar": 198,
+      "tinggi": 1106
+     },
+     {
+      "file": "map/bersama/malam/dekat-tanaman-pot.webp",
+      "byte": 12268,
+      "lebar": 227,
+      "tinggi": 427
+     },
+     {
+      "file": "map/rs-depan/malam/cahaya.webp",
+      "byte": 75136,
+      "lebar": 1900,
+      "tinggi": 371
+     }
+    ]
+   }
+  },
+  "polisi": {
+   "siang": {
+    "byte": 112274,
+    "npc": [
+     "petugas-polisi"
+    ],
+    "file": [
+     {
+      "file": "map/bersama/siang/langit-4400.webp",
+      "byte": 14994,
+      "lebar": 2652,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/siang/latar-jauh-4400.webp",
+      "byte": 3252,
+      "lebar": 2928,
+      "tinggi": 961
+     },
+     {
+      "file": "map/polisi/siang/utama.webp",
+      "byte": 70516,
+      "lebar": 4400,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/polisi/siang/depan-meja-konter-5.webp",
+      "byte": 2454,
+      "lebar": 634,
+      "tinggi": 296
+     },
+     {
+      "file": "map/bersama/siang/garis-polisi.webp",
+      "byte": 10456,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/siang/dekat-tanaman-pot.webp",
+      "byte": 10602,
+      "lebar": 227,
+      "tinggi": 427
+     }
+    ]
+   },
+   "malam": {
+    "byte": 190354,
+    "npc": [
+     "petugas-polisi"
+    ],
+    "file": [
+     {
+      "file": "map/bersama/malam/langit-4400.webp",
+      "byte": 9224,
+      "lebar": 2652,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/malam/latar-jauh-4400.webp",
+      "byte": 3364,
+      "lebar": 2928,
+      "tinggi": 961
+     },
+     {
+      "file": "map/polisi/malam/utama.webp",
+      "byte": 91196,
+      "lebar": 4400,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/polisi/malam/depan-meja-konter-5.webp",
+      "byte": 3068,
+      "lebar": 634,
+      "tinggi": 296
+     },
+     {
+      "file": "map/bersama/malam/garis-polisi.webp",
+      "byte": 9594,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/malam/dekat-tanaman-pot.webp",
+      "byte": 12268,
+      "lebar": 227,
+      "tinggi": 427
+     },
+     {
+      "file": "map/polisi/malam/cahaya.webp",
+      "byte": 61640,
+      "lebar": 2200,
+      "tinggi": 345
+     }
+    ]
+   }
+  },
+  "polisi-depan": {
+   "siang": {
+    "byte": 165430,
+    "npc": [
+     "petugas-polisi"
+    ],
+    "file": [
+     {
+      "file": "map/bersama/siang/langit-3700.webp",
+      "byte": 14412,
+      "lebar": 2617,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/siang/latar-jauh-3700.webp",
+      "byte": 3068,
+      "lebar": 2788,
+      "tinggi": 961
+     },
+     {
+      "file": "map/bersama/siang/latar-sedang-3700.webp",
+      "byte": 2488,
+      "lebar": 3130,
+      "tinggi": 860
+     },
+     {
+      "file": "map/polisi-depan/siang/utama.webp",
+      "byte": 107072,
+      "lebar": 3700,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/siang/garis-polisi.webp",
+      "byte": 10456,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/siang/dekat-semak.webp",
+      "byte": 9050,
+      "lebar": 394,
+      "tinggi": 277
+     },
+     {
+      "file": "map/bersama/siang/dekat-lampu-jalan.webp",
+      "byte": 8282,
+      "lebar": 198,
+      "tinggi": 1106
+     },
+     {
+      "file": "map/bersama/siang/dekat-tanaman-pot.webp",
+      "byte": 10602,
+      "lebar": 227,
+      "tinggi": 427
+     }
+    ]
+   },
+   "malam": {
+    "byte": 267512,
+    "npc": [
+     "petugas-polisi"
+    ],
+    "file": [
+     {
+      "file": "map/bersama/malam/langit-3700.webp",
+      "byte": 9174,
+      "lebar": 2617,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/malam/latar-jauh-3700.webp",
+      "byte": 3172,
+      "lebar": 2788,
+      "tinggi": 961
+     },
+     {
+      "file": "map/bersama/malam/latar-sedang-3700.webp",
+      "byte": 2524,
+      "lebar": 3130,
+      "tinggi": 860
+     },
+     {
+      "file": "map/polisi-depan/malam/utama.webp",
+      "byte": 136884,
+      "lebar": 3700,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/malam/garis-polisi.webp",
+      "byte": 9594,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/malam/dekat-semak.webp",
+      "byte": 10198,
+      "lebar": 394,
+      "tinggi": 277
+     },
+     {
+      "file": "map/bersama/malam/dekat-lampu-jalan.webp",
+      "byte": 10488,
+      "lebar": 198,
+      "tinggi": 1106
+     },
+     {
+      "file": "map/bersama/malam/dekat-tanaman-pot.webp",
+      "byte": 12268,
+      "lebar": 227,
+      "tinggi": 427
+     },
+     {
+      "file": "map/polisi-depan/malam/cahaya.webp",
+      "byte": 73210,
+      "lebar": 1850,
+      "tinggi": 376
+     }
+    ]
+   }
+  },
+  "stasiun": {
+   "siang": {
+    "byte": 138004,
+    "npc": [
+     "petugas-stasiun",
+     "penumpang"
+    ],
+    "file": [
+     {
+      "file": "map/bersama/siang/langit-4400.webp",
+      "byte": 14994,
+      "lebar": 2652,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/siang/latar-jauh-4400.webp",
+      "byte": 3252,
+      "lebar": 2928,
+      "tinggi": 961
+     },
+     {
+      "file": "map/stasiun/siang/latar-sedang.webp",
+      "byte": 2712,
+      "lebar": 3480,
+      "tinggi": 860
+     },
+     {
+      "file": "map/stasiun/siang/utama.webp",
+      "byte": 81552,
+      "lebar": 4400,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/stasiun/siang/depan-loket-konter.webp",
+      "byte": 1960,
+      "lebar": 430,
+      "tinggi": 486
+     },
+     {
+      "file": "map/bersama/siang/garis-polisi.webp",
+      "byte": 10456,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/siang/dekat-koper.webp",
+      "byte": 4194,
+      "lebar": 275,
+      "tinggi": 264
+     },
+     {
+      "file": "map/bersama/siang/dekat-lampu-jalan.webp",
+      "byte": 8282,
+      "lebar": 198,
+      "tinggi": 1106
+     },
+     {
+      "file": "map/bersama/siang/dekat-tanaman-pot.webp",
+      "byte": 10602,
+      "lebar": 227,
+      "tinggi": 427
+     }
+    ]
+   },
+   "malam": {
+    "byte": 286630,
+    "npc": [
+     "petugas-stasiun",
+     "penumpang"
+    ],
+    "file": [
+     {
+      "file": "map/bersama/malam/langit-4400.webp",
+      "byte": 9224,
+      "lebar": 2652,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/malam/latar-jauh-4400.webp",
+      "byte": 3364,
+      "lebar": 2928,
+      "tinggi": 961
+     },
+     {
+      "file": "map/stasiun/malam/latar-sedang.webp",
+      "byte": 2760,
+      "lebar": 3480,
+      "tinggi": 860
+     },
+     {
+      "file": "map/stasiun/malam/utama.webp",
+      "byte": 142650,
+      "lebar": 4400,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/stasiun/malam/depan-loket-konter.webp",
+      "byte": 5212,
+      "lebar": 430,
+      "tinggi": 486
+     },
+     {
+      "file": "map/bersama/malam/garis-polisi.webp",
+      "byte": 9594,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/malam/dekat-koper.webp",
+      "byte": 5272,
+      "lebar": 275,
+      "tinggi": 264
+     },
+     {
+      "file": "map/bersama/malam/dekat-lampu-jalan.webp",
+      "byte": 10488,
+      "lebar": 198,
+      "tinggi": 1106
+     },
+     {
+      "file": "map/bersama/malam/dekat-tanaman-pot.webp",
+      "byte": 12268,
+      "lebar": 227,
+      "tinggi": 427
+     },
+     {
+      "file": "map/stasiun/malam/cahaya.webp",
+      "byte": 85798,
+      "lebar": 2200,
+      "tinggi": 326
+     }
+    ]
+   }
+  },
+  "stasiun-depan": {
+   "siang": {
+    "byte": 111130,
+    "npc": [
+     "penumpang-2"
+    ],
+    "file": [
+     {
+      "file": "map/stasiun-depan/siang/langit.webp",
+      "byte": 14926,
+      "lebar": 2612,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/stasiun-depan/siang/latar-jauh.webp",
+      "byte": 3068,
+      "lebar": 2768,
+      "tinggi": 961
+     },
+     {
+      "file": "map/stasiun-depan/siang/latar-sedang.webp",
+      "byte": 2448,
+      "lebar": 3080,
+      "tinggi": 860
+     },
+     {
+      "file": "map/stasiun-depan/siang/utama.webp",
+      "byte": 52298,
+      "lebar": 3600,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/siang/garis-polisi.webp",
+      "byte": 10456,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/siang/dekat-semak.webp",
+      "byte": 9050,
+      "lebar": 394,
+      "tinggi": 277
+     },
+     {
+      "file": "map/bersama/siang/dekat-lampu-jalan.webp",
+      "byte": 8282,
+      "lebar": 198,
+      "tinggi": 1106
+     },
+     {
+      "file": "map/bersama/siang/dekat-tanaman-pot.webp",
+      "byte": 10602,
+      "lebar": 227,
+      "tinggi": 427
+     }
+    ]
+   },
+   "malam": {
+    "byte": 217352,
+    "npc": [
+     "penumpang-2"
+    ],
+    "file": [
+     {
+      "file": "map/stasiun-depan/malam/langit.webp",
+      "byte": 9192,
+      "lebar": 2612,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/stasiun-depan/malam/latar-jauh.webp",
+      "byte": 3176,
+      "lebar": 2768,
+      "tinggi": 961
+     },
+     {
+      "file": "map/stasiun-depan/malam/latar-sedang.webp",
+      "byte": 2486,
+      "lebar": 3080,
+      "tinggi": 860
+     },
+     {
+      "file": "map/stasiun-depan/malam/utama.webp",
+      "byte": 102484,
+      "lebar": 3600,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/malam/garis-polisi.webp",
+      "byte": 9594,
+      "lebar": 532,
+      "tinggi": 186
+     },
+     {
+      "file": "map/bersama/malam/dekat-semak.webp",
+      "byte": 10198,
+      "lebar": 394,
+      "tinggi": 277
+     },
+     {
+      "file": "map/bersama/malam/dekat-lampu-jalan.webp",
+      "byte": 10488,
+      "lebar": 198,
+      "tinggi": 1106
+     },
+     {
+      "file": "map/bersama/malam/dekat-tanaman-pot.webp",
+      "byte": 12268,
+      "lebar": 227,
+      "tinggi": 427
+     },
+     {
+      "file": "map/stasiun-depan/malam/cahaya.webp",
+      "byte": 57466,
+      "lebar": 1800,
+      "tinggi": 371
+     }
+    ]
+   }
+  },
+  "lobi": {
+   "siang": {
+    "byte": 85052,
+    "npc": [],
+    "file": [
+     {
+      "file": "map/bersama/siang/langit-3000.webp",
+      "byte": 15166,
+      "lebar": 2582,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/siang/latar-jauh-3000.webp",
+      "byte": 3094,
+      "lebar": 2648,
+      "tinggi": 961
+     },
+     {
+      "file": "map/lobi/siang/utama.webp",
+      "byte": 54222,
+      "lebar": 3000,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/lobi/siang/depan-meja-2.webp",
+      "byte": 1968,
+      "lebar": 224,
+      "tinggi": 179
+     },
+     {
+      "file": "map/bersama/siang/dekat-tanaman-pot.webp",
+      "byte": 10602,
+      "lebar": 227,
+      "tinggi": 427
+     }
+    ]
+   },
+   "malam": {
+    "byte": 105672,
+    "npc": [],
+    "file": [
+     {
+      "file": "map/bersama/malam/langit-3000.webp",
+      "byte": 9294,
+      "lebar": 2582,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/malam/latar-jauh-3000.webp",
+      "byte": 3198,
+      "lebar": 2648,
+      "tinggi": 961
+     },
+     {
+      "file": "map/lobi/malam/utama.webp",
+      "byte": 68460,
+      "lebar": 3000,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/lobi/malam/depan-meja-2.webp",
+      "byte": 1990,
+      "lebar": 224,
+      "tinggi": 179
+     },
+     {
+      "file": "map/bersama/malam/dekat-tanaman-pot.webp",
+      "byte": 12268,
+      "lebar": 227,
+      "tinggi": 427
+     },
+     {
+      "file": "map/lobi/malam/cahaya.webp",
+      "byte": 10462,
+      "lebar": 836,
+      "tinggi": 104
+     }
+    ]
+   }
+  },
+  "sidang": {
+   "siang": {
+    "byte": 66216,
+    "npc": [],
+    "file": [
+     {
+      "file": "map/bersama/siang/langit-3000.webp",
+      "byte": 15166,
+      "lebar": 2582,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/siang/latar-jauh-3000.webp",
+      "byte": 3094,
+      "lebar": 2648,
+      "tinggi": 961
+     },
+     {
+      "file": "map/sidang/siang/utama.webp",
+      "byte": 31382,
+      "lebar": 3000,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/sidang/siang/depan-meja-rapat.webp",
+      "byte": 3884,
+      "lebar": 1186,
+      "tinggi": 278
+     },
+     {
+      "file": "map/sidang/siang/depan-podium.webp",
+      "byte": 1044,
+      "lebar": 184,
+      "tinggi": 236
+     },
+     {
+      "file": "map/sidang/siang/depan-podium-kanan.webp",
+      "byte": 1044,
+      "lebar": 184,
+      "tinggi": 236
+     },
+     {
+      "file": "map/bersama/siang/dekat-tanaman-pot.webp",
+      "byte": 10602,
+      "lebar": 227,
+      "tinggi": 427
+     }
+    ]
+   },
+   "malam": {
+    "byte": 87658,
+    "npc": [],
+    "file": [
+     {
+      "file": "map/bersama/malam/langit-3000.webp",
+      "byte": 9294,
+      "lebar": 2582,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/bersama/malam/latar-jauh-3000.webp",
+      "byte": 3198,
+      "lebar": 2648,
+      "tinggi": 961
+     },
+     {
+      "file": "map/sidang/malam/utama.webp",
+      "byte": 47778,
+      "lebar": 3000,
+      "tinggi": 1080
+     },
+     {
+      "file": "map/sidang/malam/depan-meja-rapat.webp",
+      "byte": 9142,
+      "lebar": 1186,
+      "tinggi": 278
+     },
+     {
+      "file": "map/sidang/malam/depan-podium.webp",
+      "byte": 1014,
+      "lebar": 184,
+      "tinggi": 236
+     },
+     {
+      "file": "map/sidang/malam/depan-podium-kanan.webp",
+      "byte": 1014,
+      "lebar": 184,
+      "tinggi": 236
+     },
+     {
+      "file": "map/bersama/malam/dekat-tanaman-pot.webp",
+      "byte": 12268,
+      "lebar": 227,
+      "tinggi": 427
+     },
+     {
+      "file": "map/sidang/malam/cahaya.webp",
+      "byte": 3950,
+      "lebar": 86,
+      "tinggi": 86
+     }
+    ]
+   }
+  }
+ },
+ "npc": {
+  "dokter": [
+   {
+    "file": "karakter/npc/dokter/animasi-diam.webp",
+    "byte": 60166,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/dokter/animasi-jalan.webp",
+    "byte": 73638,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/dokter/diam.webp",
+    "byte": 9516,
+    "lebar": 512,
+    "tinggi": 512
+   }
+  ],
+  "koordinator-kasus": [
+   {
+    "file": "karakter/npc/koordinator-kasus/animasi-diam.webp",
+    "byte": 65200,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/koordinator-kasus/animasi-jalan.webp",
+    "byte": 81828,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/koordinator-kasus/diam.webp",
+    "byte": 9998,
+    "lebar": 512,
+    "tinggi": 512
+   }
+  ],
+  "pedagang-bunga": [
+   {
+    "file": "karakter/npc/pedagang-bunga/animasi-diam.webp",
+    "byte": 40540,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/pedagang-bunga/animasi-jalan.webp",
+    "byte": 72274,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/pedagang-bunga/diam.webp",
+    "byte": 7838,
+    "lebar": 512,
+    "tinggi": 512
+   }
+  ],
+  "pegawai-kafe": [
+   {
+    "file": "karakter/npc/pegawai-kafe/animasi-diam.webp",
+    "byte": 57942,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/pegawai-kafe/animasi-jalan.webp",
+    "byte": 72960,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/pegawai-kafe/diam.webp",
+    "byte": 9516,
+    "lebar": 512,
+    "tinggi": 512
+   }
+  ],
+  "pejalan-kaki-2": [
+   {
+    "file": "karakter/npc/pejalan-kaki-2/animasi-diam.webp",
+    "byte": 67466,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/pejalan-kaki-2/animasi-jalan.webp",
+    "byte": 93028,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/pejalan-kaki-2/diam.webp",
+    "byte": 11024,
+    "lebar": 512,
+    "tinggi": 512
+   }
+  ],
+  "pejalan-kaki": [
+   {
+    "file": "karakter/npc/pejalan-kaki/animasi-diam.webp",
+    "byte": 43138,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/pejalan-kaki/animasi-jalan.webp",
+    "byte": 69640,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/pejalan-kaki/diam.webp",
+    "byte": 7376,
+    "lebar": 512,
+    "tinggi": 512
+   }
+  ],
+  "pemulung": [
+   {
+    "file": "karakter/npc/pemulung/animasi-diam.webp",
+    "byte": 49478,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/pemulung/animasi-jalan.webp",
+    "byte": 82250,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/pemulung/diam.webp",
+    "byte": 8612,
+    "lebar": 512,
+    "tinggi": 512
+   }
+  ],
+  "penghuni-apartemen-2": [
+   {
+    "file": "karakter/npc/penghuni-apartemen-2/animasi-diam.webp",
+    "byte": 40198,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/penghuni-apartemen-2/animasi-jalan.webp",
+    "byte": 63280,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/penghuni-apartemen-2/diam.webp",
+    "byte": 7668,
+    "lebar": 512,
+    "tinggi": 512
+   }
+  ],
+  "penghuni-apartemen": [
+   {
+    "file": "karakter/npc/penghuni-apartemen/animasi-diam.webp",
+    "byte": 53866,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/penghuni-apartemen/animasi-jalan.webp",
+    "byte": 65932,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/penghuni-apartemen/diam.webp",
+    "byte": 7674,
+    "lebar": 512,
+    "tinggi": 512
+   }
+  ],
+  "pengunjung": [
+   {
+    "file": "karakter/npc/pengunjung/animasi-diam.webp",
+    "byte": 44534,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/pengunjung/animasi-jalan.webp",
+    "byte": 71036,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/pengunjung/diam.webp",
+    "byte": 7300,
+    "lebar": 512,
+    "tinggi": 512
+   }
+  ],
+  "penjaga-toko-buku": [
+   {
+    "file": "karakter/npc/penjaga-toko-buku/animasi-diam.webp",
+    "byte": 71950,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/penjaga-toko-buku/animasi-jalan.webp",
+    "byte": 85544,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/penjaga-toko-buku/diam.webp",
+    "byte": 9902,
+    "lebar": 512,
+    "tinggi": 512
+   }
+  ],
+  "penjaga-toko": [
+   {
+    "file": "karakter/npc/penjaga-toko/animasi-diam.webp",
+    "byte": 53636,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/penjaga-toko/animasi-jalan.webp",
+    "byte": 72904,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/penjaga-toko/diam.webp",
+    "byte": 9222,
+    "lebar": 512,
+    "tinggi": 512
+   }
+  ],
+  "penumpang-2": [
+   {
+    "file": "karakter/npc/penumpang-2/animasi-diam.webp",
+    "byte": 44530,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/penumpang-2/animasi-jalan.webp",
+    "byte": 79062,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/penumpang-2/diam.webp",
+    "byte": 8054,
+    "lebar": 512,
+    "tinggi": 512
+   }
+  ],
+  "penumpang": [
+   {
+    "file": "karakter/npc/penumpang/animasi-diam.webp",
+    "byte": 67526,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/penumpang/animasi-jalan.webp",
+    "byte": 94936,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/penumpang/diam.webp",
+    "byte": 11222,
+    "lebar": 512,
+    "tinggi": 512
+   }
+  ],
+  "perawat": [
+   {
+    "file": "karakter/npc/perawat/animasi-diam.webp",
+    "byte": 44476,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/perawat/animasi-jalan.webp",
+    "byte": 63596,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/perawat/diam.webp",
+    "byte": 7334,
+    "lebar": 512,
+    "tinggi": 512
+   }
+  ],
+  "petugas-polisi": [
+   {
+    "file": "karakter/npc/petugas-polisi/animasi-diam.webp",
+    "byte": 68282,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/petugas-polisi/animasi-jalan.webp",
+    "byte": 81980,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/petugas-polisi/diam.webp",
+    "byte": 9818,
+    "lebar": 512,
+    "tinggi": 512
+   }
+  ],
+  "petugas-stasiun": [
+   {
+    "file": "karakter/npc/petugas-stasiun/animasi-diam.webp",
+    "byte": 68928,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/petugas-stasiun/animasi-jalan.webp",
+    "byte": 80080,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/petugas-stasiun/diam.webp",
+    "byte": 9716,
+    "lebar": 512,
+    "tinggi": 512
+   }
+  ],
+  "resepsionis": [
+   {
+    "file": "karakter/npc/resepsionis/animasi-diam.webp",
+    "byte": 44656,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/resepsionis/animasi-jalan.webp",
+    "byte": 63564,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/resepsionis/diam.webp",
+    "byte": 7272,
+    "lebar": 512,
+    "tinggi": 512
+   }
+  ],
+  "satpam": [
+   {
+    "file": "karakter/npc/satpam/animasi-diam.webp",
+    "byte": 67922,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/satpam/animasi-jalan.webp",
+    "byte": 80420,
+    "lebar": 4096,
+    "tinggi": 512
+   },
+   {
+    "file": "karakter/npc/satpam/diam.webp",
+    "byte": 9664,
+    "lebar": 512,
+    "tinggi": 512
+   }
+  ]
+ },
+ "pemain": [
+  {
+   "file": "karakter/pemain/idle-pink.webm",
+   "byte": 321679
+  },
+  {
+   "file": "karakter/pemain/idle-putih.webm",
+   "byte": 364150
+  },
+  {
+   "file": "karakter/pemain/jalan-pink.webm",
+   "byte": 807006
+  },
+  {
+   "file": "karakter/pemain/jalan-putih.webm",
+   "byte": 899151
+  },
+  {
+   "file": "karakter/pemain/karakter-pemain.webp",
+   "byte": 12952,
+   "lebar": 1024,
+   "tinggi": 1024
+  },
+  {
+   "file": "karakter/pemain/karakter.js",
+   "byte": 23084
+  }
+ ],
+ "aksesori": [
+  {
+   "file": "karakter/aksesori/bohlam-ide.webp",
+   "byte": 19774,
+   "lebar": 1024,
+   "tinggi": 1024
+  },
+  {
+   "file": "karakter/aksesori/kucing-tidur.webp",
+   "byte": 15512,
+   "lebar": 1024,
+   "tinggi": 1024
+  },
+  {
+   "file": "karakter/aksesori/pelampung-bebek.webp",
+   "byte": 21512,
+   "lebar": 1024,
+   "tinggi": 1024
+  },
+  {
+   "file": "karakter/aksesori/pita-garis-polisi.webp",
+   "byte": 16328,
+   "lebar": 1024,
+   "tinggi": 1024
+  },
+  {
+   "file": "karakter/aksesori/telur-ceplok.webp",
+   "byte": 15372,
+   "lebar": 1024,
+   "tinggi": 1024
+  }
+ ],
+ "ui": [
+  {
+   "file": "ui/font/LICENSE",
+   "byte": 4397
+  },
+  {
+   "file": "ui/font/lilita-one-latin-400-normal.woff2",
+   "byte": 10672
+  },
+  {
+   "file": "ui/font/rubik-latin-500-normal.woff2",
+   "byte": 19036
+  },
+  {
+   "file": "ui/font/rubik-latin-700-normal.woff2",
+   "byte": 19112
+  },
+  {
+   "file": "ui/ikon-putih/acak.webp",
+   "byte": 696,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon-putih/aturan.webp",
+   "byte": 628,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon-putih/bintang.webp",
+   "byte": 886,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon-putih/buku.webp",
+   "byte": 436,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon-putih/centang.webp",
+   "byte": 706,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon-putih/gantungan.webp",
+   "byte": 876,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon-putih/gembok.webp",
+   "byte": 584,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon-putih/kembali.webp",
+   "byte": 458,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon-putih/kirim.webp",
+   "byte": 606,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon-putih/mahkota.webp",
+   "byte": 740,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon-putih/main.webp",
+   "byte": 540,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon-putih/obrolan.webp",
+   "byte": 452,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon-putih/pemain.webp",
+   "byte": 324,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon-putih/pengaturan.webp",
+   "byte": 1158,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon-putih/pintu.webp",
+   "byte": 634,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon-putih/salin.webp",
+   "byte": 568,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon-putih/silang.webp",
+   "byte": 574,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon-putih/suara.webp",
+   "byte": 956,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon-putih/tambah.webp",
+   "byte": 362,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon/acak.webp",
+   "byte": 938,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon/aturan.webp",
+   "byte": 928,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon/bintang.webp",
+   "byte": 1120,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon/buku.webp",
+   "byte": 612,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon/centang.webp",
+   "byte": 918,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon/gantungan.webp",
+   "byte": 1126,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon/gembok.webp",
+   "byte": 818,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon/kembali.webp",
+   "byte": 640,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon/kirim.webp",
+   "byte": 846,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon/mahkota.webp",
+   "byte": 938,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon/main.webp",
+   "byte": 718,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon/obrolan.webp",
+   "byte": 644,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon/pemain.webp",
+   "byte": 470,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon/pengaturan.webp",
+   "byte": 1654,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon/pintu.webp",
+   "byte": 816,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon/salin.webp",
+   "byte": 804,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon/silang.webp",
+   "byte": 694,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon/suara.webp",
+   "byte": 1216,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/ikon/tambah.webp",
+   "byte": 472,
+   "lebar": 136,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/kendali/geser-gagang.webp",
+   "byte": 696,
+   "lebar": 70,
+   "tinggi": 70
+  },
+  {
+   "file": "ui/kendali/geser-isi.webp",
+   "byte": 562,
+   "lebar": 858,
+   "tinggi": 36
+  },
+  {
+   "file": "ui/kendali/geser-kosong.webp",
+   "byte": 580,
+   "lebar": 858,
+   "tinggi": 36
+  },
+  {
+   "file": "ui/kendali/label-nama-sendiri.webp",
+   "byte": 572,
+   "lebar": 158,
+   "tinggi": 68
+  },
+  {
+   "file": "ui/kendali/label-nama.webp",
+   "byte": 340,
+   "lebar": 158,
+   "tinggi": 60
+  },
+  {
+   "file": "ui/kendali/saklar-mati.webp",
+   "byte": 1746,
+   "lebar": 132,
+   "tinggi": 74
+  },
+  {
+   "file": "ui/kendali/saklar-nyala.webp",
+   "byte": 1894,
+   "lebar": 132,
+   "tinggi": 74
+  },
+  {
+   "file": "ui/kendali/slot-kosong.webp",
+   "byte": 1426,
+   "lebar": 288,
+   "tinggi": 288
+  },
+  {
+   "file": "ui/latar/latar-loket-online.webp",
+   "byte": 1752,
+   "lebar": 1920,
+   "tinggi": 1080
+  },
+  {
+   "file": "ui/latar/latar-meja.webp",
+   "byte": 16164,
+   "lebar": 1920,
+   "tinggi": 1080
+  },
+  {
+   "file": "ui/latar/latar-menu-tanpa-karakter.webp",
+   "byte": 33552,
+   "lebar": 1920,
+   "tinggi": 1080
+  },
+  {
+   "file": "ui/latar/latar-menu-utama.webp",
+   "byte": 56406,
+   "lebar": 1920,
+   "tinggi": 1080
+  },
+  {
+   "file": "ui/latar/latar-pilih-mode.webp",
+   "byte": 63296,
+   "lebar": 1920,
+   "tinggi": 1080
+  },
+  {
+   "file": "ui/latar/latar-room.webp",
+   "byte": 60448,
+   "lebar": 1920,
+   "tinggi": 1080
+  },
+  {
+   "file": "ui/latar/latar-ruang-ganti.webp",
+   "byte": 18190,
+   "lebar": 1920,
+   "tinggi": 1080
+  },
+  {
+   "file": "ui/logo/logo-one-of-us.webp",
+   "byte": 17334,
+   "lebar": 668,
+   "tinggi": 408
+  },
+  {
+   "file": "ui/panel/isian.webp",
+   "byte": 716,
+   "lebar": 468,
+   "tinggi": 96
+  },
+  {
+   "file": "ui/panel/kotak-aksesori-dipakai.webp",
+   "byte": 870,
+   "lebar": 280,
+   "tinggi": 284
+  },
+  {
+   "file": "ui/panel/kotak-aksesori-normal.webp",
+   "byte": 888,
+   "lebar": 280,
+   "tinggi": 284
+  },
+  {
+   "file": "ui/panel/kotak-kode.webp",
+   "byte": 674,
+   "lebar": 112,
+   "tinggi": 132
+  },
+  {
+   "file": "ui/panel/panel-obrolan.webp",
+   "byte": 1212,
+   "lebar": 438,
+   "tinggi": 518
+  },
+  {
+   "file": "ui/panel/panel-popup.webp",
+   "byte": 1622,
+   "lebar": 868,
+   "tinggi": 568
+  },
+  {
+   "file": "ui/panel/tiket-gabung.webp",
+   "byte": 2698,
+   "lebar": 1108,
+   "tinggi": 548
+  },
+  {
+   "file": "ui/papan-menu/cara-bermain.webp",
+   "byte": 2738,
+   "lebar": 472,
+   "tinggi": 124
+  },
+  {
+   "file": "ui/papan-menu/ganti-aksesori.webp",
+   "byte": 3344,
+   "lebar": 522,
+   "tinggi": 124
+  },
+  {
+   "file": "ui/papan-menu/kosong-kanan.webp",
+   "byte": 672,
+   "lebar": 472,
+   "tinggi": 124
+  },
+  {
+   "file": "ui/papan-menu/kosong-kiri.webp",
+   "byte": 638,
+   "lebar": 472,
+   "tinggi": 124
+  },
+  {
+   "file": "ui/papan-menu/main.webp",
+   "byte": 3658,
+   "lebar": 572,
+   "tinggi": 180
+  },
+  {
+   "file": "ui/papan-menu/pengaturan.webp",
+   "byte": 2564,
+   "lebar": 452,
+   "tinggi": 124
+  },
+  {
+   "file": "ui/tombol/ikon-acak.webp",
+   "byte": 1250,
+   "lebar": 100,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/ikon-keluar.webp",
+   "byte": 1442,
+   "lebar": 100,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/ikon-kirim.webp",
+   "byte": 1462,
+   "lebar": 100,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/ikon-pengaturan.webp",
+   "byte": 1446,
+   "lebar": 100,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/kosong-besar-mati.webp",
+   "byte": 1264,
+   "lebar": 498,
+   "tinggi": 130
+  },
+  {
+   "file": "ui/tombol/kosong-besar-normal.webp",
+   "byte": 1524,
+   "lebar": 498,
+   "tinggi": 130
+  },
+  {
+   "file": "ui/tombol/kosong-besar-sorot.webp",
+   "byte": 1534,
+   "lebar": 498,
+   "tinggi": 130
+  },
+  {
+   "file": "ui/tombol/kosong-besar-tekan.webp",
+   "byte": 1502,
+   "lebar": 498,
+   "tinggi": 130
+  },
+  {
+   "file": "ui/tombol/kosong-ikon-mati.webp",
+   "byte": 804,
+   "lebar": 100,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/kosong-ikon-normal.webp",
+   "byte": 878,
+   "lebar": 100,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/kosong-ikon-sorot.webp",
+   "byte": 862,
+   "lebar": 100,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/kosong-ikon-tekan.webp",
+   "byte": 902,
+   "lebar": 100,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/kosong-kuning.webp",
+   "byte": 1080,
+   "lebar": 368,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/kosong-putih.webp",
+   "byte": 1082,
+   "lebar": 368,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/kosong-tomat.webp",
+   "byte": 1046,
+   "lebar": 368,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/kosong-toska.webp",
+   "byte": 1084,
+   "lebar": 368,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/teks-acak.webp",
+   "byte": 2106,
+   "lebar": 239,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/teks-aturan-room.webp",
+   "byte": 3044,
+   "lebar": 365,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/teks-batal.webp",
+   "byte": 1736,
+   "lebar": 183,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/teks-buat-room.webp",
+   "byte": 2622,
+   "lebar": 326,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/teks-gabung.webp",
+   "byte": 3498,
+   "lebar": 334,
+   "tinggi": 130
+  },
+  {
+   "file": "ui/tombol/teks-keluar-room.webp",
+   "byte": 2942,
+   "lebar": 295,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/teks-kembali.webp",
+   "byte": 2432,
+   "lebar": 291,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/teks-ketik-ulang-kode.webp",
+   "byte": 3706,
+   "lebar": 367,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/teks-main-offline.webp",
+   "byte": 4176,
+   "lebar": 446,
+   "tinggi": 130
+  },
+  {
+   "file": "ui/tombol/teks-main-online.webp",
+   "byte": 4136,
+   "lebar": 435,
+   "tinggi": 130
+  },
+  {
+   "file": "ui/tombol/teks-mulai-kasus.webp",
+   "byte": 4676,
+   "lebar": 502,
+   "tinggi": 130
+  },
+  {
+   "file": "ui/tombol/teks-mulai-pelatihan.webp",
+   "byte": 3298,
+   "lebar": 415,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/teks-obrolan.webp",
+   "byte": 2376,
+   "lebar": 290,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/teks-pakai.webp",
+   "byte": 2948,
+   "lebar": 283,
+   "tinggi": 130
+  },
+  {
+   "file": "ui/tombol/teks-salin.webp",
+   "byte": 2106,
+   "lebar": 240,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/teks-simpan-aturan.webp",
+   "byte": 3250,
+   "lebar": 336,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/teks-simpan-nama.webp",
+   "byte": 3086,
+   "lebar": 316,
+   "tinggi": 100
+  },
+  {
+   "file": "ui/tombol/teks-tetap-di-sini.webp",
+   "byte": 2660,
+   "lebar": 292,
+   "tinggi": 100
+  }
+ ]
+}

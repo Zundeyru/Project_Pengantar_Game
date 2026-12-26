@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uji paralaks - One Of Us</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face { font-family: Rubik; font-weight: 500; src: url(../assets/ui/font/rubik-latin-500-normal.woff2); }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column; background: #2a2548; color: #fbf7f0; font: 500 14px Rubik, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 8px 12px; }
+  select, button { font: inherit; padding: 5px 8px; }
+  #layar { flex: 1; min-height: 0; display: grid; place-items: center; background: #000; }
+  canvas { display: block; }
+  #info { margin-left: auto; font-variant-numeric: tabular-nums; }
+  #galat { color: #ffb3a6; }
+</style>
+</head>
+<body>
+<header>
+  <label>Map <select id="map"></select></label>
+  <label>Suasana <select id="suasana"><option value="siang">Siang</option><option value="malam">Malam</option></select></label>
+  <label><input type="checkbox" id="tkp"> Map ini TKP</label>
+  <button id="kasir" type="button">Ke meja kasir kafe</button>
+  <span id="layer"></span>
+  <span>A/D atau panah: jalan. Shift: cepat.</span>
+  <span id="galat" role="alert"></span>
+  <span id="info"></span>
+</header>
+<div id="layar"><canvas id="kanvas"></canvas></div>
+<script src="../assets/karakter/pemain/karakter.js"></script>
+<script>
+"use strict";
+const ASET = "../assets/";
+const UKURAN = 440, FRAME = 512, JUMLAH_FRAME = 8;
+const KECEPATAN = 420; // px per detik
+const el = (id) => document.getElementById(id);
+const kanvas = el("kanvas"), ctx = kanvas.getContext("2d");
+const tombol = new Set();
+const mati = new Set(); // layer yang dimatikan lewat kotak centang
+let data, dataMap, pemain, adegan = null, nomorMuat = 0;
+let x = 0, hadap = 1, jalan = false, waktu = 0, terakhir = 0, fps = 0;
+
+async function muatGambar(src) {
+  const g = new Image();
+  g.src = src;
+  await g.decode();
+  return g;
+}
+
+// Pemain dibuat dari karakter.js menjadi lembar 8 frame, sama seperti NPC.
+async function buatPemain() {
+  const cfg = { ...Karakter.dasar, warna: "putih", baju: "polos", topi: "tanpa" };
+  const lembar = {};
+  for (const gerak of ["diam", "jalan"]) {
+    const k = new OffscreenCanvas(FRAME * JUMLAH_FRAME, FRAME), c = k.getContext("2d");
+    for (let i = 0; i < JUMLAH_FRAME; i++) {
+      const svg = Karakter.svg(cfg, { arah: "kanan", gerak, t: i / JUMLAH_FRAME, atr: `width="${FRAME}" height="${FRAME}"` });
+      c.drawImage(await muatGambar("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg)), i * FRAME, 0);
+    }
+    lembar[gerak] = k;
+  }
+  return lembar;
+}
+
+// Malam: gambar siang ditimpa satu warna tipis, jadi tidak perlu file terpisah.
+function warnaiMalam(gambar) {
+  const k = new OffscreenCanvas(gambar.width, gambar.height), c = k.getContext("2d");
+  c.drawImage(gambar, 0, 0);
+  c.globalCompositeOperation = "source-atop";
+  c.globalAlpha = data.npcMalam.alfa;
+  c.fillStyle = data.npcMalam.warna;
+  c.fillRect(0, 0, k.width, k.height);
+  return k;
+}
+
+async function muatMap(id, suasana, xAwal) {
+  const nomor = ++nomorMuat;
+  el("galat").textContent = "";
+  const info = data.map[id], layer = info[suasana];
+  const gambar = new Map();
+  const daftar = new Set(layer.flatMap((l) => l.benda.map((b) => b.file || `karakter/npc/${b.npc}/animasi-diam.webp`)));
+  await Promise.all([...daftar].map(async (f) => gambar.set(f, await muatGambar(ASET + f))));
+  if (nomor !== nomorMuat) return; // sudah pindah map lagi sebelum selesai
+  let orang = pemain;
+  if (suasana === "malam") {
+    orang = { diam: warnaiMalam(pemain.diam), jalan: warnaiMalam(pemain.jalan) };
+    for (const f of daftar) if (f.startsWith("karakter/npc/")) gambar.set(f, warnaiMalam(gambar.get(f)));
+  }
+  const piksel = [...gambar.values()].reduce((n, g) => n + g.width * g.height, 0);
+  adegan = { id, suasana, layer, gambar, orang, lebar: info.lebar, memori: piksel * 4 / 1048576 };
+  const m = dataMap.map.find((v) => v.id === id);
+  adegan.batas = m.batas || [120, info.lebar - 120];
+  x = xAwal ?? m.muncul;
+}
+
+function gambarOrang(lembar, kiri, atas, arah, frame) {
+  ctx.save();
+  ctx.translate(kiri + UKURAN / 2, atas);
+  ctx.scale(arah, 1);
+  ctx.drawImage(lembar, frame * FRAME, 0, FRAME, FRAME, -UKURAN / 2, 0, UKURAN, UKURAN);
+  ctx.restore();
+}
+
+function kameraX(lebarLayar) {
+  return Math.max(0, Math.min(adegan.lebar - lebarLayar, x - lebarLayar / 2));
+}
+
+function gambarAdegan(skala, lebarLayar) {
+  const kamera = kameraX(lebarLayar), tkp = el("tkp").checked, frame = Math.floor(waktu * 8) % JUMLAH_FRAME;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalCompositeOperation = "source-over";
+  ctx.fillStyle = "#ff00ff"; // warna celah: kalau terlihat, ada bagian yang tidak tertutup
+  ctx.fillRect(0, 0, kanvas.width, kanvas.height);
+  const gambarPemain = () => gambarOrang(jalan ? adegan.orang.jalan : adegan.orang.diam, x - UKURAN / 2, 508, hadap, frame);
+  let pemainSudah = false;
+  for (const l of adegan.layer) {
+    ctx.setTransform(skala, 0, 0, skala, -kamera * l.faktor * skala, 0);
+    // Map tanpa NPC (lobi, sidang) tidak punya layer karakter, jadi pemain digambar sebelum layer 5.
+    if (l.urutan >= 5 && !pemainSudah) { gambarDiUtama(gambarPemain, skala, kamera, l); pemainSudah = true; }
+    if (mati.has(l.layer)) { if (l.urutan === 4) { gambarPemain(); pemainSudah = true; } continue; }
+    ctx.globalCompositeOperation = l.mode === "additive" ? "lighter" : "source-over";
+    for (const b of l.benda) {
+      if (b.hanyaSaatTKP && !tkp) continue;
+      const kiri = b.x - kamera * l.faktor;
+      if (kiri > lebarLayar || kiri + b.lebar < 0) continue;
+      if (b.npc) gambarOrang(adegan.gambar.get(`karakter/npc/${b.npc}/animasi-diam.webp`), b.x, b.y, b.hadap === "kiri" ? -1 : 1, frame);
+      else ctx.drawImage(adegan.gambar.get(b.file), b.x, b.y, b.lebar, b.tinggi);
+    }
+    if (l.urutan === 4) { gambarPemain(); pemainSudah = true; }
+  }
+  if (!pemainSudah) gambarDiUtama(gambarPemain, skala, kamera, null);
+}
+
+function gambarDiUtama(gambar, skala, kamera, layerBerikut) {
+  ctx.globalCompositeOperation = "source-over";
+  ctx.setTransform(skala, 0, 0, skala, -kamera * skala, 0);
+  gambar();
+  if (layerBerikut) ctx.setTransform(skala, 0, 0, skala, -kamera * layerBerikut.faktor * skala, 0);
+}
+
+// Kanvas selalu setinggi 1080 satuan. Lebarnya mengikuti jendela, paling lebar lebarLayarMaks.
+function ukurLayar() {
+  const w = el("layar").clientWidth, h = el("layar").clientHeight, dpr = window.devicePixelRatio || 1;
+  let lebar = Math.min(w / h * data.tinggi, data.lebarLayarMaks, adegan ? adegan.lebar : Infinity);
+  const tinggiCss = Math.min(h, w / lebar * data.tinggi), lebarCss = tinggiCss * lebar / data.tinggi;
+  const pw = Math.max(1, Math.round(lebarCss * dpr)), ph = Math.max(1, Math.round(tinggiCss * dpr));
+  if (kanvas.width !== pw || kanvas.height !== ph) { kanvas.width = pw; kanvas.height = ph; }
+  kanvas.style.width = lebarCss + "px";
+  kanvas.style.height = tinggiCss + "px";
+  return { skala: ph / data.tinggi, lebar: pw / ph * data.tinggi };
+}
+
+function putaran(t) {
+  const dt = Math.min(0.05, (t - terakhir) / 1000 || 0);
+  if (t > terakhir) fps += ((1000 / (t - terakhir)) - fps) * 0.05;
+  terakhir = t;
+  waktu += dt;
+  if (adegan) {
+    const arah = (tombol.has("KeyD") || tombol.has("ArrowRight") ? 1 : 0) - (tombol.has("KeyA") || tombol.has("ArrowLeft") ? 1 : 0);
+    jalan = arah !== 0;
+    if (jalan) {
+      hadap = arah;
+      x = Math.max(adegan.batas[0], Math.min(adegan.batas[1], x + arah * KECEPATAN * (tombol.has("ShiftLeft") ? 3 : 1) * dt));
+    }
+    const { skala, lebar } = ukurLayar();
+    gambarAdegan(skala, lebar);
+    el("info").textContent = `${Math.round(fps)} FPS | ${adegan.memori.toFixed(0)} MB gambar (${adegan.gambar.size} file) | x ${Math.round(x)}`;
+  }
+  requestAnimationFrame(putaran);
+}
+
+function pindah(xAwal) {
+  return muatMap(el("map").value, el("suasana").value, xAwal).catch((e) => {
+    el("galat").textContent = "Gagal memuat map: " + e.message;
+    console.error(e);
+  });
+}
+
+addEventListener("keydown", (e) => {
+  if (e.target.matches("select")) return;
+  if (e.code.startsWith("Arrow")) e.preventDefault();
+  tombol.add(e.code);
+});
+addEventListener("keyup", (e) => tombol.delete(e.code));
+addEventListener("blur", () => tombol.clear());
+el("map").addEventListener("change", () => { el("map").blur(); pindah(); });
+el("suasana").addEventListener("change", () => { el("suasana").blur(); pindah(x); });
+el("kasir").addEventListener("click", () => { el("kasir").blur(); el("map").value = "kafe"; pindah(1950); });
+
+(async () => {
+  const ambil = async (f) => { const r = await fetch(ASET + "data/" + f); if (!r.ok) throw new Error(f + " " + r.status); return r.json(); };
+  [data, dataMap] = await Promise.all([ambil("layer-map.json"), ambil("data-map.json")]);
+  pemain = await buatPemain();
+  for (const [id, m] of Object.entries(data.map)) el("map").add(new Option(m.nama, id));
+  for (const nama of ["langit", "latar-jauh", "latar-sedang", "utama", "karakter", "depan-objek", "latar-dekat", "cahaya"]) {
+    const label = document.createElement("label"), kotak = document.createElement("input");
+    kotak.type = "checkbox";
+    kotak.checked = true;
+    kotak.addEventListener("change", () => { kotak.checked ? mati.delete(nama) : mati.add(nama); kotak.blur(); });
+    label.append(kotak, nama + " ");
+    el("layer").append(label);
+  }
+  await pindah();
+  requestAnimationFrame(putaran);
+})().catch((e) => {
+  el("galat").textContent = "Buka lewat server: node tools/server-uji.js. " + e.message;
+  console.error(e);
+});
+</script>
+</body>
+</html>
