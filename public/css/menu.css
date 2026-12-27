@@ -1,0 +1,312 @@
+/* Panggung menu. Hanya transform dan opacity yang dianimasikan supaya ringan. */
+.menu-stage {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, 177.78vh);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: url("/assets/ui/latar/latar-menu-tanpa-karakter.webp") center / 100% 100%;
+  container-type: inline-size;
+  transform: translate(-50%, -50%);
+}
+
+body:not(:has(.scene-menu:not([hidden]))) .menu-stage {
+  display: none;
+}
+
+/* Area kosong di layar menu tembus ke panggung, jadi karakternya bisa diklik. */
+.scene-menu {
+  background: none;
+  pointer-events: none;
+}
+
+.scene-menu .menu-option {
+  pointer-events: auto;
+}
+
+/* Papan menu berubah warna saat disorot atau ditekan. Warnanya dikalikan dengan gambar papan yang
+   sama, jadi garis dan tulisannya tetap gelap dan tidak ada gambar tambahan yang diunduh. */
+.menu-option {
+  --glow: #f7cb45;
+  --press: #f0a53a;
+  --sign: url("/assets/ui/papan-menu/kosong-kiri.webp");
+
+  position: relative;
+  isolation: isolate;
+}
+
+.menu-option[data-menu-action="play"] {
+  --glow: #ff8f7d;
+  --press: #e8604a;
+  --sign: url("/assets/ui/papan-menu/main.webp");
+}
+
+.menu-option[data-menu-action="help"] {
+  --glow: #7fe0d2;
+  --press: #3fb3a6;
+  --sign: url("/assets/ui/papan-menu/cara-bermain.webp");
+}
+
+.menu-option[data-menu-action="settings"] {
+  --glow: #c9b2f2;
+  --press: #a88be0;
+  --sign: url("/assets/ui/papan-menu/pengaturan.webp");
+}
+
+.menu-option::after {
+  position: absolute;
+  inset: 0;
+  background: var(--glow);
+  content: "";
+  mask: var(--sign) center / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transition: opacity 140ms ease, background-color 80ms ease;
+}
+
+.menu-option.is-lit::after,
+.menu-option:active::after {
+  opacity: 1;
+}
+
+/* Di layar sentuh, sorotan akan tersangkut setelah disentuh, jadi hanya untuk kursor. */
+@media (hover: hover) {
+  .menu-option:hover::after { opacity: 1; }
+  .menu-option:hover { animation: sign-wiggle 420ms ease-out; }
+}
+
+.menu-option:active::after { background: var(--press); }
+.menu-option:active { transform: translateX(1.6rem) scale(0.96); }
+.menu-option.is-lit { animation: sign-wiggle 420ms ease-out; }
+
+@keyframes sign-wiggle {
+  30% { rotate: -2deg; }
+  65% { rotate: 1.4deg; }
+}
+
+/* --px = satu piksel di gambar latar 1920 x 1080. */
+.menu-stage div {
+  --px: calc(100cqw / 1920);
+
+  position: absolute;
+}
+
+.stage-sky {
+  top: 0;
+  left: 0;
+  width: calc(793 * var(--px));
+  height: calc(300 * var(--px));
+  overflow: hidden;
+}
+
+.stage-cloud {
+  top: calc(60 * var(--px));
+  left: calc(-330 * var(--px));
+  width: calc(300 * var(--px));
+  height: calc(46 * var(--px));
+  border-radius: 99cqw;
+  background: #3a3263;
+  animation: cloud-drift 46s linear infinite;
+}
+
+.stage-cloud::before {
+  position: absolute;
+  bottom: 30%;
+  left: 24%;
+  width: 46%;
+  height: 170%;
+  border-radius: 99cqw;
+  background: inherit;
+  content: "";
+}
+
+.stage-cloud + .stage-cloud {
+  top: calc(170 * var(--px));
+  opacity: 0.7;
+  animation-duration: 64s;
+  animation-delay: -30s;
+}
+
+@keyframes cloud-drift {
+  to { transform: translateX(calc(1130 * var(--px))); }
+}
+
+.stage-window {
+  top: calc((var(--y) - 2) * var(--px));
+  left: calc((var(--x) - 2) * var(--px));
+  width: calc(22 * var(--px));
+  height: calc(30 * var(--px));
+  background: #3b3462;
+  opacity: 0;
+  animation: window-off var(--time) var(--delay) infinite;
+}
+
+@keyframes window-off {
+  0%, 52% { opacity: 0; }
+  54%, 96% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+.stage-ripple {
+  top: calc(var(--y) * var(--px));
+  left: calc(var(--x) * var(--px));
+  width: calc(46 * var(--px));
+  height: calc(14 * var(--px));
+  border: calc(3 * var(--px)) solid #d9d4f5;
+  border-radius: 50%;
+  opacity: 0;
+  animation: ripple 1.6s var(--delay) ease-out infinite;
+}
+
+@keyframes ripple {
+  0% { opacity: 0.6; transform: scale(0.1); }
+  60%, 100% { opacity: 0; transform: scale(1); }
+}
+
+/* Satu petak hujan digeser tepat sejauh satu petak, jadi putarannya tidak terlihat. */
+.stage-rain {
+  --w: calc(120 * var(--px));
+  --h: calc(480 * var(--px));
+
+  top: calc(-1 * var(--h));
+  right: calc(-1 * var(--w));
+  bottom: 0;
+  left: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 480'%3E%3Cpath d='M30 20l-10 40M95 90l-12 48M55 190l-9 36M110 280l-10 40M25 330l-12 48M75 410l-10 40' stroke='%23cfd6ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / var(--w) var(--h);
+  opacity: 0.34;
+  pointer-events: none;
+  animation: rain-fall 0.62s linear infinite;
+}
+
+.stage-rain.is-far {
+  --w: calc(75 * var(--px));
+  --h: calc(300 * var(--px));
+
+  opacity: 0.18;
+  animation-duration: 0.58s;
+}
+
+@keyframes rain-fall {
+  to { transform: translate(calc(-1 * var(--w)), var(--h)); }
+}
+
+/* Karakter: satu lembar gambar berisi enam kotak 180 x 250. */
+.chibi {
+  top: calc(var(--y) * var(--px));
+  left: calc((var(--x) - 90) * var(--px));
+  width: calc(180 * var(--px));
+  height: calc(250 * var(--px));
+  cursor: pointer;
+}
+
+.chibi::before {
+  position: absolute;
+  bottom: calc(-4 * var(--px));
+  left: 15%;
+  width: 70%;
+  height: calc(20 * var(--px));
+  border-radius: 50%;
+  background: #1d142766;
+  content: "";
+}
+
+.chibi-body {
+  inset: 0;
+  background: url("/assets/ui/latar/karakter-menu.webp") 0 0 / 600% 100%;
+  transform-origin: 50% 97%;
+  animation: chibi-breathe 1.5s var(--delay) ease-in-out infinite alternate;
+}
+
+@keyframes chibi-breathe {
+  from { transform: rotate(-1.2deg); }
+  to { transform: rotate(1.2deg) scale(1.015, 0.965); }
+}
+
+.chibi:hover .chibi-body {
+  filter: brightness(1.08);
+}
+
+.chibi.is-hopping .chibi-body {
+  animation: chibi-hop 0.62s ease-out;
+}
+
+.chibi.is-hopping::before {
+  animation: shadow-hop 0.62s ease-out;
+}
+
+@keyframes chibi-hop {
+  0% { transform: none; }
+  18% { transform: scale(1.08, 0.86); }
+  50% { transform: translateY(-20%) scale(0.95, 1.06); }
+  82% { transform: scale(1.06, 0.9); }
+  100% { transform: none; }
+}
+
+@keyframes shadow-hop {
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+
+.chibi-lid {
+  top: calc((var(--y) - var(--size) / 2) * var(--px));
+  left: calc((var(--x) - var(--size) / 2) * var(--px));
+  width: calc(var(--size) * var(--px));
+  height: calc(var(--size) * var(--px));
+  border-radius: 45%;
+  background: var(--color);
+  opacity: 0;
+  animation: blink 4.6s var(--delay) infinite;
+}
+
+.chibi-lid::after {
+  position: absolute;
+  top: 48%;
+  left: 12%;
+  width: 76%;
+  height: calc(4 * var(--px));
+  border-radius: 9cqw;
+  background: var(--line);
+  content: "";
+}
+
+@keyframes blink {
+  0%, 95% { opacity: 0; }
+  95.5%, 98.5% { opacity: 1; }
+  99%, 100% { opacity: 0; }
+}
+
+.chibi-glow {
+  top: calc(-35 * var(--px));
+  left: calc(20 * var(--px));
+  width: calc(140 * var(--px));
+  height: calc(140 * var(--px));
+  background: radial-gradient(#ffe48a99, #ffe48a00 68%);
+  animation: glow 1.9s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { opacity: 0.25; }
+}
+
+.scene-menu h1 {
+  animation: logo-float 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes logo-float {
+  to { transform: translateY(-0.9rem) rotate(-0.8deg); }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .menu-stage {
+    left: 72%;
+    transform: translate(-72%, -50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-rain,
+  .stage-ripple,
+  .stage-cloud {
+    display: none;
+  }
+}

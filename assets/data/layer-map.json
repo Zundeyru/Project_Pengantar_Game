@@ -86,7 +86,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kanan"
+       "hadap": "kanan",
+       "jelajah": [
+        260,
+        3940
+       ]
       }
      ]
     },
@@ -224,7 +228,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kanan"
+       "hadap": "kanan",
+       "jelajah": [
+        260,
+        3940
+       ]
       }
      ]
     },
@@ -382,7 +390,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kanan"
+       "hadap": "kanan",
+       "jelajah": [
+        760,
+        1300
+       ]
       },
       {
        "npc": "pedagang-bunga",
@@ -391,7 +403,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kanan"
+       "hadap": "kanan",
+       "jelajah": [
+        1760,
+        2320
+       ]
       },
       {
        "npc": "penjaga-toko-buku",
@@ -400,7 +416,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kanan"
+       "hadap": "kanan",
+       "jelajah": [
+        3160,
+        3720
+       ]
       },
       {
        "npc": "pejalan-kaki",
@@ -409,7 +429,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kiri"
+       "hadap": "kiri",
+       "jelajah": [
+        260,
+        4440
+       ]
       }
      ]
     },
@@ -561,7 +585,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kanan"
+       "hadap": "kanan",
+       "jelajah": [
+        760,
+        1300
+       ]
       },
       {
        "npc": "pedagang-bunga",
@@ -570,7 +598,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kanan"
+       "hadap": "kanan",
+       "jelajah": [
+        1760,
+        2320
+       ]
       },
       {
        "npc": "penjaga-toko-buku",
@@ -579,7 +611,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kanan"
+       "hadap": "kanan",
+       "jelajah": [
+        3160,
+        3720
+       ]
       },
       {
        "npc": "pejalan-kaki",
@@ -588,7 +624,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kiri"
+       "hadap": "kiri",
+       "jelajah": [
+        260,
+        4440
+       ]
       }
      ]
     },
@@ -755,7 +795,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kiri"
+       "hadap": "kiri",
+       "jelajah": [
+        480,
+        2380
+       ]
       }
      ]
     },
@@ -909,7 +953,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kiri"
+       "hadap": "kiri",
+       "jelajah": [
+        480,
+        2380
+       ]
       }
      ]
     },
@@ -1088,7 +1136,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kanan"
+       "hadap": "kanan",
+       "jelajah": [
+        260,
+        3040
+       ]
       }
      ]
     },
@@ -1219,7 +1271,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kanan"
+       "hadap": "kanan",
+       "jelajah": [
+        260,
+        3040
+       ]
       }
      ]
     },
@@ -1684,7 +1740,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kanan"
+       "hadap": "kanan",
+       "jelajah": [
+        1200,
+        2500
+       ]
       }
      ]
     },
@@ -1815,7 +1875,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kanan"
+       "hadap": "kanan",
+       "jelajah": [
+        1200,
+        2500
+       ]
       }
      ]
     },
@@ -1951,7 +2015,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kanan"
+       "hadap": "kanan",
+       "jelajah": [
+        480,
+        3700
+       ]
       }
      ]
     },
@@ -2074,7 +2142,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kanan"
+       "hadap": "kanan",
+       "jelajah": [
+        480,
+        3700
+       ]
       }
      ]
     },
@@ -2232,7 +2304,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kiri"
+       "hadap": "kiri",
+       "jelajah": [
+        260,
+        3440
+       ]
       }
      ]
     },
@@ -2363,7 +2439,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kiri"
+       "hadap": "kiri",
+       "jelajah": [
+        260,
+        3440
+       ]
       }
      ]
     },
@@ -2514,7 +2594,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kiri"
+       "hadap": "kiri",
+       "jelajah": [
+        260,
+        3640
+       ]
       }
      ]
     },
@@ -2652,7 +2736,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kiri"
+       "hadap": "kiri",
+       "jelajah": [
+        260,
+        3640
+       ]
       }
      ]
     },
@@ -2805,7 +2893,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kanan"
+       "hadap": "kanan",
+       "jelajah": [
+        1500,
+        4400
+       ]
       }
      ]
     },
@@ -2945,7 +3037,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kanan"
+       "hadap": "kanan",
+       "jelajah": [
+        1500,
+        4400
+       ]
       }
      ]
     },
@@ -3110,7 +3206,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kanan"
+       "hadap": "kanan",
+       "jelajah": [
+        1300,
+        3000
+       ]
       }
      ]
     },
@@ -3248,7 +3348,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kanan"
+       "hadap": "kanan",
+       "jelajah": [
+        1300,
+        3000
+       ]
       }
      ]
     },
@@ -3674,7 +3778,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kanan"
+       "hadap": "kanan",
+       "jelajah": [
+        1200,
+        3000
+       ]
       }
      ]
     },
@@ -3805,7 +3913,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kanan"
+       "hadap": "kanan",
+       "jelajah": [
+        1200,
+        3000
+       ]
       }
      ]
     },
@@ -3956,7 +4068,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kanan"
+       "hadap": "kanan",
+       "jelajah": [
+        1000,
+        2200
+       ]
       },
       {
        "npc": "penumpang",
@@ -3965,7 +4081,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kiri"
+       "hadap": "kiri",
+       "jelajah": [
+        500,
+        4100
+       ]
       }
      ]
     },
@@ -4110,7 +4230,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kanan"
+       "hadap": "kanan",
+       "jelajah": [
+        1000,
+        2200
+       ]
       },
       {
        "npc": "penumpang",
@@ -4119,7 +4243,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kiri"
+       "hadap": "kiri",
+       "jelajah": [
+        500,
+        4100
+       ]
       }
      ]
     },
@@ -4284,7 +4412,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kiri"
+       "hadap": "kiri",
+       "jelajah": [
+        260,
+        3340
+       ]
       }
      ]
     },
@@ -4415,7 +4547,11 @@
        "y": 508,
        "lebar": 440,
        "tinggi": 440,
-       "hadap": "kiri"
+       "hadap": "kiri",
+       "jelajah": [
+        260,
+        3340
+       ]
       }
      ]
     },

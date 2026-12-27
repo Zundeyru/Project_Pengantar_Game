@@ -4,7 +4,12 @@ import * as customizeScreen from "./screens/customize.js";
 import * as gameScreen from "./screens/game.js";
 import * as startScreen from "./screens/start.js";
 import * as menuScreen from "./screens/menu.js";
+import * as helpScreen from "./screens/help.js";
+import * as modeScreen from "./screens/mode.js";
+import * as tutorialScreen from "./screens/tutorial.js";
+import * as testMapScreen from "./screens/testmap.js";
 import * as placeholderScreen from "./screens/placeholder.js";
+import { createMenuStage } from "./menu-stage.js";
 import { createRouter } from "./core/router.js";
 import { loadCharacterProfile, saveCharacterProfile } from "./character-profile.js";
 
@@ -17,6 +22,10 @@ const router = createRouter({
   lobby: lobbyScreenModule,
   game: gameScreen,
   customize: customizeScreen,
+  help: helpScreen,
+  mode: modeScreen,
+  tutorial: tutorialScreen,
+  testmap: testMapScreen,
   placeholder: placeholderScreen
 });
 let currentRoom = null;
@@ -48,12 +57,47 @@ function showStartPrompt() {
 
 function menuActions() {
   return {
-    onPlay: () => router.show("home"),
+    onPlay: () => router.show("mode", modeActions()),
     onCustomize: () => router.show("customize", customizeContext()),
+    onHelp: () => router.show("help", { onBack: () => router.back() }),
     onSettings: () => showPlaceholder(
       "Pengaturan",
       "Pengaturan nama, audio, animasi, dan ukuran teks tersedia pada tahap berikutnya."
     )
+  };
+}
+
+function modeActions() {
+  return {
+    onTutorial: () => enterWorld("tutorial"),
+    onTestMap: () => enterWorld("testmap"),
+    onMultiplayer: () => router.show("home", homeContext()),
+    onBack: () => router.back()
+  };
+}
+
+// Tutorial dan tes map berjalan di browser, tetapi memakai pilihan karakter dari server.
+function enterWorld(screen) {
+  if (!appConfig) {
+    showNotice("Belum tersambung ke server. Tunggu sebentar lalu coba lagi.");
+    return;
+  }
+  showNotice("");
+  router.show(screen, {
+    ...homeContext(),
+    onExit: () => router.back(),
+    onMultiplayer: () => {
+      router.back();
+      router.show("home", homeContext());
+    },
+    onError: showNotice
+  });
+}
+
+function homeContext() {
+  return {
+    character: characterProfile || appConfig?.defaultCharacter,
+    options: appConfig?.characterOptions
   };
 }
 
@@ -88,9 +132,21 @@ function showLobby(room) {
     actions: {
       onReady: (ready) => request("player:ready", { ready }),
       onStart: () => request("room:start"),
-      onLeave: leaveToMenu
+      onLeave: leaveToMenu,
+      onAddBot: () => request("room:add-bot"),
+      onRemoveBot: (id) => request("room:remove-bot", { id }),
+      onCopy: () => copyRoomCode(room.code)
     }
   });
+}
+
+async function copyRoomCode(code) {
+  try {
+    await navigator.clipboard.writeText(code);
+    showNotice("Kode room disalin.");
+  } catch {
+    showNotice(`Kode tidak bisa disalin otomatis. Kode room: ${code}`);
+  }
 }
 
 function leaveToMenu() {
@@ -121,6 +177,7 @@ homeScreen.bindHome({
   onJoin: (name, code) => request("room:join", { name, code }),
   onBack: () => router.back()
 });
+createMenuStage(document.querySelector("#menu-stage"));
 showStartPrompt();
 
 // Browser dapat memulihkan halaman dari back-forward cache tanpa memuat ulang JS.
@@ -158,10 +215,12 @@ socket.on("app:config", (config) => {
     config.defaultCharacter,
     showNotice
   );
-  document.querySelector("#room-code").maxLength = config.roomCodeLength;
+  homeScreen.setCodeLength(config.roomCodeLength);
   document.querySelector("#player-name").maxLength = config.playerNameMaxLength;
   if (currentRoom) {
     showLobby(currentRoom);
+  } else if (router.current() === "home") {
+    homeScreen.show(homeContext());
   } else if (router.current() === "customize") {
     customizeScreen.render(customizeContext());
   }

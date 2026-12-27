@@ -2,8 +2,11 @@
 module.exports = Object.freeze({
   minPlayers: 3,
   maxPlayers: 6,
-  roomCodeLength: 4,
+  roomCodeLength: 5,
   playerNameMaxLength: 20,
+  botNames: Object.freeze([
+    "Bot Kiko", "Bot Momo", "Bot Pipin", "Bot Bobi", "Bot Lulu", "Bot Tito"
+  ]),
   characterOptions: Object.freeze({
     colors: Object.freeze([
       Object.freeze({ id: "plum", label: "Ungu", value: "#a879d5" }),
@@ -22,10 +25,12 @@ module.exports = Object.freeze({
       Object.freeze({ id: "surprised", label: "Kaget" })
     ]),
     accessories: Object.freeze([
-      Object.freeze({ id: "none", label: "Tidak ada" }),
-      Object.freeze({ id: "hat", label: "Topi" }),
-      Object.freeze({ id: "crown", label: "Mahkota" }),
-      Object.freeze({ id: "headband", label: "Bando" })
+      Object.freeze({ id: "none", label: "Tanpa aksesori" }),
+      Object.freeze({ id: "egg", label: "Telur ceplok" }),
+      Object.freeze({ id: "cat", label: "Kucing tidur" }),
+      Object.freeze({ id: "bulb", label: "Bohlam ide" }),
+      Object.freeze({ id: "tape", label: "Pita garis polisi" }),
+      Object.freeze({ id: "duck", label: "Pelampung bebek" })
     ])
   }),
   defaultCharacter: Object.freeze({

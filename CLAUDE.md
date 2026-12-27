@@ -6,6 +6,7 @@ Sumber kebenaran:
 - `docs/GDD.pdf` — Game Design Document terbaru (Progres 7, sampai bagian 8 Levels).
 - `assets/` — semua aset yang dimuat game (lihat **Struktur aset**).
 - `referensi/` — mockup layar, konsep, dan sumber PNG satuan. **Jangan dimuat game.**
+- `CARA-MENJALANKAN.md` — panduan menjalankan game. `node_modules/` sengaja ikut di-push; setelah menambah paket, folder itu ikut di-commit.
 - `docs/audit-aset.md`, `docs/layer-map.md` — catatan audit aset dan layer.
 - File ini — ringkasan keputusan desain. Kalau GDD dan UI bertentangan, lihat bagian **"Bentrok yang belum diputuskan"** di bawah dan tanyakan ke user sebelum memilih.
 
@@ -35,12 +36,15 @@ tools/
 - **Penamaan**: huruf kecil, kata dipisah tanda hubung, tanpa spasi atau tanda kurung.
 - Gambar game memakai **WebP**. Path di `assets/data/` relatif terhadap `assets/`.
 - `manifest.json` mendaftar file dan ukuran per map dan suasana. Muat hanya map yang sedang dipakai.
+- `assets/ui/latar/karakter-menu.webp` (6 kotak 180×250) dipotong dari `latar-menu-utama.webp`; menu memakai itu + `latar-menu-tanpa-karakter.webp`.
+- **Hemat jaringan**: animasi menu dibuat dengan CSS, bukan video/GIF. Server mengompresi teks dan menyimpan gambar di cache browser sehari (setelah mengganti gambar, tekan Ctrl+F5).
 - Setelah mengubah aset atau JSON, jalankan `node tools/cek-path.js`. File baru juga perlu didaftarkan di `manifest.json`.
-- Melihat map: `node tools/server-uji.js`, lalu buka http://localhost:8123/tools/uji-paralaks.html.
-- Server game hanya menyajikan `public/`. `assets/` perlu ditambahkan sebagai rute statis saat mulai dipakai.
+- Pratinjau di `assets/ui/pratinjau-map/<id>.webp` (480 px) dipakai denah Tes map. Buat ulang kalau gambar map berubah.
+- Melihat map: mode **Tes map** di game, atau `node tools/server-uji.js`, lalu buka http://localhost:8123/tools/uji-paralaks.html.
+- Server game menyajikan `public/` di `/` dan `assets/` di `/assets`. `referensi/` dan `tools/` tidak disajikan.
 
 ## Konsep inti
-- Berbasis browser. Mode **online** (multiplayer) dan, menurut UI, mode **offline** (lihat bagian Bentrok).
+- Berbasis browser. Tombol **Main** membuka pilihan **Tutorial** (satu pemain) dan **Multiplayer**. Mode offline/kasus solo tidak dibuat; kekurangan orang diisi **rekan bot** di room.
 - Online: maks **6 pemain** per room, bergabung dengan **kode room 5 karakter** (contoh `KF7QX`). Pembuat room = host lobi (ikon mahkota), bisa mengubah aturan room.
 - Peran dibagi acak & privat **per pertandingan**: **1 Impostor**, sisanya **Investigator**.
 - **Koordinator Kasus NSIU (Host)** = NPC yang dijalankan sistem, di luar 6 slot, tidak bisa dieliminasi, tidak ikut voting. Berkacamata merah, kumis, jas, lencana NSIU.
@@ -93,10 +97,10 @@ tools/
 ### Alur layar (lihat `referensi/ui-layar/00-alur-layar.png`)
 | No | Layar | Isi / navigasi |
 |---|---|---|
-| 01 | Menu utama | Logo, papan: Main, Ganti aksesori, Cara bermain, Pengaturan. Pojok kanan atas: nama + poin |
+| 01 | Menu utama | Logo, papan: Main, **Kustomisasi** (dulu "Ganti aksesori"), Cara bermain, Pengaturan. Pojok kanan atas: nama + poin |
 | 02 | Buat nama (pertama kali) | Popup "Kartu anggota NSIU", input nama, Simpan nama |
-| 03 | Pilih mode | Offline / Online |
-| 04 | Main offline | "Pelatihan NSIU" (Mulai pelatihan) dan "Kasus solo" (tingkat kesulitan Mudah/Sedang/Sulit, Mulai kasus) |
+| 03 | Pilih mode | **Tutorial** / **Multiplayer** / **Tes map** (alat uji 17 map, `screens/testmap.js`) (tulisan Offline/Online di gambar latar ditutup papan dari kode) |
+| 04 | Main offline | **Tidak dipakai**; tutorial langsung mulai dari 03 |
 | 05 | Main online | Gabung ke room teman (input kode 5 kotak, Gabung) atau Buat room |
 | 06 | Popup kode salah | "Room tidak ditemukan", Ketik ulang kode |
 | 07 | Room, menunggu | Ruang tunggu yang bisa dijelajahi: kode room + Salin, "x dari 6", pengaturan, keluar; slot "Menunggu pemain"; tombol Aturan room, Obrolan; status "Menunggu N pemain lagi" |
@@ -104,8 +108,8 @@ tools/
 | 09 | Obrolan room | Panel chat di kanan |
 | 10 | Aturan room | Waktu investigasi 45/60/90, waktu diskusi 60/90, voting rahasia; Batal / Simpan aturan |
 | 11 | Keluar room | Konfirmasi; kalau pembuat keluar, room ditutup untuk semua |
-| 12 | Ganti aksesori | Preview karakter (Depan/Samping/Belakang), tab Aksesori/Baju/Topi/Kacamata/Warna, item terkunci pakai poin (mis. 250 poin), Acak, Pakai |
-| 13 | Ganti warna | Tab Warna: palet warna tubuh |
+| 12 | **Kustomisasi** | Dua tab: **Badan** (ekspresi, warna) dan **Aksesori** (kartu bergambar: tanpa aksesori + 5 gambar di `assets/karakter/aksesori/`). Belum ada: tampak samping/belakang, baju, kacamata, item terkunci poin |
+| 13 | Ganti warna | Masuk ke tab Badan di layar 12 |
 | 14 | Pengaturan | Volume utama, musik, efek suara; Mode buta warna; Layar penuh |
 | 15 | Cara bermain | Penjelasan peran, jalannya permainan (5 langkah), daftar kontrol |
 
@@ -165,6 +169,7 @@ Titik petunjuk tiap map ada di `data-map.json` (mis. Taman: bangku taman, semak,
 - `pemain/` — `karakter-pemain.webp` (1024×1024), animasi `idle-*.webm` dan `jalan-*.webm` (putih dan pink), `karakter.js`.
 - `aksesori/` — bohlam-ide, kucing-tidur, pelampung-bebek, pita-garis-polisi, telur-ceplok.
 - `npc/<nama>/` — `diam.webp` (512×512), `animasi-diam.webp` dan `animasi-jalan.webp` (8 frame berjajar, tiap frame 512×512). Semua menghadap **kanan**; untuk kiri, balik horizontal. Tampil **440×440**.
+- NPC bergerak kalau punya `jelajah: [kiri, kanan]` di `layer-map.json` (siang dan malam). Tanpa itu, NPC tetap di tempat: yang di balik konter dan Koordinator Kasus. NPC berhenti kalau pemain diam di dekatnya. Posisi masih acak per browser; di multiplayer nanti harus dikirim server.
 - Malam: gambar siang ditimpa warna `npcMalam` (`#2a2560`, alfa 24/255) dengan `source-atop`.
 - NPC yang tersedia: dokter, koordinator-kasus, pedagang-bunga, pegawai-kafe, pejalan-kaki (2), pemulung, penghuni-apartemen (2), pengunjung, penjaga-toko, penjaga-toko-buku, penumpang (2), perawat, petugas-polisi, petugas-stasiun, resepsionis, satpam.
 
@@ -197,7 +202,7 @@ Diam atau rute tetap; berhenti & bicara saat diinteraksi; dialog diambil dari da
 ## Level
 1. **Pelatihan NSIU (tutorial)** — 1 pemain, bisa dilewati. Area: Taman Kota dan Kafe (lihat Bentrok #3). Pemain lain = karakter latihan scripted. 9 tahap: gerak (A/D) → pengarahan → Notebook (Tab) → inspect TKP (E) → barang (1–6) → tanya saksi di Kafe (E) → chat (Enter/T) → diskusi & voting (klik) → pengenalan eliminasi (Q).
 2. **Penugasan Kota** — level utama. Alur: spawn di Taman Kota → pengarahan di Gedung Kantor (sekali di awal) → tiap ronde: TKP → saksi → cocokkan barang/alibi → diskusi → voting.
-3. **Kasus solo** (hanya di UI) — satu kasus penuh di seluruh kota bersama 5 karakter komputer, tingkat kesulitan Mudah/Sedang/Sulit.
+3. ~~Kasus solo~~ **Tidak dibuat.** Penggantinya rekan bot di room online.
 
 ## Urutan pengerjaan yang disarankan (MVP dulu)
 1. Kerangka layar menu memakai aset UI: 01 → 02 → 03 → 05 → 07/08 (+ 06, 10, 11, 09)
@@ -208,12 +213,12 @@ Diam atau rute tetap; berhenti & bicara saat diinteraksi; dialog diambil dari da
 6. Loop ronde: timer eksplorasi → diskusi + chat → voting → cek menang
 7. Eliminasi Impostor (ronde kelipatan 3, jarak + garis pandang)
 8. 6 area lain, kasus acak, tutorial, kosmetik (12, 13), pengaturan (14), cara bermain (15), efek visual
-9. Kasus solo dengan bot (kalau jadi dipakai)
+9. Perilaku rekan bot dalam ronde (gerak, diskusi, voting)
 
 ## Bentrok yang belum diputuskan (tanyakan ke user dulu)
-1. **Mode offline.** UI punya "Main offline" (Pelatihan + Kasus solo dengan 5 karakter komputer). GDD bagian 8 bilang *semua level online*, dan 7.2 bilang *Impostor selalu manusia, tidak ada AI lawan*. Kasus solo butuh bot Investigator/Impostor.
+1. ~~Mode offline~~ **SUDAH DIPUTUSKAN: diganti mode Tutorial** (`public/js/screens/tutorial.js`, sudah bisa dimainkan). Di room, host bisa menekan **Tambah rekan bot** (dihitung dalam 6 slot). Bot selalu Investigator karena GDD 7.2 mewajibkan Impostor manusia. GDD 7.2 dan 8.1 perlu disesuaikan: di sana karakter komputer hanya ada di tutorial, dan tutorial dijalankan server.
 2. ~~Arah gerak~~ **SUDAH DIPUTUSKAN: hanya A/D, tampak samping.** Yang masih perlu disesuaikan: layar UI "Cara bermain" (15) masih menampilkan W A S D; GDD 4.3, 4.5, 6.1, 6.2 masih menulis top-down/8 arah.
-3. **Area tutorial.** UI dan GDD 8.1: Taman Kota dan Kafe. Tetapi pengarahan Koordinator di level utama ada di Gedung Kantor.
+3. ~~Area tutorial~~ **Dipakai: Taman Kota dan Kafe** (sesuai GDD 8.1). Di tutorial, Koordinator berdiri di Taman Kota.
 4. **Tabrakan antarpemain.** GDD 4.3: pemain solid. GDD 4.5: pemain bisa saling lewat. (Di tampak samping, saling lewat lebih masuk akal.)
 5. **Batas maksimal ronde** belum ditentukan angkanya.
 6. ~~Ruang sidang~~ **Sudah ada sebagai map `sidang`.** Begitu juga `lobi` (Lobi NSIU). Perlu dicek: apakah layar room di UI (07/08) = map `lobi`.

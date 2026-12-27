@@ -1,0 +1,566 @@
+/* Pilih mode: papan nama baru menutup tulisan Offline dan Online yang menyatu di gambar latar. */
+.mode-screen {
+  overflow: hidden;
+  background-color: #2a2548;
+}
+
+.mode-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, 177.78vh);
+  aspect-ratio: 16 / 9;
+  background: url("/assets/ui/latar/latar-pilih-mode.webp") center / 100% 100%;
+  container-type: inline-size;
+  transform: translate(-50%, -50%);
+}
+
+.mode-card {
+  position: absolute;
+  top: 14.1%;
+  left: 8.3%;
+  width: 36.2%;
+  height: 74%;
+}
+
+.mode-card.is-multiplayer { left: 55.7%; }
+
+.mode-card h2 {
+  position: absolute;
+  top: 0;
+  left: 19.5%;
+  display: grid;
+  width: 60.5%;
+  height: 18.6%;
+  place-items: center;
+  border: 0.42cqw solid var(--line);
+  border-radius: 0.9cqw;
+  color: #fff;
+  background: var(--red);
+  font-size: 4cqw;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.7cqw var(--line);
+}
+
+.is-multiplayer h2 {
+  background: var(--teal);
+  font-size: 3.2cqw;
+}
+
+.mode-card p {
+  position: absolute;
+  top: 70.5%;
+  color: #fff;
+  font-size: 1.6cqw;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.mode-card .button {
+  position: absolute;
+  bottom: 1.5%;
+  width: 99%;
+  min-height: 15%;
+  border-width: 1.6cqw;
+  font-size: 2.7cqw;
+  line-height: 1;
+}
+
+.mode-art { display: none; }
+
+/* Tombol ketiga di pojok kanan atas, karena gambar latar hanya punya dua toko. */
+.mode-testmap { justify-self: end; }
+
+/* Tutorial */
+.tutorial-screen {
+  padding: 0;
+  overflow: hidden;
+  background: #000;
+  user-select: none;
+}
+
+.tutorial-screen canvas {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
+.tutorial-top {
+  position: absolute;
+  top: 1.8rem;
+  right: 2rem;
+  left: 2rem;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 60rem) 1fr;
+  align-items: start;
+  gap: 1.5rem;
+  pointer-events: none;
+}
+
+.tutorial-top button { pointer-events: auto; }
+
+.tutorial-task {
+  padding: 1.2rem 2rem;
+  border: 0.4rem solid var(--line);
+  border-radius: 1.6rem;
+  background: var(--paper);
+  text-align: center;
+}
+
+.tutorial-task h1 { font-size: 2.4rem; }
+
+#tutorial-step {
+  color: #6a5f7c;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.tutorial-tools {
+  display: grid;
+  justify-items: end;
+  gap: 0.6rem;
+}
+
+.tutorial-prompt,
+.tutorial-marker {
+  position: absolute;
+  transform: translate(-50%, -100%);
+}
+
+.tutorial-prompt {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem 1.4rem 0.6rem 0.6rem;
+  border: 0.35rem solid var(--line);
+  border-radius: 1.2rem;
+  margin-top: -2rem;
+  background: var(--yellow);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tutorial-marker {
+  width: 4rem;
+  height: 3.4rem;
+  margin-top: -2rem;
+  background: var(--line);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  pointer-events: none;
+  animation: marker-bounce 900ms ease-in-out infinite;
+}
+
+.tutorial-marker::before {
+  position: absolute;
+  inset: 0.4rem 0.75rem 0.9rem;
+  background: var(--yellow);
+  clip-path: inherit;
+  content: "";
+}
+
+.tutorial-marker[data-side="left"] { rotate: 90deg; }
+.tutorial-marker[data-side="right"] { rotate: -90deg; }
+
+@keyframes marker-bounce {
+  50% { translate: 0 -0.8rem; }
+}
+
+.tutorial-items {
+  position: absolute;
+  bottom: 1.8rem;
+  left: 50%;
+  display: flex;
+  gap: 0.7rem;
+  transform: translateX(-50%);
+}
+
+.tutorial-items button {
+  display: grid;
+  width: 11rem;
+  min-height: 7.4rem;
+  align-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 0.35rem solid var(--line);
+  border-radius: 1.2rem;
+  background: var(--paper);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.tutorial-items button[aria-pressed="true"] { background: var(--yellow); }
+
+.tutorial-screen kbd {
+  min-width: 2.8rem;
+  height: 2.8rem;
+  padding: 0 0.6rem;
+  font-size: 1.5rem;
+}
+
+.tutorial-dialog,
+.tutorial-chat {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  width: min(100% - 4rem, 84rem);
+  border: 0.4rem solid var(--line);
+  border-radius: 1.8rem;
+  background: var(--paper);
+  transform: translateX(-50%);
+}
+
+.tutorial-dialog {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 0.8rem 2rem;
+  padding: 1.8rem 2.2rem;
+}
+
+.tutorial-dialog h2 {
+  grid-column: 1 / -1;
+  color: #b13a27;
+  font-size: 2.2rem;
+}
+
+.tutorial-dialog p {
+  min-height: 4.5em;
+  align-self: start;
+  font-size: 1.9rem;
+}
+
+.tutorial-chat {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+}
+
+.tutorial-chat input {
+  min-width: 0;
+  flex: 1;
+  padding: 1.2rem;
+  border: 0.3rem solid var(--line);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.tutorial-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  padding: 2rem;
+  overflow: auto;
+  background: #2b2233b3;
+}
+
+.tutorial-overlay > * { margin: auto; }
+
+.tutorial-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+}
+
+.vote-card {
+  display: grid;
+  width: 15rem;
+  justify-items: center;
+  padding: 1rem;
+  border: 0.4rem solid var(--line);
+  border-radius: 1.4rem;
+  background: #ffe9a8;
+  font: 400 2.1rem/1 var(--title-font);
+}
+
+.vote-card:hover { background: var(--yellow); }
+.vote-card .character-svg { width: 11rem; }
+
+.tutorial-notebook {
+  width: min(100%, 90rem);
+  padding: 2.5rem 3rem;
+  border: 1.4rem solid #7a3440;
+  border-radius: 2rem;
+  background: var(--paper);
+  box-shadow: 0 0 0 0.4rem var(--line);
+}
+
+.tutorial-notebook header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.tutorial-notebook h2 { font-size: 3.2rem; }
+
+.notebook-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 3.5rem;
+}
+
+.notebook-sections h3 {
+  margin: 0 0 0.5rem;
+  color: #b13a27;
+  font: 400 2rem/1.2 var(--title-font);
+}
+
+.notebook-sections ul {
+  padding-left: 2rem;
+  list-style: disc;
+}
+
+.tutorial-loading {
+  color: #fff;
+  background: var(--night);
+  font: 400 3rem/1 var(--title-font);
+}
+
+.tutorial-touch { display: none; }
+
+@media (pointer: coarse) {
+  .tutorial-touch {
+    position: absolute;
+    right: 2rem;
+    bottom: 11rem;
+    left: 2rem;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .tutorial-touch button {
+    width: 8rem;
+    height: 8rem;
+    border: 0.4rem solid var(--line);
+    border-radius: 50%;
+    background: #fbf7f0d9;
+    font: 400 3rem/1 var(--title-font);
+    pointer-events: auto;
+    touch-action: none;
+  }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .mode-screen {
+    overflow: auto;
+    background-image: none;
+  }
+
+  .mode-screen .screen-header { order: -1; }
+  .mode-testmap { justify-self: center; }
+
+  .mode-stage {
+    position: static;
+    display: grid;
+    width: 100%;
+    aspect-ratio: auto;
+    gap: 2rem;
+    margin: 2rem 0;
+    background: none;
+    container-type: normal;
+    transform: none;
+  }
+
+  .mode-card,
+  .mode-card.is-multiplayer {
+    position: static;
+    display: grid;
+    width: 100%;
+    height: auto;
+    gap: 1.2rem;
+    padding: 1.6rem;
+    border: 0.4rem solid var(--line);
+    border-radius: 1.6rem;
+    background: #c9734d;
+  }
+
+  .mode-card.is-multiplayer { background: #3f8f98; }
+
+  .mode-card h2,
+  .is-multiplayer h2 {
+    position: static;
+    width: auto;
+    height: auto;
+    border: 0;
+    background: none;
+    font-size: 3.4rem;
+    -webkit-text-stroke: 0.8rem var(--line);
+  }
+
+  .mode-art {
+    display: block;
+    border: 0.4rem solid var(--line);
+    border-radius: 1rem;
+    aspect-ratio: 676 / 250;
+    background: url("/assets/ui/latar/latar-pilih-mode.webp") 13.7% 52.4% / 284%;
+  }
+
+  .is-multiplayer .mode-art { background-position-x: 86.8%; }
+
+  .mode-card p {
+    position: static;
+    font-size: 1.6rem;
+  }
+
+  .mode-card .button {
+    position: static;
+    width: 100%;
+    min-height: 6.25rem;
+    border-width: 2rem;
+    font-size: 2.2rem;
+  }
+
+  .tutorial-top {
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+  }
+
+  .tutorial-task {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .tutorial-tools { grid-auto-flow: column; }
+
+  .tutorial-items {
+    display: grid;
+    width: calc(100% - 2rem);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .tutorial-items button {
+    width: auto;
+    min-height: 4.6rem;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    font-size: 1.25rem;
+  }
+
+  .tutorial-touch { bottom: 13rem; }
+  .tutorial-dialog { grid-template-columns: 1fr; }
+  .tutorial-notebook { padding: 1.5rem; }
+  .notebook-sections { grid-template-columns: 1fr; }
+  .vote-card { width: 10rem; }
+  .vote-card .character-svg { width: 8rem; }
+}
+
+/* Tes map: memakai gaya layar tutorial, ditambah alat tata letak dan denah. */
+.testmap-screen .tutorial-tools {
+  grid-template-columns: auto auto;
+}
+
+.testmap-screen [aria-pressed="true"] {
+  border-image-source: url("/assets/ui/tombol/kosong-toska.webp");
+}
+
+#testmap-position {
+  font-variant-numeric: tabular-nums;
+}
+
+.testmap-legend {
+  position: absolute;
+  bottom: 1.4rem;
+  left: 50%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.8rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 1.2rem;
+  color: #fff;
+  background: var(--line);
+  font-size: 1.4rem;
+  font-weight: 700;
+  transform: translateX(-50%);
+}
+
+.testmap-legend li::before {
+  display: inline-block;
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 0.2rem solid #fff;
+  border-radius: 0.4rem;
+  margin-right: 0.7rem;
+  background: var(--marker);
+  content: "";
+  vertical-align: -0.15rem;
+}
+
+.map-list {
+  width: min(100%, 114rem);
+  padding: 1.4rem 2rem;
+}
+
+.map-list header { margin-bottom: 0.6rem; }
+
+.map-areas {
+  display: grid;
+  grid-auto-flow: dense;
+  grid-template-columns: repeat(15, 1fr);
+  gap: 0.8rem 1.4rem;
+}
+
+/* Area dengan dua map (luar dan dalam) memakai dua kali lebar area satu map. */
+.map-areas section { grid-column: span 3; }
+.map-areas section:has(.map-card + .map-card) { grid-column: span 6; }
+
+.map-areas h3 {
+  margin: 0 0 0.5rem;
+  color: #b13a27;
+  font: 400 1.8rem/1.2 var(--title-font);
+}
+
+.map-row {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 1rem;
+}
+
+.map-card {
+  display: grid;
+  align-content: start;
+  padding: 0.6rem;
+  border: 0.3rem solid var(--line);
+  border-radius: 1rem;
+  background: #e4e0f0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.map-card:hover { background: #fff; }
+.map-card[aria-current="true"] { background: var(--yellow); }
+
+.map-card img {
+  width: 100%;
+  height: 4.4rem;
+  border-radius: 0.6rem;
+  margin-bottom: 0.4rem;
+  object-fit: cover;
+}
+
+.map-card strong { font-size: 1.35rem; }
+
+@media (max-aspect-ratio: 1/1) {
+  .testmap-screen .tutorial-tools {
+    grid-auto-flow: row;
+    grid-template-columns: auto auto;
+  }
+
+  .testmap-legend {
+    width: calc(100% - 2rem);
+    gap: 0.3rem 1.4rem;
+  }
+
+  .map-areas { grid-template-columns: 1fr 1fr; }
+  .map-areas section { grid-column: span 1; }
+  .map-areas section:has(.map-card + .map-card) { grid-column: 1 / -1; }
+}

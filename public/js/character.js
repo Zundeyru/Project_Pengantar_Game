@@ -1,102 +1,121 @@
-const SVG_NS = "http://www.w3.org/2000/svg";
+// Avatar memakai penggambar bersama di assets/karakter/pemain/karakter.js (window.Karakter).
+// Bagian ini hanya menerjemahkan pilihan dari server ke gaya karakter tersebut.
+const EXPRESSIONS = {
+  round: { mata: "bulat", mulut: "senyum" },
+  line: { mata: "ngantuk", mulut: "datar" },
+  angry: { mata: "curiga", mulut: "miring" },
+  surprised: { mata: "melotot", mulut: "kaget" }
+};
 
-function svgElement(name, attributes = {}) {
-  const element = document.createElementNS(SVG_NS, name);
-  for (const [key, value] of Object.entries(attributes)) {
-    element.setAttribute(key, value);
+// Gambar dari assets/karakter/aksesori. Semuanya tampak samping (menghadap kanan)
+// dan titik jangkarnya sama dengan karakter.
+const IMAGE_ACCESSORIES = {
+  egg: "telur-ceplok",
+  cat: "kucing-tidur",
+  bulb: "bohlam-ide",
+  tape: "pita-garis-polisi",
+  duck: "pelampung-bebek"
+};
+const embeddedImages = new Map();
+
+// Bagian kanvas 512 x 512 yang ditempati tiap aksesori: x, y, lebar, tinggi.
+const ACCESSORY_BOUNDS = {
+  egg: [159, 97, 194, 124],
+  cat: [113, 86, 249, 187],
+  bulb: [183, 13, 168, 178],
+  tape: [116, 122, 248, 125],
+  duck: [92, 296, 362, 141]
+};
+
+function accessoryMarkup(id) {
+  if (!IMAGE_ACCESSORIES[id]) {
+    return "";
   }
-  return element;
+  const source = embeddedImages.get(id) || imagePath(id);
+  return `<image href="${source}" width="512" height="512"/>`;
 }
 
-function appendEyes(svg, style) {
-  if (style === "line") {
-    svg.append(svgElement("path", { d: "M34 42h10m12 0h10", class: "character-ink" }));
-  } else if (style === "angry") {
-    svg.append(
-      svgElement("path", {
-        d: "m33 38 11 4m12-4-11 4m0 4v2",
-        class: "character-ink"
-      })
-    );
-  } else if (style === "surprised") {
-    svg.append(
-      svgElement("circle", { cx: "39", cy: "41", r: "4", class: "character-eye" }),
-      svgElement("circle", { cx: "57", cy: "41", r: "4", class: "character-eye" }),
-      svgElement("ellipse", { cx: "48", cy: "52", rx: "3", ry: "4", class: "character-eye" })
-    );
-  } else {
-    svg.append(
-      svgElement("circle", { cx: "39", cy: "41", r: "3.5", class: "character-eye" }),
-      svgElement("circle", { cx: "57", cy: "41", r: "3.5", class: "character-eye" }),
-      svgElement("path", { d: "M43 52q5 4 10 0", class: "character-ink" })
-    );
-  }
+function imagePath(id) {
+  return `/assets/karakter/aksesori/${IMAGE_ACCESSORIES[id]}.webp`;
 }
 
-function appendAccessory(svg, style, color) {
-  if (style === "hat") {
-    svg.append(
-      svgElement("path", {
-        d: "M34 20V11q0-5 5-5h18q5 0 5 5v9z",
-        fill: "#262334",
-        stroke: "#16151f",
-        "stroke-width": "2"
-      }),
-      svgElement("path", { d: "M30 20h36", stroke: "#16151f", "stroke-width": "4", "stroke-linecap": "round" })
-    );
-  } else if (style === "crown") {
-    svg.append(
-      svgElement("path", {
-        d: "m34 19-3-13 9 7 8-11 8 11 9-7-3 13z",
-        fill: "#f1c95f",
-        stroke: "#b98435",
-        "stroke-width": "2",
-        "stroke-linejoin": "round"
-      })
-    );
-  } else if (style === "headband") {
-    svg.append(
-      svgElement("path", {
-        d: "M23 27q25-12 50 0l-2 7q-23-10-46 0z",
-        fill: color,
-        stroke: "#252333",
-        "stroke-width": "2"
-      })
-    );
+// SVG yang dijadikan gambar kanvas tidak boleh memuat file luar, jadi gambarnya disisipkan dulu.
+export async function embedAccessory(id) {
+  if (!IMAGE_ACCESSORIES[id] || embeddedImages.has(id)) {
+    return;
   }
+  const response = await fetch(imagePath(id));
+  if (!response.ok) {
+    throw new Error(`Gambar aksesori tidak bisa dimuat (${response.status}).`);
+  }
+  const blob = await response.blob();
+  embeddedImages.set(id, await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
+  }));
 }
 
-// Menggambar avatar kotak sederhana dari pilihan karakter yang sudah tervalidasi.
-export function createCharacterSvg(character, options) {
+// Puncak karakter di kanvas 512, supaya label nama tidak menutupi aksesori yang tinggi.
+export function characterTop(character) {
+  return Math.min(168, ACCESSORY_BOUNDS[character?.accessory]?.[1] ?? 168);
+}
+
+// Teks SVG untuk satu pose, misalnya { arah: "kanan", gerak: "jalan", t: 0.25 }.
+// Pose { outline: true } menghasilkan garis kapur untuk pemain yang tersingkir.
+export function createCharacterMarkup(character, options, pose = { arah: "depan" }) {
+  const { Karakter } = window;
   const colors = options?.colors || [];
   const color = colors.find((choice) => choice.id === character?.color) || colors[0];
-  const svg = svgElement("svg", {
-    viewBox: "0 0 96 108",
-    class: "character-svg",
-    "aria-hidden": "true",
-    focusable: "false"
-  });
   if (!color) {
-    return svg;
+    return "";
   }
 
-  svg.append(
-    svgElement("ellipse", { cx: "48", cy: "101", rx: "27", ry: "5", fill: "#080a10", opacity: "0.35" }),
-    svgElement("path", { d: "M24 70q0-9 10-9h28q10 0 10 9v25H24z", fill: color.value }),
-    svgElement("path", { d: "M35 69h26l8 26H27z", fill: "#ffffff", opacity: "0.12" }),
-    svgElement("rect", {
-      x: "22",
-      y: "17",
-      width: "52",
-      height: "50",
-      rx: "12",
-      fill: color.value,
-      stroke: "#282638",
-      "stroke-width": "2"
-    })
-  );
+  Karakter.WARNA[color.id] = [color.label, color.value];
+  const look = {
+    ...Karakter.dasar,
+    ...(EXPRESSIONS[character?.eyes] || EXPRESSIONS.round),
+    warna: color.id,
+    baju: "polos",
+    topi: "tanpa"
+  };
+  if (pose.outline) {
+    return Karakter.kapur(look, pose.atr);
+  }
 
-  appendAccessory(svg, character?.accessory, color.value);
-  appendEyes(svg, character?.eyes);
+  // Masuk ke grup badan yang terakhir supaya aksesori ikut bergerak bersama badan.
+  return Karakter.svg(look, pose).replace(
+    /<\/g><\/svg>$/,
+    `${accessoryMarkup(character?.accessory)}</g></svg>`
+  );
+}
+
+export function createCharacterSvg(character, options) {
+  // Karakter ikut menghadap samping kalau memakai aksesori, supaya gambarnya cocok.
+  const arah = IMAGE_ACCESSORIES[character?.accessory] ? "kanan" : "depan";
+  const markup = createCharacterMarkup(character, options, { arah });
+  if (!markup) {
+    const empty = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    empty.setAttribute("class", "character-svg");
+    return empty;
+  }
+
+  return toSvgElement(markup);
+}
+
+// Gambar aksesori saja, tanpa karakter, untuk kartu pilihan.
+export function createAccessorySvg(id) {
+  const svg = toSvgElement(window.Karakter.bungkus(accessoryMarkup(id)));
+  svg.setAttribute("viewBox", ACCESSORY_BOUNDS[id].join(" "));
+  return svg;
+}
+
+function toSvgElement(markup) {
+  const parsed = new DOMParser().parseFromString(markup, "image/svg+xml");
+  const svg = document.importNode(parsed.documentElement, true);
+  svg.setAttribute("class", "character-svg");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
   return svg;
 }

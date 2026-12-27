@@ -23,6 +23,11 @@ export function loadCharacterProfile(options, defaults, onError = () => {}) {
     return resetInvalidProfile(defaults, onError);
   }
 
+  // Aksesori lama yang sudah tidak ada dilepas saja, warna dan ekspresinya tetap.
+  if (character && !options.accessories.some((choice) => choice.id === character.accessory)) {
+    character.accessory = defaults.accessory;
+  }
+
   if (
     character &&
     options.colors.some((choice) => choice.id === character.color) &&

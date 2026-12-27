@@ -41,6 +41,7 @@ Cara lama `terpotongDiBawahY` tidak dipakai lagi.
 
 - Benda ini digeser 44 px ke bawah, supaya kakinya berada di depan garis kaki karakter (920) dan sepatu tidak menyembul di bawah meja.
 - NPC di belakang meja punya `diBelakang`, dan ikut diturunkan 44 px.
+- NPC dengan `jelajah: [kiri, kanan]` berjalan di antara dua titik x itu. Tanpa `jelajah`, NPC tetap di tempat.
 - Etalase toko di `pertokoan` dan `kafe-depan` tetap di `utama`, karena berupa jendela di tembok. Kalau dipindah, pemain di trotoar akan hilang di balik tembok toko.
 - Meja hakim tetap di `utama`, karena berada di belakang meja rapat.
 - Garis polisi (`hanyaSaatTKP`) hanya digambar di map yang menjadi TKP.

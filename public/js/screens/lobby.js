@@ -10,64 +10,93 @@ export function hide() {
 }
 
 export function renderLobby(room, socketId, config, actions) {
-  const codeDisplay = document.querySelector("#room-code-display");
-  const help = document.querySelector("#lobby-help");
   const playerList = document.querySelector("#player-list");
   const readyButton = document.querySelector("#ready-button");
   const startButton = document.querySelector("#start-button");
+  const { minPlayers, maxPlayers } = room.limits;
   const isHost = room.hostId === socketId;
   const self = room.players.find((player) => player.id === socketId);
   const allReady = room.players.every((player) => player.ready);
-  const enoughPlayers = room.players.length >= room.limits.minPlayers;
+  const missing = Math.max(0, minPlayers - room.players.length);
 
-  codeDisplay.textContent = room.code;
-  help.textContent = `Pemain ${room.players.length}/${room.limits.maxPlayers}. ${
-    isHost
-      ? "Kamu host; bagikan kode room ke teman."
-      : "Tandai Ready setelah semua siap bermain."
-  }`;
+  document.querySelector("#room-code-display").textContent = room.code;
+  document.querySelector("#player-count").textContent = `${room.players.length} dari ${maxPlayers}`;
+  document.querySelector("#lobby-help").textContent = isHost
+    ? "Kamu host. Bagikan kode room, atau tambah rekan bot kalau kurang orang."
+    : "Tekan Saya Ready kalau sudah siap. Host yang memulai kasus.";
 
   // Bangun elemen daftar dengan textContent agar nama pemain tidak menjadi HTML.
   playerList.replaceChildren();
   for (const player of room.players) {
-    const row = document.createElement("li");
-    row.className = "player-row";
-
-    const identity = document.createElement("div");
-    identity.className = "player-identity";
-    identity.append(createCharacterSvg(player.character, config?.characterOptions));
-    const name = document.createElement("span");
-    name.className = "player-name";
-    name.textContent = player.name;
-    identity.append(name);
-    row.append(identity);
-
-    const tags = document.createElement("span");
-    tags.className = "player-tags";
+    const slot = makeSlot(player.name);
+    slot.classList.toggle("is-self", player.id === socketId);
     if (player.isHost) {
-      tags.append(makeTag("Host"));
+      const crown = document.createElement("img");
+      crown.src = "/assets/ui/ikon/mahkota.webp";
+      crown.alt = "Host";
+      slot.firstElementChild.prepend(crown);
     }
-    tags.append(makeTag(player.ready ? "Ready" : "Menunggu", player.ready));
-    row.append(tags);
-    playerList.append(row);
+    slot.append(createCharacterSvg(player.character, config?.characterOptions));
+    slot.append(makeTag(
+      player.isBot ? "Rekan bot" : player.ready ? "Ready" : "Belum Ready",
+      player.ready
+    ));
+    if (player.isBot && isHost) {
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "remove-bot";
+      remove.textContent = "×";
+      remove.title = "Keluarkan bot";
+      remove.setAttribute("aria-label", `Keluarkan ${player.name}`);
+      remove.onclick = () => actions.onRemoveBot(player.id);
+      slot.firstElementChild.append(remove);
+    }
+    playerList.append(slot);
+  }
+  for (let index = room.players.length; index < maxPlayers; index += 1) {
+    const slot = makeSlot("Menunggu...");
+    slot.classList.add("is-empty");
+    const image = document.createElement("img");
+    image.className = "empty-slot";
+    image.src = "/assets/ui/kendali/slot-kosong.webp";
+    image.alt = "";
+    slot.append(image);
+    playerList.append(slot);
   }
 
-  readyButton.hidden = false;
+  const addBotButton = document.querySelector("#add-bot-button");
+  addBotButton.hidden = !isHost || room.players.length >= maxPlayers;
+  addBotButton.onclick = actions.onAddBot;
+
   readyButton.textContent = self?.ready ? "Batal Ready" : "Saya Ready";
   readyButton.onclick = () => actions.onReady(!self?.ready);
 
   startButton.hidden = !isHost;
-  startButton.disabled = !enoughPlayers || !allReady;
-  startButton.title = !enoughPlayers
-    ? `Minimal ${room.limits.minPlayers} pemain`
-    : !allReady
-      ? "Tunggu sampai semua pemain Ready"
-      : "";
+  startButton.disabled = missing > 0 || !allReady;
+  startButton.textContent = missing > 0
+    ? `Menunggu ${missing} pemain lagi`
+    : allReady
+      ? "Mulai kasus"
+      : "Menunggu semua Ready";
   startButton.onclick = actions.onStart;
   document.querySelector("#leave-button").onclick = actions.onLeave;
+  document.querySelector("#copy-code").onclick = actions.onCopy;
 }
 
-function makeTag(text, ready = false) {
+function makeSlot(text) {
+  const slot = document.createElement("li");
+  slot.className = "player-slot";
+  const label = document.createElement("span");
+  label.className = "name-label";
+  const name = document.createElement("span");
+  name.className = "player-name";
+  name.textContent = text;
+  label.append(name);
+  slot.append(label);
+  return slot;
+}
+
+function makeTag(text, ready) {
   const tag = document.createElement("span");
   tag.className = ready ? "tag tag-ready" : "tag tag-waiting";
   tag.textContent = text;

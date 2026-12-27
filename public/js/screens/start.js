@@ -1,10 +1,8 @@
 export function show({ onStart }) {
   const screen = document.querySelector("#start-screen");
-  const brand = document.querySelector("#site-brand");
   let started = false;
 
   screen.hidden = false;
-  brand.hidden = true;
 
   function begin(event) {
     if (started) {
@@ -31,6 +29,5 @@ export function show({ onStart }) {
 export function hide() {
   const screen = document.querySelector("#start-screen");
   screen.hidden = true;
-  document.querySelector("#site-brand").hidden = false;
   screen._removeStartListeners?.();
 }

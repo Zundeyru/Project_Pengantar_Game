@@ -12,8 +12,8 @@ export function render({ character, options, onChange, onBack }) {
     return;
   }
 
-  screen.querySelector("#customize-help").textContent =
-    "Pilih tampilan karakter. Perubahan disimpan dan akan dipakai saat masuk lobby.";
+  screen.querySelector("#customize-help").textContent = "Pilihanmu langsung tersimpan.";
+  bindTabs(screen);
   renderCharacterEditor(
     screen.querySelector("#profile-customizer"),
     character,
@@ -21,6 +21,28 @@ export function render({ character, options, onChange, onBack }) {
     onChange
   );
   screen.querySelector("#customize-back").onclick = onBack;
+}
+
+function bindTabs(screen) {
+  const tabs = Array.from(screen.querySelectorAll("[role=tab]"));
+  const select = (selected) => {
+    for (const tab of tabs) {
+      const active = tab === selected;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
+    }
+  };
+  tabs.forEach((tab, index) => {
+    tab.onclick = () => select(tab);
+    tab.onkeydown = (event) => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        const next = tabs[(index + 1) % tabs.length];
+        select(next);
+        next.focus();
+      }
+    };
+  });
 }
 
 export function hide() {

@@ -1,6 +1,7 @@
 const menuActions = [
   ["play", "onPlay"],
   ["customize", "onCustomize"],
+  ["help", "onHelp"],
   ["settings", "onSettings"]
 ];
 
@@ -17,10 +18,12 @@ export function show(actions) {
     menu.querySelector(`[data-menu-action="${action}"]`).onclick = actions[callback];
   }
 
-  function updateSelection(focus = false) {
+  // lit: papan berwarna saat dipilih dengan keyboard. Untuk kursor, warnanya diatur CSS :hover.
+  function updateSelection(focus = false, lit = false) {
     buttons.forEach((button, index) => {
       const selected = index === selectedIndex;
       button.classList.toggle("is-selected", selected);
+      button.classList.toggle("is-lit", selected && lit);
       button.setAttribute("aria-current", String(selected));
       if (selected && focus) {
         button.focus();
@@ -30,6 +33,12 @@ export function show(actions) {
 
   buttons.forEach((button, index) => {
     button.onfocus = () => {
+      if (selectedIndex !== index) {
+        selectedIndex = index;
+        updateSelection();
+      }
+    };
+    button.onpointerenter = () => {
       selectedIndex = index;
       updateSelection();
     };
@@ -40,7 +49,7 @@ export function show(actions) {
       event.preventDefault();
       const direction = event.key === "ArrowDown" ? 1 : -1;
       selectedIndex = (selectedIndex + direction + buttons.length) % buttons.length;
-      updateSelection(true);
+      updateSelection(true, true);
     } else if (event.key === "Enter" && screen.contains(document.activeElement)) {
       event.preventDefault();
       buttons[selectedIndex].click();

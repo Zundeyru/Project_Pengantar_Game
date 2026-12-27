@@ -70,3 +70,18 @@ test("game dalam room yang sama tidak dapat dimulai dua kali", () => {
   game.close("DUPL");
   assert.ok(game.start("DUPL", players).state);
 });
+
+test("bot tidak pernah menjadi impostor", () => {
+  const players = [
+    { id: "bot-a", isBot: true }, { id: "human-a" }, { id: "bot-b", isBot: true }, { id: "human-b" }
+  ];
+  for (let pick = 0; pick < 2; pick += 1) {
+    const roles = assignRoles(players, (length) => {
+      assert.equal(length, 2);
+      return pick;
+    });
+    assert.equal(roles.get(["human-a", "human-b"][pick]), "impostor");
+    assert.equal(Array.from(roles.values()).filter((role) => role === "impostor").length, 1);
+  }
+  assert.throws(() => assignRoles([players[0]]), TypeError);
+});

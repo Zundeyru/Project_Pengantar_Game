@@ -71,6 +71,42 @@ test("room membatasi jumlah pemain dan memindahkan host saat host keluar", () =>
   }
 });
 
+test("kode room lima karakter tanpa huruf dan angka yang mirip", () => {
+  for (let index = 0; index < 50; index += 1) {
+    const room = createPlayer("code-test", "Host");
+    assert.match(room.code, /^[A-HJ-NP-Z2-9]{5}$/);
+    assert.ok(rooms.join("code-guest", "Tamu", room.code.toLowerCase()).room);
+    rooms.removePlayer("code-guest");
+    rooms.removePlayer("code-test");
+  }
+});
+
+test("hanya host yang mengatur bot, bot memenuhi syarat mulai, dan tidak pernah jadi host", () => {
+  const room = createPlayer("bot-host", "Host");
+  assert.ok(rooms.join("bot-guest", "Tamu", room.code).room);
+  assert.match(rooms.addBot("bot-guest").error, /Hanya host/);
+
+  let state;
+  for (let count = room.players.length + 1; count < config.maxPlayers; count += 1) {
+    state = rooms.addBot("bot-host").state;
+  }
+  assert.match(rooms.addBot("bot-host").error, /penuh/);
+  const bots = state.players.filter((player) => player.isBot);
+  assert.equal(new Set(bots.map((bot) => bot.name)).size, bots.length);
+  assert.equal(new Set(state.players.map((player) => player.character.color)).size >= bots.length, true);
+
+  assert.match(rooms.removeBot("bot-guest", bots[0].id).error, /Hanya host/);
+  assert.match(rooms.removeBot("bot-host", "bot-guest").error, /tidak ditemukan/);
+  assert.equal(rooms.removeBot("bot-host", bots[0].id).state.players.length, config.maxPlayers - 1);
+
+  rooms.setReady("bot-guest", true);
+  assert.ok(rooms.start("bot-host").room);
+  assert.match(rooms.addBot("bot-host").error, /sudah dimulai/);
+  assert.equal(rooms.removePlayer("bot-host").state.hostId, "bot-guest");
+  assert.equal(rooms.removePlayer("bot-guest").state, null);
+  assert.match(rooms.join("bot-late", "Telat", room.code).error, /tidak ditemukan/);
+});
+
 test("menolak nama kosong dan kode room tidak valid", () => {
   assert.match(rooms.create("invalid-name-test", " ").error, /Nama wajib/);
   assert.match(rooms.join("invalid-code-test", "Pemain", "12").error, /Kode room/);
@@ -81,11 +117,11 @@ test("pilihan karakter valid disiarkan ke seluruh room dan input tidak valid dit
   const guestId = "guest-character-test";
   assert.ok(rooms.join(guestId, "Pemain", room.code).room);
 
-  const character = { color: "ocean", eyes: "angry", accessory: "crown" };
+  const character = { color: "ocean", eyes: "angry", accessory: "cat" };
   const result = rooms.setCharacter(guestId, character);
   assert.deepEqual(result.state.players[1].character, character);
   assert.deepEqual(
-    rooms.setCharacter(guestId, { color: "neon", eyes: "angry", accessory: "crown" }),
+    rooms.setCharacter(guestId, { color: "neon", eyes: "angry", accessory: "cat" }),
     { error: "Pilihan karakter tidak valid." }
   );
   assert.match(
@@ -102,8 +138,8 @@ test("pilihan karakter valid disiarkan ke seluruh room dan input tidak valid dit
   rooms.removePlayer("host-character-test");
 });
 
-test("room menyediakan delapan warna serta empat gaya mata dan aksesori", () => {
+test("room menyediakan delapan warna, empat ekspresi, dan enam pilihan aksesori", () => {
   assert.equal(config.characterOptions.colors.length, 8);
   assert.equal(config.characterOptions.eyes.length, 4);
-  assert.equal(config.characterOptions.accessories.length, 4);
+  assert.equal(config.characterOptions.accessories.length, 6);
 });

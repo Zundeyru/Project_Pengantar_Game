@@ -61,6 +61,20 @@ function registerRoomHandlers(io, serverConfig = config, roomManager = RoomManag
       acknowledge({ ok: true });
     });
 
+    const handleBot = (event, change) => {
+      socket.on(event, (payload = {}, acknowledge = () => {}) => {
+        const result = change(payload);
+        if (result.error) {
+          acknowledge({ ok: false, error: result.error });
+          return;
+        }
+        publishRoom(io, result.code, result.state);
+        acknowledge({ ok: true });
+      });
+    };
+    handleBot("room:add-bot", () => roomManager.addBot(socket.id));
+    handleBot("room:remove-bot", (payload) => roomManager.removeBot(socket.id, payload?.id));
+
     socket.on("room:start", (_payload = {}, acknowledge = () => {}) => {
       const result = roomManager.start(socket.id);
       if (result.error) {
@@ -73,8 +87,10 @@ function registerRoomHandlers(io, serverConfig = config, roomManager = RoomManag
         return;
       }
       io.to(result.code).emit("game:started", gameResult.state);
-      for (const [playerId, secret] of gameResult.secrets) {
-        io.to(playerId).emit("game:secret", secret);
+      for (const player of result.room.players) {
+        if (!player.isBot) {
+          io.to(player.id).emit("game:secret", gameResult.secrets.get(player.id));
+        }
       }
       acknowledge({ ok: true, message: result.message });
     });

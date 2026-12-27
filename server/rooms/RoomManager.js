@@ -1,7 +1,8 @@
-const { randomInt } = require("node:crypto");
+const { randomInt, randomUUID } = require("node:crypto");
 const config = require("../config");
 
-const ROOM_CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+// Tanpa I, O, 0, dan 1 supaya kode tidak salah baca.
+const ROOM_CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const rooms = new Map();
 const socketRooms = new Map();
 
@@ -40,6 +41,7 @@ function publicRoom(room) {
       name: player.name,
       ready: player.ready,
       isHost: player.id === room.hostId,
+      isBot: Boolean(player.isBot),
       character: { ...player.character }
     })),
     limits: {
@@ -64,15 +66,17 @@ function removePlayer(socketId) {
   room.players.delete(socketId);
   socketRooms.delete(socketId);
 
-  if (room.players.size === 0) {
+  // Bot tidak bisa menjadi host, jadi room tanpa pemain manusia ditutup.
+  const nextHost = Array.from(room.players.values()).find((player) => !player.isBot);
+  if (!nextHost) {
     rooms.delete(room.code);
     return { code: room.code, state: null };
   }
 
   // Jika host keluar, pemain yang paling lama berada di room menjadi host.
   if (room.hostId === socketId) {
-    room.hostId = room.players.keys().next().value;
-    room.players.get(room.hostId).ready = true;
+    room.hostId = nextHost.id;
+    nextHost.ready = true;
   }
 
   return { code: room.code, state: publicRoom(room) };
@@ -114,8 +118,8 @@ function join(socketId, name, rawCode) {
   }
 
   const code = rawCode.trim().toUpperCase();
-  if (code.length !== config.roomCodeLength || !/^[A-Z]+$/.test(code)) {
-    return { error: `Kode room harus terdiri dari ${config.roomCodeLength} huruf.` };
+  if (code.length !== config.roomCodeLength || !/^[A-Z0-9]+$/.test(code)) {
+    return { error: `Kode room harus terdiri dari ${config.roomCodeLength} karakter huruf atau angka.` };
   }
 
   const room = rooms.get(code);
@@ -189,6 +193,65 @@ function setCharacter(socketId, character) {
   return { code: room.code, state: publicRoom(room) };
 }
 
+function getLobbyForHost(socketId) {
+  const room = getRoomForSocket(socketId);
+  if (!room) {
+    return { error: "Kamu belum berada di room." };
+  }
+  if (room.hostId !== socketId) {
+    return { error: "Hanya host yang dapat mengatur rekan bot." };
+  }
+  if (room.started) {
+    return { error: "Game di room ini sudah dimulai." };
+  }
+  return { room };
+}
+
+function addBot(socketId) {
+  const { room, error } = getLobbyForHost(socketId);
+  if (error) {
+    return { error };
+  }
+  if (room.players.size >= config.maxPlayers) {
+    return { error: "Room sudah penuh." };
+  }
+
+  const players = Array.from(room.players.values());
+  const pick = (choices) => choices[randomInt(choices.length)];
+  const { colors, eyes, accessories } = config.characterOptions;
+  // Jumlah nama dan warna melebihi jumlah bot, jadi selalu ada yang belum dipakai bot lain.
+  const freeNames = config.botNames.filter((name) =>
+    !players.some((player) => player.isBot && player.name === name));
+  const freeColors = colors.filter(({ id }) =>
+    !players.some((player) => player.character.color === id));
+  const id = `bot-${randomUUID()}`;
+  room.players.set(id, {
+    id,
+    name: pick(freeNames),
+    ready: true,
+    isBot: true,
+    character: {
+      color: pick(freeColors).id,
+      eyes: pick(eyes).id,
+      accessory: pick(accessories).id
+    }
+  });
+  return { code: room.code, state: publicRoom(room) };
+}
+
+function removeBot(socketId, botId) {
+  const { room, error } = getLobbyForHost(socketId);
+  if (error) {
+    return { error };
+  }
+  if (!room.players.get(botId)?.isBot) {
+    return { error: "Rekan bot tidak ditemukan." };
+  }
+
+  room.players.delete(botId);
+  return { code: room.code, state: publicRoom(room) };
+}
+
 function start(socketId) {
   const room = getRoomForSocket(socketId);
   if (!room) {
@@ -215,4 +278,6 @@ function start(socketId) {
   };
 }
 
-module.exports = { create, join, setReady, setCharacter, start, removePlayer };
+module.exports = {
+  create, join, setReady, setCharacter, addBot, removeBot, start, removePlayer
+};

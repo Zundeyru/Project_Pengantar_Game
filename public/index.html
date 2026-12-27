@@ -3,151 +3,314 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#10131c">
-    <title>Murder Mystery</title>
+    <meta name="theme-color" content="#2a2548">
+    <title>One Of Us</title>
+    <link rel="icon" href="/assets/ui/ikon/mahkota.webp" type="image/webp">
+    <link rel="preload" href="/assets/ui/font/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/menu.css">
+    <link rel="stylesheet" href="/css/tutorial.css">
   </head>
   <body>
-    <main class="app-shell">
-      <header id="site-brand" class="brand">
-        <span class="brand-mark" aria-hidden="true">✦</span>
-        <div>
-          <p class="eyebrow">MISTERI DIMULAI DI SINI</p>
-          <h1>Murder Mystery</h1>
-        </div>
-      </header>
+    <p id="notice" class="notice" role="status" aria-live="polite"></p>
 
-      <p id="notice" class="notice" role="status" aria-live="polite"></p>
+    <div id="menu-stage" class="menu-stage" aria-hidden="true"></div>
 
-      <section id="start-screen" class="start-screen" aria-labelledby="start-title">
-        <p class="eyebrow">SEBUAH MISTERI MENUNGGU</p>
-        <h2 id="start-title" class="start-title">Murder<br>Mystery</h2>
-        <p class="start-prompt" aria-hidden="true">Press any key to start</p>
+    <main>
+      <section id="start-screen" class="screen scene-menu start-screen" aria-labelledby="start-title">
+        <h1 id="start-title"><img src="/assets/ui/logo/logo-one-of-us.webp" alt="One Of Us" width="668" height="408"></h1>
+        <p class="start-prompt" aria-hidden="true">Tekan tombol apa saja</p>
         <span class="sr-only">Tekan tombol apa saja atau sentuh layar untuk mulai.</span>
       </section>
 
-      <section id="menu-screen" class="panel menu-screen" aria-labelledby="menu-title" hidden>
-        <p class="eyebrow">SELAMAT DATANG KEMBALI</p>
-        <h2 id="menu-title">Menu utama</h2>
-        <p class="muted">Pilih langkah berikutnya untuk memulai misteri.</p>
+      <section id="menu-screen" class="screen scene-menu menu-screen" aria-labelledby="menu-title" hidden>
+        <h1 id="menu-title"><img src="/assets/ui/logo/logo-one-of-us.webp" alt="One Of Us" width="668" height="408"></h1>
         <nav id="main-menu" class="main-menu" aria-label="Menu utama">
-          <button class="menu-option is-selected" type="button" data-menu-action="play"
-                  aria-current="true">Play</button>
-          <button class="menu-option" type="button" data-menu-action="customize"
-                  aria-current="false">Kustomisasi karakter</button>
-          <button class="menu-option" type="button" data-menu-action="settings"
-                  aria-current="false">Pengaturan</button>
+          <button class="menu-option is-selected" type="button" data-menu-action="play" aria-current="true">
+            <img src="/assets/ui/papan-menu/main.webp" alt="Main" width="572" height="180">
+          </button>
+          <button class="menu-option" type="button" data-menu-action="customize" aria-current="false">
+            <span class="menu-sign">Kustomisasi</span>
+          </button>
+          <button class="menu-option" type="button" data-menu-action="help" aria-current="false">
+            <img src="/assets/ui/papan-menu/cara-bermain.webp" alt="Cara bermain" width="472" height="124">
+          </button>
+          <button class="menu-option" type="button" data-menu-action="settings" aria-current="false">
+            <img src="/assets/ui/papan-menu/pengaturan.webp" alt="Pengaturan" width="452" height="124">
+          </button>
         </nav>
-        <p class="footnote">Gunakan panah atas/bawah lalu Enter, atau pilih dengan mouse.</p>
       </section>
 
-      <section id="placeholder-screen" class="panel placeholder-screen"
+      <section id="help-screen" class="screen scene-desk" aria-labelledby="help-title" hidden>
+        <header class="screen-header">
+          <button id="help-back" class="button button-white button-back" type="button">Kembali</button>
+          <h1 id="help-title">Cara bermain</h1>
+        </header>
+        <div class="book">
+          <div class="book-page">
+            <h2>Peran</h2>
+            <p><strong>Investigator</strong> menemukan Impostor lewat voting.</p>
+            <p><strong>Impostor</strong> berbaur dan menjaga agar tidak ketahuan.</p>
+            <h2>Jalannya permainan</h2>
+            <ol class="steps">
+              <li>Terima peran rahasia dan enam barang</li>
+              <li>Jelajahi kota dan tanyai para saksi</li>
+              <li>Diskusikan petunjuk dan alibi</li>
+              <li>Voting orang yang paling mencurigakan</li>
+              <li>Ulangi sampai salah satu pihak menang</li>
+            </ol>
+          </div>
+          <div class="book-page">
+            <h2>Kontrol</h2>
+            <dl class="controls">
+              <dt><kbd>A</kbd><kbd>D</kbd></dt><dd>Bergerak ke kiri dan kanan (atau tombol panah)</dd>
+              <dt><kbd>E</kbd></dt><dd>Periksa benda, bicara dengan saksi, buka pintu</dd>
+              <dt><kbd>1</kbd> sampai <kbd>6</kbd></dt><dd>Pegang atau simpan barang</dd>
+              <dt><kbd>Tab</kbd></dt><dd>Buka buku catatan</dd>
+              <dt><kbd>Enter</kbd><kbd>T</kbd></dt><dd>Kirim obrolan</dd>
+              <dt><kbd>Q</kbd></dt><dd>Eliminasi, khusus Impostor</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="placeholder-screen" class="screen scene-desk is-centered"
                aria-labelledby="placeholder-title" hidden>
-        <p class="eyebrow">SEGERA HADIR</p>
-        <h2 id="placeholder-title"></h2>
-        <p id="placeholder-message" class="muted"></p>
-        <button id="placeholder-back" class="button button-secondary" type="button">Kembali</button>
+        <div class="popup">
+          <h1 id="placeholder-title"></h1>
+          <p id="placeholder-message"></p>
+          <button id="placeholder-back" class="button" type="button">Kembali</button>
+        </div>
       </section>
 
-      <section id="customize-screen" class="panel" aria-labelledby="customize-title" hidden>
-        <p class="eyebrow">PROFIL KARAKTER</p>
-        <h2 id="customize-title">Kustomisasi karakter</h2>
-        <p id="customize-help" class="muted">Memuat pilihan karakter...</p>
-        <section id="profile-customizer" class="customizer" aria-label="Editor karakter">
-          <div class="customizer-preview">
-            <div class="character-preview"></div>
-            <div>
-              <h3>Pratinjau</h3>
-              <p class="muted">Karakter ini akan dipakai di lobby.</p>
+      <section id="customize-screen" class="screen scene-dressing" aria-labelledby="customize-title" hidden>
+        <header class="screen-header">
+          <button id="customize-back" class="button button-white button-back" type="button">Kembali</button>
+          <h1 id="customize-title">Kustomisasi</h1>
+        </header>
+        <div id="profile-customizer" class="customizer">
+          <div class="character-preview"></div>
+          <div class="customizer-options">
+            <div class="tabs" role="tablist" aria-label="Bagian karakter">
+              <button id="tab-body" type="button" role="tab" aria-selected="true" aria-controls="panel-body">Badan</button>
+              <button id="tab-accessory" type="button" role="tab" aria-selected="false" aria-controls="panel-accessory" tabindex="-1">Aksesori</button>
+            </div>
+            <div class="tab-panels">
+              <div id="panel-body" role="tabpanel" aria-labelledby="tab-body">
+                <h2 id="face-title">Ekspresi</h2>
+                <div class="face-options" role="group" aria-labelledby="face-title"></div>
+                <h2 id="color-title">Warna</h2>
+                <div class="color-options" role="group" aria-labelledby="color-title"></div>
+              </div>
+              <div id="panel-accessory" role="tabpanel" aria-labelledby="tab-accessory" hidden>
+                <div class="accessory-options" role="group" aria-label="Aksesori"></div>
+              </div>
+              <p id="customize-help">Memuat pilihan karakter...</p>
             </div>
           </div>
-          <fieldset class="color-picker">
-            <legend>Warna</legend>
-            <div class="color-options"></div>
-          </fieldset>
-          <div class="character-selects">
-            <label>Mata
-              <select class="character-eyes"></select>
-            </label>
-            <label>Aksesori kepala
-              <select class="character-accessory"></select>
-            </label>
-          </div>
-        </section>
-        <button id="customize-back" class="button button-secondary back-button" type="button">
-          Kembali
-        </button>
+        </div>
       </section>
 
-      <section id="home-screen" class="panel" aria-labelledby="home-title" hidden>
-        <p class="eyebrow">MAIN DENGAN PEMAIN</p>
-        <h2 id="home-title">Buat lobby atau gabung</h2>
-        <p class="muted">Buat room bersama teman atau masukkan kode room mereka.</p>
+      <section id="mode-screen" class="screen mode-screen" aria-labelledby="mode-title" hidden>
+        <div class="mode-stage">
+          <article class="mode-card">
+            <h2>Tutorial</h2>
+            <div class="mode-art"></div>
+            <p>Belajar sendiri bersama rekan latihan. Cocok sebelum main pertama kali.</p>
+            <button id="mode-tutorial" class="button" type="button">Mulai tutorial</button>
+          </article>
+          <article class="mode-card is-multiplayer">
+            <h2>Multiplayer</h2>
+            <div class="mode-art"></div>
+            <p>Main bersama teman, sampai enam pemain dalam satu room.</p>
+            <button id="mode-multiplayer" class="button" type="button">Main multiplayer</button>
+          </article>
+        </div>
+        <header class="screen-header">
+          <button id="mode-back" class="button button-white button-back" type="button">Kembali</button>
+          <h1 id="mode-title">Pilih mode main</h1>
+          <button id="mode-testmap" class="button mode-testmap" type="button">Tes map</button>
+        </header>
+      </section>
 
-        <label for="player-name">Nama pemain</label>
-        <input id="player-name" name="name" type="text" autocomplete="nickname"
-               placeholder="Masukkan nama">
+      <section id="tutorial-screen" class="screen tutorial-screen" aria-labelledby="tutorial-task-title" hidden>
+        <canvas id="tutorial-canvas" aria-hidden="true"></canvas>
+        <button id="tutorial-prompt" class="tutorial-prompt" type="button" hidden>
+          <kbd>E</kbd><span id="tutorial-prompt-label"></span>
+        </button>
+        <div id="tutorial-marker" class="tutorial-marker" hidden></div>
 
+        <div class="tutorial-top">
+          <button id="tutorial-exit" class="icon-button" type="button" aria-label="Keluar tutorial">
+            <img src="/assets/ui/tombol/ikon-keluar.webp" alt="" width="100" height="100">
+          </button>
+          <div class="tutorial-task" aria-live="polite">
+            <span id="tutorial-step"></span>
+            <h1 id="tutorial-task-title"></h1>
+            <p id="tutorial-task-text"></p>
+          </div>
+          <div class="tutorial-tools">
+            <button id="tutorial-open-notebook" class="button button-white button-small" type="button">Catatan (Tab)</button>
+            <button id="tutorial-open-chat" class="button button-white button-small" type="button">Obrolan (T)</button>
+            <button id="tutorial-eliminate" class="button button-red button-small" type="button">Eliminasi (Q)</button>
+          </div>
+        </div>
+
+        <div id="tutorial-touch" class="tutorial-touch">
+          <button type="button" data-code="KeyA" aria-label="Jalan ke kiri">&lsaquo;</button>
+          <button type="button" data-code="KeyD" aria-label="Jalan ke kanan">&rsaquo;</button>
+        </div>
+        <div id="tutorial-items" class="tutorial-items" role="group" aria-label="Barang kamu"></div>
+
+        <div id="tutorial-dialog" class="tutorial-dialog" aria-live="polite" hidden>
+          <h2 id="tutorial-speaker"></h2>
+          <p id="tutorial-line"></p>
+          <button id="tutorial-next" class="button button-small" type="button">Lanjut (E)</button>
+        </div>
+        <form id="tutorial-chat" class="tutorial-chat" hidden>
+          <input id="tutorial-message" type="text" maxlength="80" autocomplete="off"
+                 aria-label="Pesan" placeholder="Tulis pesan">
+          <button class="button button-small" type="submit">Kirim</button>
+        </form>
+        <div id="tutorial-panel" class="tutorial-overlay" role="dialog" aria-labelledby="tutorial-panel-title" hidden>
+          <div class="popup">
+            <h1 id="tutorial-panel-title"></h1>
+            <p id="tutorial-panel-text"></p>
+            <div id="tutorial-choices" class="tutorial-choices"></div>
+          </div>
+        </div>
+        <div id="tutorial-notebook" class="tutorial-overlay" role="dialog" aria-labelledby="tutorial-notebook-title" hidden>
+          <div class="tutorial-notebook">
+            <header>
+              <h2 id="tutorial-notebook-title">Buku catatan</h2>
+              <button id="tutorial-close-notebook" class="button button-small" type="button">Tutup (Tab)</button>
+            </header>
+            <div class="notebook-sections">
+              <section><h3>Pengarahan Koordinator</h3><ul id="tutorial-note-briefing"></ul></section>
+              <section><h3>Temuan TKP</h3><ul id="tutorial-note-findings"></ul></section>
+              <section><h3>Keterangan saksi</h3><ul id="tutorial-note-witnesses"></ul></section>
+              <section><h3>Barang kamu</h3><ul id="tutorial-note-items"></ul></section>
+            </div>
+          </div>
+        </div>
+        <div id="tutorial-loading" class="tutorial-overlay tutorial-loading"><span>Memuat...</span></div>
+      </section>
+
+      <section id="testmap-screen" class="screen tutorial-screen testmap-screen" aria-labelledby="testmap-title" hidden>
+        <canvas id="testmap-canvas" aria-hidden="true"></canvas>
+        <button id="testmap-prompt" class="tutorial-prompt" type="button" hidden>
+          <kbd>E</kbd><span id="testmap-prompt-label"></span>
+        </button>
+        <div class="tutorial-top">
+          <button id="testmap-exit" class="icon-button" type="button" aria-label="Keluar tes map">
+            <img src="/assets/ui/tombol/ikon-keluar.webp" alt="" width="100" height="100">
+          </button>
+          <div class="tutorial-task">
+            <h1 id="testmap-title">Tes map</h1>
+            <p id="testmap-position"></p>
+            <p>A/D jalan, Shift lari, E masuk pintu, M denah</p>
+          </div>
+          <div class="tutorial-tools">
+            <button id="testmap-open-list" class="button button-small" type="button">Denah (M)</button>
+            <button id="testmap-overview" class="button button-white button-small" type="button">Seluruh map</button>
+            <button id="testmap-layout" class="button button-white button-small" type="button">Tata letak</button>
+            <button id="testmap-night" class="button button-white button-small" type="button">Malam</button>
+            <button id="testmap-tkp" class="button button-white button-small" type="button">Garis TKP</button>
+          </div>
+        </div>
+        <div id="testmap-touch" class="tutorial-touch">
+          <button type="button" data-code="KeyA" aria-label="Jalan ke kiri">&lsaquo;</button>
+          <button type="button" data-code="KeyD" aria-label="Jalan ke kanan">&rsaquo;</button>
+        </div>
+        <ul id="testmap-legend" class="testmap-legend" aria-label="Arti penanda"></ul>
+        <div id="testmap-list" class="tutorial-overlay" role="dialog" aria-labelledby="testmap-list-title" hidden>
+          <div class="tutorial-notebook map-list">
+            <header>
+              <h2 id="testmap-list-title">Denah kota</h2>
+              <button id="testmap-close-list" class="button button-small" type="button">Tutup (M)</button>
+            </header>
+            <div id="testmap-areas" class="map-areas"></div>
+          </div>
+        </div>
+        <div id="testmap-loading" class="tutorial-overlay tutorial-loading"><span>Memuat...</span></div>
+      </section>
+
+      <section id="home-screen" class="screen scene-counter" aria-labelledby="home-title" hidden>
+        <header class="screen-header">
+          <button id="online-back" class="button button-white button-back" type="button">Kembali</button>
+          <h1 id="home-title">Multiplayer</h1>
+        </header>
+        <div class="name-field">
+          <label for="player-name">Nama kamu</label>
+          <input id="player-name" name="name" type="text" autocomplete="nickname" placeholder="Masukkan nama">
+        </div>
         <div class="home-actions">
-          <button id="create-room" class="button button-primary" type="button">Buat room</button>
-          <div class="join-form">
-            <label for="room-code">Kode room</label>
-            <div class="join-controls">
-              <input id="room-code" name="code" type="text" autocomplete="off"
-                     placeholder="ABCD" aria-label="Kode room">
-              <button id="join-room" class="button button-secondary" type="button">Gabung</button>
+          <div class="ticket">
+            <div class="ticket-main">
+              <h2>Gabung ke room teman</h2>
+              <p id="join-help">Ketik kode dari pembuat room.</p>
+              <div class="code-field">
+                <div id="code-boxes" class="code-boxes" aria-hidden="true"></div>
+                <input id="room-code" name="code" type="text" autocomplete="off" autocapitalize="characters"
+                       spellcheck="false" aria-label="Kode room" aria-describedby="join-help">
+              </div>
+              <button id="join-room" class="button" type="button" disabled>Gabung</button>
             </div>
+            <div id="ticket-character" class="ticket-stub"></div>
+          </div>
+          <div class="create-card">
+            <h2>Buat room</h2>
+            <p>Kamu dapat kode untuk dibagikan ke teman.</p>
+            <button id="create-room" class="button button-white" type="button">Buat room</button>
           </div>
         </div>
-        <button id="online-back" class="button button-quiet back-button" type="button">
-          Kembali
-        </button>
       </section>
 
-      <section id="lobby-screen" class="panel" aria-labelledby="lobby-title" hidden>
-        <div class="lobby-heading">
-          <div>
-            <p class="eyebrow">LOBBY PEMAIN</p>
-            <h2 id="lobby-title">Menunggu pemain</h2>
-          </div>
+      <section id="lobby-screen" class="screen scene-room" aria-labelledby="lobby-title" hidden>
+        <h1 id="lobby-title" class="sr-only">Ruang tunggu</h1>
+        <header class="lobby-header">
+          <button id="leave-button" class="icon-button" type="button" aria-label="Keluar room">
+            <img src="/assets/ui/tombol/ikon-keluar.webp" alt="" width="100" height="100">
+          </button>
           <div class="room-code-block">
-            <span class="muted">KODE ROOM</span>
+            <span>Kode room</span>
             <strong id="room-code-display" class="room-code"></strong>
+            <button id="copy-code" class="button button-white button-small" type="button">Salin</button>
+          </div>
+          <span class="count-chip">
+            <img src="/assets/ui/ikon-putih/pemain.webp" alt="Pemain"><span id="player-count"></span>
+          </span>
+        </header>
+        <ul id="player-list" class="player-list" aria-live="polite"></ul>
+        <div class="lobby-footer">
+          <p id="lobby-help"></p>
+          <div class="lobby-actions">
+            <button id="add-bot-button" class="button button-white" type="button" hidden>+ Tambah rekan bot</button>
+            <button id="ready-button" class="button button-teal" type="button"></button>
+            <button id="start-button" class="button" type="button" hidden>Mulai kasus</button>
           </div>
         </div>
+      </section>
 
-        <p id="lobby-help" class="muted"></p>
-        <ul id="player-list" class="player-list" aria-live="polite"></ul>
-
-        <div class="lobby-actions">
-          <button id="ready-button" class="button button-secondary" type="button"></button>
-          <button id="start-button" class="button button-primary" type="button" hidden>Mulai</button>
-          <button id="leave-button" class="button button-quiet" type="button">Keluar</button>
+      <section id="game-screen" class="screen scene-desk is-centered" aria-labelledby="game-title" hidden>
+        <div class="popup game-popup">
+          <h1 id="game-title">Rahasia kamu</h1>
+          <p>Jangan tunjukkan kartu ini kepada pemain lain.</p>
+          <dl class="secret-card">
+            <dt>Peran</dt>
+            <dd id="secret-role">Menyiapkan rahasia...</dd>
+            <dt>Barang yang kamu pegang</dt>
+            <dd id="secret-item">Menyiapkan rahasia...</dd>
+          </dl>
+          <h2>Pemain dalam game</h2>
+          <ul id="game-player-list" class="game-players"></ul>
+          <p class="footnote">Petunjuk dan diskusi akan tersedia pada tahap berikutnya.</p>
         </div>
-        <p class="footnote">Status pemain akan diperbarui otomatis untuk semua orang di room.</p>
       </section>
-
-      <section id="game-screen" class="panel game-screen" aria-labelledby="game-title" hidden>
-        <p class="eyebrow">PERMAINAN DIMULAI</p>
-        <h2 id="game-title">Rahasia kamu</h2>
-        <p class="muted">Jangan tunjukkan kartu ini kepada pemain lain.</p>
-
-        <section class="secret-card" aria-label="Rahasia kamu">
-          <p class="eyebrow">PERAN</p>
-          <strong id="secret-role">Menyiapkan rahasia...</strong>
-          <p class="eyebrow">BARANG YANG KAMU PEGANG</p>
-          <strong id="secret-item">Menyiapkan rahasia...</strong>
-        </section>
-
-        <h3>Pemain dalam game</h3>
-        <ul id="game-player-list" class="player-list"></ul>
-        <p class="footnote">Clue dan diskusi akan tersedia pada tahap berikutnya.</p>
-      </section>
-
-      <footer class="page-footer">Game sosial untuk dimainkan bersama teman.</footer>
     </main>
 
     <script src="/socket.io/socket.io.js"></script>
+    <script src="/assets/karakter/pemain/karakter.js"></script>
     <script type="module" src="/js/main.js"></script>
   </body>
 </html>

@@ -3040,6 +3040,114 @@
    "byte": 2660,
    "lebar": 292,
    "tinggi": 100
+  },
+  {
+   "file": "ui/pratinjau-map/taman.webp",
+   "byte": 11558,
+   "lebar": 480,
+   "tinggi": 123
+  },
+  {
+   "file": "ui/pratinjau-map/pertokoan.webp",
+   "byte": 14888,
+   "lebar": 480,
+   "tinggi": 110
+  },
+  {
+   "file": "ui/pratinjau-map/kafe.webp",
+   "byte": 10688,
+   "lebar": 480,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/pratinjau-map/kafe-depan.webp",
+   "byte": 13774,
+   "lebar": 480,
+   "tinggi": 157
+  },
+  {
+   "file": "ui/pratinjau-map/kantor.webp",
+   "byte": 9060,
+   "lebar": 480,
+   "tinggi": 118
+  },
+  {
+   "file": "ui/pratinjau-map/kantor-depan.webp",
+   "byte": 12536,
+   "lebar": 480,
+   "tinggi": 140
+  },
+  {
+   "file": "ui/pratinjau-map/apartemen.webp",
+   "byte": 8420,
+   "lebar": 480,
+   "tinggi": 123
+  },
+  {
+   "file": "ui/pratinjau-map/apartemen-depan.webp",
+   "byte": 13360,
+   "lebar": 480,
+   "tinggi": 140
+  },
+  {
+   "file": "ui/pratinjau-map/gang.webp",
+   "byte": 10972,
+   "lebar": 480,
+   "tinggi": 133
+  },
+  {
+   "file": "ui/pratinjau-map/rs.webp",
+   "byte": 8088,
+   "lebar": 480,
+   "tinggi": 109
+  },
+  {
+   "file": "ui/pratinjau-map/rs-depan.webp",
+   "byte": 12798,
+   "lebar": 480,
+   "tinggi": 136
+  },
+  {
+   "file": "ui/pratinjau-map/polisi.webp",
+   "byte": 7648,
+   "lebar": 480,
+   "tinggi": 118
+  },
+  {
+   "file": "ui/pratinjau-map/polisi-depan.webp",
+   "byte": 13810,
+   "lebar": 480,
+   "tinggi": 140
+  },
+  {
+   "file": "ui/pratinjau-map/stasiun.webp",
+   "byte": 12848,
+   "lebar": 480,
+   "tinggi": 118
+  },
+  {
+   "file": "ui/pratinjau-map/stasiun-depan.webp",
+   "byte": 12282,
+   "lebar": 480,
+   "tinggi": 144
+  },
+  {
+   "file": "ui/pratinjau-map/lobi.webp",
+   "byte": 8862,
+   "lebar": 480,
+   "tinggi": 173
+  },
+  {
+   "file": "ui/pratinjau-map/sidang.webp",
+   "byte": 8022,
+   "lebar": 480,
+   "tinggi": 173
+  },
+  {
+   "file": "ui/latar/karakter-menu.webp",
+   "byte": 30842,
+   "lebar": 1080,
+   "tinggi": 250
   }
  ]
 }
