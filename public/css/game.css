@@ -1,0 +1,478 @@
+/* Layar pertandingan. Dasarnya memakai gaya .tutorial-* yang sama dengan tutorial. */
+.menu-points {
+  position: absolute;
+  top: 2.5rem;
+  right: 3rem;
+}
+
+/* Pemberitahuan turun sedikit supaya tidak menutupi tahap dan waktu. */
+body:has(#game-screen:not([hidden])) .notice { top: 14rem; }
+
+.game-timer {
+  display: inline-block;
+  min-width: 3.6em;
+  padding: 0 0.6rem;
+  border-radius: 0.8rem;
+  margin-left: 0.6rem;
+  background: var(--yellow);
+  font-variant-numeric: tabular-nums;
+}
+
+.game-timer:empty { display: none; }
+
+.game-timer.is-late {
+  color: #fff;
+  background: #b13a27;
+}
+
+#game-session {
+  color: #6a5f7c;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.game-side {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.game-clues {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.game-clues li {
+  display: grid;
+  padding: 0.6rem 1.2rem;
+  border: 0.3rem solid var(--line);
+  border-radius: 1.1rem;
+  background: var(--paper);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.game-clues li.is-done { background: #a8e6dc; }
+
+/* Tas dan barang */
+.item-button {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 0.3rem;
+  padding: 0.6rem;
+  border: 0.35rem solid var(--line);
+  border-radius: 1.2rem;
+  background: var(--paper);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.item-button:hover { background: #ffe9a8; }
+.item-button[aria-pressed="true"] { background: var(--yellow); }
+.item-button small { font-size: 1.3rem; font-weight: 500; }
+
+.item-button kbd {
+  position: absolute;
+  top: 0.3rem;
+  left: 0.3rem;
+}
+
+.game-items button { padding: 0.4rem; }
+
+.game-items img {
+  width: 6.4rem;
+  height: 6.4rem;
+}
+
+.item-row {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.item-row img { width: min(100%, 14rem); }
+.item-row.is-six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.item-row.is-six img { width: min(100%, 11rem); }
+.item-row.is-small { gap: 0.6rem; }
+.item-row.is-small img { width: 5.2rem; }
+.item-row.is-small small { display: none; }
+.item-row.is-small .item-button { border-width: 0.25rem; font-size: 1.2rem; }
+
+.game-item > img {
+  width: min(100%, 38rem);
+  margin: auto;
+}
+
+/* Panel tengah */
+.game-panel.is-wide { width: min(100%, 100rem); }
+
+.game-panel #game-panel-body {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+}
+
+#game-panel-body:empty,
+#game-panel-actions:empty,
+#game-panel-text:empty { display: none; }
+
+.game-secret {
+  padding: 1.2rem 1.6rem;
+  border: 0.35rem solid var(--line);
+  border-radius: 1.2rem;
+  color: #fff;
+  background: #b13a27;
+  font-weight: 700;
+}
+
+.game-screen .vote-card {
+  position: relative;
+  width: 13.2rem;
+  align-content: start;
+  gap: 0.4rem;
+  overflow-wrap: anywhere;
+}
+
+.game-screen .vote-card kbd {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+}
+
+.vote-card[aria-pressed="true"] {
+  background: var(--yellow);
+  box-shadow: 0 0 0 0.5rem var(--teal);
+}
+
+.vote-items {
+  display: flex;
+  justify-content: center;
+}
+
+.vote-items img { width: 3.8rem; }
+
+.vote-done {
+  padding: 0.3rem 0.9rem;
+  border-radius: 1rem;
+  background: #7fe0d2;
+  font: 700 1.2rem/1.2 Rubik, sans-serif;
+}
+
+.game-panel .button[aria-pressed="true"] { outline: 0.4rem solid var(--teal); }
+
+.vote-counts {
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Akhir kasus */
+.end-columns {
+  display: grid;
+  grid-template-columns: 24rem 1fr;
+  align-items: start;
+  gap: 2.5rem;
+  text-align: left;
+}
+
+.end-reveal {
+  display: grid;
+  gap: 1rem;
+}
+
+.end-reveal figure {
+  display: grid;
+  justify-items: center;
+  padding: 1rem;
+  border: 0.35rem solid var(--line);
+  border-radius: 1.4rem;
+  margin: 0;
+  background: #ffe9a8;
+}
+
+.end-reveal .character-svg,
+.end-reveal img { width: 14rem; }
+.end-reveal figcaption { font-weight: 700; text-align: center; }
+.end-text { font-size: 1.8rem; font-weight: 700; }
+.end-story h2 { margin: 1.2rem 0 0.4rem; color: #b13a27; font-size: 2rem; }
+.end-timeline { padding-left: 2.2rem; }
+.end-votes { font-size: 1.4rem; }
+
+/* Diskusi */
+.game-chat {
+  position: absolute;
+  right: 2rem;
+  bottom: 2.5rem;
+  display: flex;
+  width: 38rem;
+  max-height: 34rem;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.2rem;
+  border: 0.4rem solid var(--line);
+  border-radius: 1.6rem;
+  background: var(--paper);
+}
+
+.game-chat.is-docked {
+  top: 22rem;
+  max-height: none;
+}
+
+/* Panel obrolan menempel di kanan, jadi tas digeser ke kiri. */
+.game-items:has(~ .is-docked) {
+  left: 2rem;
+  transform: none;
+}
+
+.game-chat h2 { font-size: 1.9rem; }
+
+.game-chat ul {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+.game-chat .is-ghost { color: #6a5f7c; font-style: italic; }
+
+.game-chat form {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.game-chat input {
+  min-width: 0;
+  flex: 1;
+  padding: 0.8rem;
+  border: 0.3rem solid var(--line);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.game-opened {
+  position: absolute;
+  top: 13rem;
+  left: 2rem;
+  width: 27rem;
+  max-height: calc(100% - 28rem);
+  padding: 1.2rem;
+  border: 0.4rem solid var(--line);
+  border-radius: 1.6rem;
+  overflow-y: auto;
+  background: var(--paper);
+}
+
+.game-opened h2 { font-size: 1.9rem; }
+.game-opened h3 { margin: 0.8rem 0 0.4rem; font-size: 1.4rem; }
+
+/* Adegan pembuka */
+.game-cutscene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: background 1.2s;
+}
+
+.game-cutscene[data-step="1"] { background: #45101abf; }
+
+.game-cutscene-bar {
+  position: relative;
+  display: grid;
+  min-height: 15rem;
+  padding: 2rem 4rem;
+  color: #fff;
+  background: #17121f;
+  place-items: center;
+}
+
+.game-cutscene-bar h2 { font-size: 4rem; }
+
+.game-cutscene-bar p {
+  max-width: 90rem;
+  font-size: 2.1rem;
+  text-align: center;
+}
+
+.game-cutscene-bar .button {
+  color: var(--line);
+  position: absolute;
+  right: 3rem;
+  bottom: 1rem;
+}
+
+/* Peta kota */
+.game-map {
+  width: min(100%, 118rem, calc((100vh - 14rem) * 16 / 9));
+  padding: 1.4rem;
+  border: 0.4rem solid var(--line);
+  border-radius: 1.8rem;
+  background: var(--paper);
+}
+
+.game-map header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.city-map { position: relative; }
+
+.city-map img {
+  width: 100%;
+  border-radius: 1rem;
+}
+
+.city-map button {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--width);
+  height: 6%;
+  padding: 0;
+  border: 0;
+  border-radius: 0.8rem;
+  background: none;
+  transform: translate(-50%, -50%);
+}
+
+.city-map button span {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.city-map button:hover,
+.city-map button:focus-visible {
+  background: #f7cb4559;
+  box-shadow: 0 0 0 0.45rem var(--yellow);
+}
+
+.city-map button[aria-current="true"] { box-shadow: 0 0 0 0.45rem var(--teal); }
+
+.city-map .has-clue::after {
+  position: absolute;
+  top: -1.4rem;
+  right: -0.6rem;
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  border: 0.3rem solid var(--line);
+  border-radius: 50%;
+  color: #fff;
+  background: #d14a34;
+  content: "!";
+  font: 400 1.7rem/1 var(--title-font);
+  place-items: center;
+}
+
+.game-screen .notebook-sections { max-height: calc(100vh - 20rem); overflow-y: auto; }
+.game-screen .is-conclusion { color: #1d6d64; font-weight: 700; }
+
+/* Aturan room */
+.rules-popup fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+
+.rules-popup legend {
+  margin: auto;
+  font-weight: 700;
+}
+
+.rules-choices {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.6rem;
+}
+
+.rules-choices label {
+  padding: 1rem 1.6rem;
+  border: 0.35rem solid var(--line);
+  border-radius: 1.2rem;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.rules-choices label:has(:checked) { background: var(--yellow); }
+.rules-popup input { width: 1.8rem; height: 1.8rem; accent-color: var(--line); vertical-align: middle; }
+.rules-choices input { margin-right: 0.7rem; }
+.rules-check { font-weight: 700; }
+.rules-check small { display: block; font-size: 1.35rem; font-weight: 500; }
+#rules-note:empty { display: none; }
+
+@media (max-aspect-ratio: 1/1) {
+  body:has(#game-screen:not([hidden])) .notice { top: 26rem; }
+  .game-items:has(~ .is-docked) { left: 1rem; }
+  .game-screen .vote-card { width: 10rem; }
+  .game-side { grid-column: 1; }
+  .game-clues { display: none; }
+  .game-screen .tutorial-tools { grid-auto-flow: row; }
+
+  .item-row.is-six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .end-columns { grid-template-columns: 1fr; }
+  .end-reveal { grid-template-columns: 1fr 1fr; }
+
+  .game-items { grid-template-columns: repeat(6, 1fr); }
+  .game-items button { grid-template-columns: 1fr; }
+  .game-items img { width: 100%; height: auto; }
+  .game-items span { display: none; }
+
+  .game-chat {
+    right: 1rem;
+    bottom: 10rem;
+    left: 1rem;
+    width: auto;
+  }
+
+  .game-chat.is-docked { top: 52%; }
+
+  .game-opened {
+    top: 24rem;
+    right: 1rem;
+    left: 1rem;
+    width: auto;
+    max-height: 26%;
+  }
+
+  .game-cutscene-bar { padding: 2rem 2rem 7rem; }
+
+  .city-map {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .city-map img { grid-column: 1 / -1; }
+
+  .city-map button {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    height: auto;
+    min-height: 5rem;
+    border: 0.35rem solid var(--line);
+    background: #fff;
+    font-weight: 700;
+    transform: none;
+  }
+
+  .city-map button span {
+    position: static;
+    clip-path: none;
+    white-space: normal;
+  }
+}

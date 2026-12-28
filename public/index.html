@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/menu.css">
     <link rel="stylesheet" href="/css/tutorial.css">
+    <link rel="stylesheet" href="/css/game.css">
   </head>
   <body>
     <p id="notice" class="notice" role="status" aria-live="polite"></p>
@@ -24,6 +25,9 @@
       </section>
 
       <section id="menu-screen" class="screen scene-menu menu-screen" aria-labelledby="menu-title" hidden>
+        <p id="menu-points" class="count-chip menu-points" title="Poin dari kemenangan">
+          <img src="/assets/ui/ikon/bintang.webp" alt="Poin"><span></span>
+        </p>
         <h1 id="menu-title"><img src="/assets/ui/logo/logo-one-of-us.webp" alt="One Of Us" width="668" height="408"></h1>
         <nav id="main-menu" class="main-menu" aria-label="Menu utama">
           <button class="menu-option is-selected" type="button" data-menu-action="play" aria-current="true">
@@ -49,23 +53,24 @@
         <div class="book">
           <div class="book-page">
             <h2>Peran</h2>
-            <p><strong>Investigator</strong> menemukan Impostor lewat voting.</p>
-            <p><strong>Impostor</strong> berbaur dan menjaga agar tidak ketahuan.</p>
-            <h2>Jalannya permainan</h2>
+            <p><strong>Investigator</strong> (5 orang) menemukan Impostor lewat voting.</p>
+            <p><strong>Impostor</strong> (1 orang) membawa alat kejahatan dan harus lolos tiga sesi.</p>
+            <h2>Empat tahap tiap sesi</h2>
             <ol class="steps">
-              <li>Terima peran rahasia dan enam barang</li>
-              <li>Jelajahi kota dan tanyai para saksi</li>
-              <li>Diskusikan petunjuk dan alibi</li>
-              <li>Voting orang yang paling mencurigakan</li>
-              <li>Ulangi sampai salah satu pihak menang</li>
+              <li>Eksplorasi: periksa TKP dan tanyai dua saksi</li>
+              <li>Buka tas: pilih satu pemain, tiga barangnya terlihat</li>
+              <li>Diskusi: cocokkan petunjuk, alibi, dan isi tas</li>
+              <li>Voting: tersingkir jika dipilih lebih dari separuh</li>
             </ol>
+            <p>Satu kasus punya paling banyak tiga sesi. Kalau tim salah menyingkirkan orang,
+              Impostor boleh mengeliminasi satu Investigator di sesi berikutnya.</p>
           </div>
           <div class="book-page">
             <h2>Kontrol</h2>
             <dl class="controls">
               <dt><kbd>A</kbd><kbd>D</kbd></dt><dd>Bergerak ke kiri dan kanan (atau tombol panah)</dd>
               <dt><kbd>E</kbd></dt><dd>Periksa benda, bicara dengan saksi, buka pintu</dd>
-              <dt><kbd>1</kbd> sampai <kbd>6</kbd></dt><dd>Pegang atau simpan barang</dd>
+              <dt><kbd>1</kbd> sampai <kbd>6</kbd></dt><dd>Tunjukkan barang ke pemain di dekatmu, atau simpan lagi</dd>
               <dt><kbd>Tab</kbd></dt><dd>Buka buku catatan</dd>
               <dt><kbd>Enter</kbd><kbd>T</kbd></dt><dd>Kirim obrolan</dd>
               <dt><kbd>Q</kbd></dt><dd>Eliminasi, khusus Impostor</dd>
@@ -285,27 +290,133 @@
         <div class="lobby-footer">
           <p id="lobby-help"></p>
           <div class="lobby-actions">
+            <button id="rules-button" class="button button-white" type="button">Aturan room</button>
             <button id="add-bot-button" class="button button-white" type="button" hidden>+ Tambah rekan bot</button>
             <button id="ready-button" class="button button-teal" type="button"></button>
             <button id="start-button" class="button" type="button" hidden>Mulai kasus</button>
           </div>
         </div>
+        <div id="rules-popup" class="tutorial-overlay" role="dialog" aria-labelledby="rules-title" hidden>
+          <form id="rules-form" class="popup rules-popup">
+            <h1 id="rules-title">Aturan room</h1>
+            <fieldset><legend>Waktu investigasi</legend><div id="rules-exploration" class="rules-choices"></div></fieldset>
+            <fieldset><legend>Waktu diskusi</legend><div id="rules-discussion" class="rules-choices"></div></fieldset>
+            <label class="rules-check">
+              <input id="rules-secret" type="checkbox"> Voting rahasia
+              <small>Pilihan suara baru terlihat setelah kasus selesai.</small>
+            </label>
+            <p id="rules-note"></p>
+            <div class="tutorial-choices">
+              <button id="rules-cancel" class="button button-white" type="button">Batal</button>
+              <button id="rules-save" class="button" type="submit">Simpan aturan</button>
+            </div>
+          </form>
+        </div>
       </section>
 
-      <section id="game-screen" class="screen scene-desk is-centered" aria-labelledby="game-title" hidden>
-        <div class="popup game-popup">
-          <h1 id="game-title">Rahasia kamu</h1>
-          <p>Jangan tunjukkan kartu ini kepada pemain lain.</p>
-          <dl class="secret-card">
-            <dt>Peran</dt>
-            <dd id="secret-role">Menyiapkan rahasia...</dd>
-            <dt>Barang yang kamu pegang</dt>
-            <dd id="secret-item">Menyiapkan rahasia...</dd>
-          </dl>
-          <h2>Pemain dalam game</h2>
-          <ul id="game-player-list" class="game-players"></ul>
-          <p class="footnote">Petunjuk dan diskusi akan tersedia pada tahap berikutnya.</p>
+      <section id="game-screen" class="screen tutorial-screen game-screen" aria-labelledby="game-phase" hidden>
+        <canvas id="game-canvas" aria-hidden="true"></canvas>
+        <button id="game-prompt" class="tutorial-prompt" type="button" hidden>
+          <kbd>E</kbd><span id="game-prompt-label"></span>
+        </button>
+        <div id="game-marker" class="tutorial-marker" hidden></div>
+
+        <div class="tutorial-top">
+          <div class="game-side">
+            <button id="game-exit" class="icon-button" type="button" aria-label="Keluar dari pertandingan">
+              <img src="/assets/ui/tombol/ikon-keluar.webp" alt="" width="100" height="100">
+            </button>
+            <ul id="game-clues" class="game-clues" aria-label="Petunjuk sesi ini"></ul>
+          </div>
+          <div class="tutorial-task">
+            <span id="game-session"></span>
+            <h1><span id="game-phase"></span> <span id="game-timer" class="game-timer" role="timer"></span></h1>
+            <p id="game-hint" aria-live="polite"></p>
+          </div>
+          <div class="tutorial-tools">
+            <button id="game-open-notebook" class="button button-white button-small" type="button">Catatan (Tab)</button>
+            <button id="game-open-chat" class="button button-white button-small" type="button">Obrolan (T)</button>
+            <button id="game-kill" class="button button-red button-small" type="button">Eliminasi (Q)</button>
+          </div>
         </div>
+
+        <div id="game-touch" class="tutorial-touch">
+          <button type="button" data-code="KeyA" aria-label="Jalan ke kiri">&lsaquo;</button>
+          <button type="button" data-code="KeyD" aria-label="Jalan ke kanan">&rsaquo;</button>
+        </div>
+        <div id="game-items" class="tutorial-items game-items" role="group" aria-label="Isi tasmu"></div>
+
+        <div id="game-opened" class="game-opened" hidden></div>
+        <div id="game-chat" class="game-chat" hidden>
+          <h2 id="game-chat-title">Obrolan</h2>
+          <ul id="game-chat-log" aria-live="polite"></ul>
+          <form id="game-chat-form">
+            <input id="game-message" type="text" maxlength="120" autocomplete="off" aria-label="Pesan" placeholder="Tulis pesan">
+            <button class="button button-small" type="submit">Kirim</button>
+          </form>
+        </div>
+
+        <div id="game-cutscene" class="game-cutscene" hidden>
+          <div class="game-cutscene-bar"><h2 id="game-cutscene-title"></h2></div>
+          <div class="game-cutscene-bar">
+            <p id="game-cutscene-text" aria-live="polite"></p>
+            <button id="game-cutscene-skip" class="button button-white button-small" type="button">Lewati</button>
+          </div>
+        </div>
+
+        <div id="game-panel" class="tutorial-overlay" role="dialog" aria-labelledby="game-panel-title" hidden>
+          <div class="popup game-panel">
+            <h1 id="game-panel-title"></h1>
+            <p id="game-panel-text"></p>
+            <div id="game-panel-body"></div>
+            <div id="game-panel-actions" class="tutorial-choices"></div>
+          </div>
+        </div>
+        <div id="game-dialog" class="tutorial-dialog" aria-live="polite" hidden>
+          <h2 id="game-speaker"></h2>
+          <p id="game-line"></p>
+          <button id="game-next" class="button button-small" type="button">Lanjut (E)</button>
+        </div>
+        <div id="game-map" class="tutorial-overlay" role="dialog" aria-labelledby="game-map-title" hidden>
+          <div class="game-map">
+            <header>
+              <h2 id="game-map-title">Mau pergi ke mana?</h2>
+              <button id="game-close-map" class="button button-small" type="button">Tetap di sini (Esc)</button>
+            </header>
+            <div id="game-map-areas" class="city-map"></div>
+          </div>
+        </div>
+        <div id="game-notebook" class="tutorial-overlay" role="dialog" aria-labelledby="game-notebook-title" hidden>
+          <div class="tutorial-notebook">
+            <header>
+              <h2 id="game-notebook-title">Buku catatan</h2>
+              <button id="game-close-notebook" class="button button-small" type="button">Tutup (Tab)</button>
+            </header>
+            <div id="game-notes" class="notebook-sections"></div>
+          </div>
+        </div>
+        <div id="game-item" class="tutorial-overlay" role="dialog" aria-labelledby="game-item-name" hidden>
+          <div class="popup game-item">
+            <img id="game-item-picture" alt="" width="512" height="512">
+            <h1 id="game-item-name"></h1>
+            <p id="game-item-trait"></p>
+            <div class="tutorial-choices">
+              <button id="game-item-hold" class="button" type="button"></button>
+              <button id="game-item-close" class="button button-white" type="button">Tutup</button>
+            </div>
+          </div>
+        </div>
+        <div id="game-confirm" class="tutorial-overlay" role="dialog" aria-labelledby="game-confirm-title" hidden>
+          <div class="popup">
+            <h1 id="game-confirm-title">Keluar dari kasus?</h1>
+            <p id="game-confirm-text"></p>
+            <div class="tutorial-choices">
+              <button id="game-stay" class="button" type="button">Lanjut main</button>
+              <button id="game-leave" class="button button-white" type="button">Keluar</button>
+            </div>
+          </div>
+        </div>
+        <div id="game-loading" class="tutorial-overlay tutorial-loading"><span>Memuat...</span></div>
       </section>
     </main>
 

@@ -402,7 +402,7 @@ function startSession({ character, options, onExit, onMultiplayer, onError }) {
     talk([
       [COORDINATOR, "Bobi mendapat 3 dari 4 suara, lebih dari 50%. Bobi tersingkir, dan dia memang Impostor!"],
       [COORDINATOR, "Dia mengaku tidak ke kafe, padahal saksi melihat orang berbadan merah membeli kopi di sana."],
-      [COORDINATOR, "Terakhir, coba jadi Impostor. Kamu bisa mengeliminasi satu Investigator pada ronde 3, 6, 9, dan seterusnya."],
+      [COORDINATOR, "Terakhir, coba jadi Impostor. Kalau tim salah menyingkirkan orang, kamu boleh mengeliminasi satu Investigator di sesi berikutnya."],
       [COORDINATOR, "Syaratnya, targetmu dekat dan tidak ada Investigator lain yang melihat. Setelah itu kamu diam selama 1,5 detik."]
     ], enterNight);
   }

@@ -14,8 +14,17 @@ const npcsIn = (mapId) => layerMaps[mapId].malam
 
 const coordinatorX = npcsIn(HALL).find((npc) => npc.sprite === "koordinator-kasus").x;
 
+const PERSON_HALF = 130;
+const STEPS = [0, -150, 150, -300, 300, -450, 450];
+
+// Meja dan benda depan lain akan menutupi orang yang berdiri di baliknya.
+const isHidden = (mapId, x) => layerMaps[mapId].malam
+  .filter((layer) => layer.urutan === 5)
+  .flatMap((layer) => layer.benda)
+  .some((item) => !item.hanyaSaatTKP && item.x < x + PERSON_HALF && item.x + item.lebar > x - PERSON_HALF);
+
 // Saksi menggantikan NPC bergambar sama di map itu. Kalau tidak ada, saksi berdiri di titik
-// petunjuk yang paling jauh dari NPC lain, pintu, dan TKP.
+// petunjuk yang paling jauh dari NPC lain, pintu, dan TKP, digeser kalau tertutup benda.
 function witnessX(mapId, sprite) {
   const npcs = npcsIn(mapId);
   const existing = npcs.find((npc) => npc.sprite === sprite);
@@ -25,7 +34,8 @@ function witnessX(mapId, sprite) {
   const map = maps.get(mapId);
   const taken = [...npcs, ...map.pintu, ...(map.tkp ? [map.tkp] : [])].map((spot) => spot.x);
   const room = (x) => Math.min(...taken.map((other) => Math.abs(other - x)));
-  return map.petunjuk.map((spot) => spot.x).sort((a, b) => room(b) - room(a))[0];
+  const spot = map.petunjuk.map((entry) => entry.x).sort((a, b) => room(b) - room(a))[0];
+  return STEPS.map((step) => spot + step).find((x) => !isHidden(mapId, x) && room(x) >= PERSON_HALF * 2) ?? spot;
 }
 
 // Menu teleport menuju bagian luar area, tepat di depan pintunya.

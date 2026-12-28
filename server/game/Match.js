@@ -472,7 +472,9 @@ class Match {
       player.lostAt = this.now();
       player.moving = false;
       this.dirtyMaps.add(player.map);
-      this.sync();
+      if (!this.ending) {
+        this.sync();
+      }
     }
   }
 
@@ -601,6 +603,7 @@ class Match {
       cutscene: phase === "cutscene"
         ? {
           x: city.maps.get(this.case.tkp.map).tkp.x,
+          total: this.endsAt - this.phaseAt,
           lines: [this.case.cutscene.awal, this.case.cutscene.kejadian, this.case.cutscene.akhir]
         }
         : null,

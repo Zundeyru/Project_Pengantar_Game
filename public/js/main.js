@@ -11,6 +11,7 @@ import * as testMapScreen from "./screens/testmap.js";
 import * as placeholderScreen from "./screens/placeholder.js";
 import { createMenuStage } from "./menu-stage.js";
 import { createRouter } from "./core/router.js";
+import { addPoints, loadPoints } from "./points.js";
 import { loadCharacterProfile, saveCharacterProfile } from "./character-profile.js";
 
 const socket = window.io();
@@ -32,31 +33,31 @@ let currentRoom = null;
 let appConfig = null;
 let characterProfile = null;
 let profileAppliedRoom = null;
-let currentGameState = null;
-let currentGameSecret = null;
+// Kunci untuk masuk lagi kalau koneksi putus atau halaman dimuat ulang saat bermain.
+// Halaman uji membuka enam klien sekaligus, jadi tiap klien punya kunci sendiri.
+const query = new URLSearchParams(window.location.search);
+const SEAT_KEY = `murder-mystery.seat${query.get("klien") || ""}`;
+let selfId = null;
 
 function showNotice(message = "") {
   notice.textContent = message;
 }
 
 function showMenu() {
-  currentRoom = null;
-  currentGameState = null;
-  currentGameSecret = null;
+  forgetSeat();
   router.show("menu", menuActions(), { reset: true });
 }
 
 function showStartPrompt() {
-  currentRoom = null;
+  forgetSeat();
   profileAppliedRoom = null;
-  currentGameState = null;
-  currentGameSecret = null;
   showNotice("");
   router.show("start", { onStart: showMenu }, { reset: true });
 }
 
 function menuActions() {
   return {
+    points: loadPoints(),
     onPlay: () => router.show("mode", modeActions()),
     onCustomize: () => router.show("customize", customizeContext()),
     onHelp: () => router.show("help", { onBack: () => router.back() }),
@@ -124,20 +125,78 @@ function showPlaceholder(title, message) {
 }
 
 function showLobby(room) {
-  currentRoom = room;
   router.show("lobby", {
     room,
-    socketId: socket.id,
+    selfId,
     config: appConfig,
     actions: {
       onReady: (ready) => request("player:ready", { ready }),
       onStart: () => request("room:start"),
       onLeave: leaveToMenu,
+      onSaveRules: (settings) => request("room:settings", { settings }),
       onAddBot: () => request("room:add-bot"),
       onRemoveBot: (id) => request("room:remove-bot", { id }),
       onCopy: () => copyRoomCode(room.code)
     }
   });
+}
+
+function showGame(state) {
+  if (router.current() === "game") {
+    gameScreen.update(state);
+    return;
+  }
+  router.show("game", {
+    state,
+    options: appConfig.characterOptions,
+    act: (action, data) => new Promise((resolve) => {
+      if (!socket.connected) {
+        resolve({ error: "Koneksi terputus. Menyambungkan lagi..." });
+        return;
+      }
+      socket.emit("match:act", { action, data }, resolve);
+    }),
+    onPoints: addPoints,
+    onNotice: showNotice,
+    onLeave: leaveToMenu,
+    onLobby: () => (currentRoom ? showLobby(currentRoom) : showMenu())
+  }, { reset: true });
+}
+
+function saveSeat({ room, playerId, token }) {
+  selfId = playerId;
+  try {
+    sessionStorage.setItem(SEAT_KEY, JSON.stringify({ code: room.code, token }));
+  } catch (error) {
+    console.error("Kunci untuk masuk lagi tidak bisa disimpan.", error);
+  }
+}
+
+function loadSeat() {
+  try {
+    return JSON.parse(sessionStorage.getItem(SEAT_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function forgetSeat() {
+  currentRoom = null;
+  selfId = null;
+  try {
+    sessionStorage.removeItem(SEAT_KEY);
+  } catch {
+    // Penyimpanan dimatikan, jadi tidak ada yang perlu dihapus.
+  }
+}
+
+async function enterRoom(eventName, payload) {
+  const result = await request(eventName, payload);
+  if (result.ok) {
+    saveSeat(result);
+    receiveRoom(result.room);
+  }
+  return result;
 }
 
 async function copyRoomCode(code) {
@@ -173,11 +232,12 @@ function request(eventName, payload = {}) {
 }
 
 homeScreen.bindHome({
-  onCreate: (name) => request("room:create", { name }),
-  onJoin: (name, code) => request("room:join", { name, code }),
+  onCreate: (name) => enterRoom("room:create", { name }),
+  onJoin: (name, code) => enterRoom("room:join", { name, code }),
   onBack: () => router.back()
 });
 createMenuStage(document.querySelector("#menu-stage"));
+const savedSeat = loadSeat();
 showStartPrompt();
 
 // Browser dapat memulihkan halaman dari back-forward cache tanpa memuat ulang JS.
@@ -201,6 +261,9 @@ document.addEventListener("keydown", (event) => {
   }
   if (router.current() === "lobby") {
     event.preventDefault();
+    if (lobbyScreenModule.closeRules()) {
+      return;
+    }
     leaveToMenu();
   } else if (router.current() !== "start" && router.current() !== "menu") {
     event.preventDefault();
@@ -217,7 +280,7 @@ socket.on("app:config", (config) => {
   );
   homeScreen.setCodeLength(config.roomCodeLength);
   document.querySelector("#player-name").maxLength = config.playerNameMaxLength;
-  if (currentRoom) {
+  if (currentRoom && router.current() === "lobby") {
     showLobby(currentRoom);
   } else if (router.current() === "home") {
     homeScreen.show(homeContext());
@@ -226,13 +289,20 @@ socket.on("app:config", (config) => {
   }
 });
 
-socket.on("room:state", (room) => {
-  if (router.current() === "game") {
+socket.on("room:state", receiveRoom);
+
+function receiveRoom(room) {
+  // Kiriman pertama bisa datang sebelum server memberi tahu id pemain ini.
+  if (!selfId) {
+    return;
+  }
+  currentRoom = room;
+  if (router.current() === "game" || room.started) {
     return;
   }
   showNotice("");
-  const self = room.players.find((player) => player.id === socket.id);
-  const profileKey = `${room.code}:${socket.id}`;
+  const self = room.players.find((player) => player.id === selfId);
+  const profileKey = `${room.code}:${selfId}`;
   if (
     self &&
     characterProfile &&
@@ -249,31 +319,59 @@ socket.on("room:state", (room) => {
     profileAppliedRoom = profileKey;
   }
   showLobby(room);
-});
+}
 
 socket.on("room:closed", () => {
+  if (!currentRoom) {
+    return;
+  }
   profileAppliedRoom = null;
   showMenu();
   showNotice("Room ditutup karena semua pemain sudah keluar.");
 });
 
-socket.on("game:started", (state) => {
-  currentGameState = state;
-  router.show("game", { state, secret: currentGameSecret }, { reset: true });
-  showNotice("");
+socket.on("match:state", (state) => {
+  if (appConfig) {
+    selfId = state.me.id;
+    currentRoom = { ...currentRoom, code: state.code, started: state.phase !== "end" };
+    showGame(state);
+  }
 });
+socket.on("match:people", (data) => gameScreen.updatePeople(data));
+socket.on("match:chat", (message) => gameScreen.addChat(message));
 
-socket.on("game:secret", (secret) => {
-  currentGameSecret = secret;
-  if (currentGameState && router.current() === "game") {
-    gameScreen.render(currentGameState, currentGameSecret);
+// Tersambung (lagi). Kalau pertandingan masih berjalan, kembali ke slot yang sama.
+socket.on("connect", async () => {
+  showNotice("");
+  const seat = currentRoom?.started || router.current() === "game" ? loadSeat() : savedSeat;
+  if (!seat || (selfId && !currentRoom?.started)) {
+    return;
+  }
+  const result = await new Promise((resolve) => socket.emit("room:rejoin", seat, resolve));
+  if (result.ok) {
+    saveSeat(result);
+    currentRoom = result.room;
+  } else if (router.current() === "game") {
+    showMenu();
+    showNotice("Pertandingan sudah selesai atau waktumu untuk masuk lagi sudah habis.");
+  }
+});
+socket.on("disconnect", () => {
+  if (currentRoom?.started) {
+    showNotice("Koneksi terputus. Menyambungkan lagi, slotmu disimpan 30 detik.");
+  } else if (currentRoom) {
+    showMenu();
+    showNotice("Koneksi terputus. Silakan sambungkan kembali dan gabung ke room.");
   }
 });
 
-socket.on("connect", () => showNotice(""));
-socket.on("disconnect", () => {
-  if (currentRoom) {
-    showMenu();
-    showNotice("Koneksi terputus. Silakan sambungkan kembali dan gabung ke room.");
+// Dipakai tools/uji-multiplayer.html. Server hanya mengizinkannya kalau MODE_UJI=1.
+socket.on("app:config", ({ testMode }) => {
+  if (testMode) {
+    window.uji = {
+      masuk: (name, code) => enterRoom(code ? "room:join" : "room:create", { name, code }),
+      kirim: request,
+      room: () => currentRoom
+    };
   }
 });

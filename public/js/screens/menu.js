@@ -12,6 +12,8 @@ export function show(actions) {
   let selectedIndex = 0;
 
   screen.hidden = false;
+  document.querySelector("#menu-points").hidden = !actions.points;
+  document.querySelector("#menu-points span").textContent = `${actions.points} poin`;
   updateSelection(true);
 
   for (const [action, callback] of menuActions) {
