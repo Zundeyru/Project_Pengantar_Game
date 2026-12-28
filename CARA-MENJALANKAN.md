@@ -55,10 +55,10 @@ Lain kali, cukup ulangi langkah 2 sampai 5.
 | Mode | Isi |
 |---|---|
 | **Tutorial** | Sembilan tahap latihan untuk satu pemain |
-| **Multiplayer** | Buat room atau gabung dengan kode 5 karakter. Minimal 3 pemain, maksimal 6. Kekurangan orang bisa diisi dengan **Tambah rekan bot** |
+| **Multiplayer** | Buat room atau gabung dengan kode 5 karakter. Dimulai dengan tepat 6 pemain. Kekurangan orang bisa diisi dengan **Tambah rekan bot** |
 | **Tes map** | Menjelajahi semua map dan melihat tata letaknya |
 
-Multiplayer saat ini baru sampai pembagian peran dan barang rahasia.
+Satu pertandingan berisi satu kasus acak dengan paling banyak tiga sesi. Tiap sesi: eksplorasi, buka tas, diskusi, voting.
 
 ## Bermain dengan teman di Wi-Fi yang sama
 
@@ -84,6 +84,17 @@ Kalau tampilannya masih yang lama, tekan **Ctrl+F5** di browser.
 | `Cannot find module` | Jalankan `npm install` sekali, lalu jalankan server lagi |
 | `EADDRINUSE` | Server lain masih menyala. Tekan **Ctrl+C** di terminal lamanya, lalu jalankan lagi |
 | Halaman tidak bisa dibuka | Pastikan terminal server masih terbuka dan alamatnya `http://localhost:3000` |
+
+## Mencoba multiplayer sendirian
+
+Jalankan server dalam mode uji (PowerShell), lalu buka <http://localhost:3000/uji>:
+
+```
+$env:MODE_UJI = "1"
+node server/index.js
+```
+
+Di halaman itu enam klien terbuka sekaligus. Kasus, Impostor, dan kecepatannya bisa dipilih. Tutup terminalnya setelah selesai supaya mode uji mati lagi.
 
 ## Menjalankan tes
 

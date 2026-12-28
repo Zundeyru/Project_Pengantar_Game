@@ -6,6 +6,7 @@ Sumber kebenaran:
 - `docs/GDD.pdf` — Game Design Document terbaru (Progres 7, sampai bagian 8 Levels).
 - `assets/` — semua aset yang dimuat game (lihat **Struktur aset**).
 - `referensi/` — mockup layar, konsep, dan sumber PNG satuan. **Jangan dimuat game.**
+- `docs/kasus-dan-item.json` — **acuan utama** cerita, 36 item, dan alur pertandingan. Kalau GDD bertentangan, ikuti JSON ini.
 - `CARA-MENJALANKAN.md` — panduan menjalankan game. `node_modules/` sengaja ikut di-push; setelah menambah paket, folder itu ikut di-commit.
 - `docs/audit-aset.md`, `docs/layer-map.md` — catatan audit aset dan layer.
 - File ini — ringkasan keputusan desain. Kalau GDD dan UI bertentangan, lihat bagian **"Bentrok yang belum diputuskan"** di bawah dan tanyakan ke user sebelum memilih.
@@ -24,14 +25,17 @@ assets/
   map/<id-map>/siang|malam/ utama, depan-<benda>, cahaya (hanya malam), dan latar milik map itu
   map/bersama/siang|malam/  latar yang dipakai beberapa map, latar-dekat (dekat-*), garis-polisi
   map/peta-samping.js       penggambar map prosedural (sumber gambar, tidak perlu dimuat game)
+  item/mencurigakan|aman/   36 item, <id>-256.webp (inventaris) dan <id>-512.webp (periksa)
   karakter/pemain/          karakter-pemain.webp, animasi webm, karakter.js
   karakter/aksesori/        1024x1024, satu titik jangkar dengan karakter-pemain.webp
   karakter/npc/<nama>/      diam, animasi-diam, animasi-jalan (satu versi untuk siang dan malam)
-  data/                     data-map.json, layer-map.json, manifest.json
+  data/                     data-map.json, layer-map.json, item.json, manifest.json
 referensi/
-  ui-layar/  konsep-karakter/  map-satuan/ (PNG asli + susunan-map-siang|malam.json)
+  ui-layar/  konsep-karakter/  map-satuan/ (PNG asli + susunan-map-siang|malam.json)  peta-kota/ (PNG asli)
 tools/
-  cek-path.js  server-uji.js  uji-paralaks.html
+  cek-path.js  cek-kasus.js  server-uji.js  uji-paralaks.html  uji-multiplayer.html
+server/data/
+  kasus.json (jawaban kasus, rahasia)  sifat-item.json (sifat item dan syarat tiap sesi)
 ```
 - **Penamaan**: huruf kecil, kata dipisah tanda hubung, tanpa spasi atau tanda kurung.
 - Gambar game memakai **WebP**. Path di `assets/data/` relatif terhadap `assets/`.
@@ -39,27 +43,35 @@ tools/
 - `assets/ui/latar/karakter-menu.webp` (6 kotak 180×250) dipotong dari `latar-menu-utama.webp`; menu memakai itu + `latar-menu-tanpa-karakter.webp`.
 - **Hemat jaringan**: animasi menu dibuat dengan CSS, bukan video/GIF. Server mengompresi teks dan menyimpan gambar di cache browser sehari (setelah mengganti gambar, tekan Ctrl+F5).
 - Setelah mengubah aset atau JSON, jalankan `node tools/cek-path.js`. File baru juga perlu didaftarkan di `manifest.json`.
+- **Data kasus**: ubah `docs/kasus-dan-item.json`, lalu jalankan `node tools/cek-kasus.js --tulis`. Skrip itu mengecek isinya dan membuat `server/data/kasus.json` dan `assets/data/item.json`. Kasus **tidak boleh** ditaruh di `assets/`, karena folder itu bisa dibuka lewat browser.
+- `assets/ui/peta-kota/siang|malam.webp` dipakai menu teleport. Letak labelnya di `public/js/game/city-map.js`.
 - Pratinjau di `assets/ui/pratinjau-map/<id>.webp` (480 px) dipakai denah Tes map. Buat ulang kalau gambar map berubah.
 - Melihat map: mode **Tes map** di game, atau `node tools/server-uji.js`, lalu buka http://localhost:8123/tools/uji-paralaks.html.
 - Server game menyajikan `public/` di `/` dan `assets/` di `/assets`. `referensi/` dan `tools/` tidak disajikan.
 
 ## Konsep inti
 - Berbasis browser. Tombol **Main** membuka pilihan **Tutorial** (satu pemain) dan **Multiplayer**. Mode offline/kasus solo tidak dibuat; kekurangan orang diisi **rekan bot** di room.
-- Online: maks **6 pemain** per room, bergabung dengan **kode room 5 karakter** (contoh `KF7QX`). Pembuat room = host lobi (ikon mahkota), bisa mengubah aturan room.
+- Online: **tepat 6 pemain** untuk mulai (rekan bot dihitung), bergabung dengan **kode room 5 karakter** (contoh `KF7QX`). Pembuat room = host lobi (ikon mahkota), bisa mengubah aturan room.
 - Peran dibagi acak & privat **per pertandingan**: **1 Impostor**, sisanya **Investigator**.
 - **Koordinator Kasus NSIU (Host)** = NPC yang dijalankan sistem, di luar 6 slot, tidak bisa dieliminasi, tidak ikut voting. Berkacamata merah, kumis, jas, lencana NSIU.
 - Cerita: tim NSIU (National Special Investigation Unit) menyelidiki pembunuhan di kota kecil; salah satu anggota tim adalah penyusup (Impostor). Motif Impostor sengaja misteri.
 
 ## Aturan
-- Setiap pemain menerima **6 barang** dengan kombinasi berbeda (ada barang aman dan barang yang mengarah ke bukti senjata). Barang bukan bukti mutlak.
-- Satu ronde: **Eksplorasi (45/60/90 dtk, default 60)** → **Diskusi (60/90 dtk, default 90; gerak dikunci, layar ruang sidang)** → **Voting**.
-- Voting: tersingkir jika **> 50% suara pemain hidup**. Ada **Skip Vote**. Seri = tidak ada yang tersingkir. Opsi **Voting rahasia** (pilihan disembunyikan sampai permainan selesai).
-- Impostor bisa eliminasi **1 Investigator pada ronde kelipatan 3** (3, 6, 9, ...), saat eksplorasi. Syarat: jarak ≤ 1,2 m dari target **dan** tidak dalam garis pandang Investigator lain. Tombol **Q**. Setelah membunuh, Impostor kaku 1,5 dtk. Korban jadi siluet kapur.
+Sumbernya bagian `aturan` di `docs/kasus-dan-item.json`. Angkanya di `server/config.js` (`match`).
+- Satu pertandingan = **1 kasus acak** dari 5 kasus, **maksimal 3 sesi**. Tidak ada ronde kelipatan 3.
+- Tiap pemain membawa **6 barang: 3 mencurigakan + 3 aman**. Ke-36 item terbagi habis. Alat kejahatan selalu di tas Impostor, dan barang yang masih cocok setelah sesi 2 ditaruh di tas lain.
+- Pembukaan (sekali): peran → berkumpul di Gedung Kantor → adegan pembuka → pengarahan Koordinator.
+- Tiap sesi: **Eksplorasi** (45/60/90 dtk, default 60) → **Buka tas** (15 dtk, suara terbanyak, seri diundi) → **Diskusi** (50/60/90 dtk, default 50, di map `sidang`) → **Voting** (25 dtk).
+- Eksplorasi: 1 objek TKP + 2 saksi khusus sesi itu. Setelah dua temuan, kesimpulan sesi masuk ke buku catatan.
+- Voting: tersingkir jika **> 50% suara pemain hidup**. Bisa dilewati. Seri = tidak ada yang tersingkir. **Voting rahasia** menyembunyikan pilihan sampai kasus selesai.
+- Kalau yang tersingkir **bukan** Impostor, Impostor mendapat **satu** kesempatan eliminasi (**Q**) di eksplorasi berikutnya. Syarat: jarak ≤ 1,2 m (200 satuan) dan tidak ada Investigator hidup lain dalam 1280 satuan di map itu. Setelahnya kaku 1,5 dtk. Tidak dipakai = hangus.
+- Tiga barang mencurigakan milik pemain yang gugur langsung terbuka untuk semua.
 - Menang:
-  - Investigator: Impostor tersingkir lewat voting.
-  - Impostor: jumlah Investigator hidup = jumlah Impostor (1:1), atau batas maksimal ronde habis.
-- Pemain tersingkir → **spectator**: tak terlihat, tidak bisa interaksi/voting, chat di kanal spectator terpisah.
-- Di akhir permainan identitas Impostor diungkap ke semua pemain.
+  - Investigator: Impostor tersingkir lewat voting, atau Impostor keluar.
+  - Impostor: tinggal 1 Investigator, atau lolos dari voting sesi 3.
+- Pemenang mendapat 100 poin (disimpan di browser, `public/js/points.js`).
+- Pemain tersingkir → **penonton**: tak terlihat orang lain, bisa berkeliling, tidak bisa memeriksa/memilih, obrolannya terpisah.
+- Koneksi putus: slot disimpan 30 detik. Lewat itu dianggap tersingkir.
 
 ## Keandalan informasi
 - Petunjuk Host & objek TKP: **selalu benar**.
@@ -84,7 +96,10 @@ tools/
 - **Game 2D tampak samping (side-view).** Pemain hanya bergerak di sumbu X (kiri-kanan) di atas satu garis lantai. Tidak ada lompat, tidak ada gravitasi, tidak ada inersia (kecepatan langsung 0 saat tombol dilepas).
 - Kamera mengikuti pemain secara horizontal; latar memakai **paralaks** (lihat Sistem peta).
 - Ruang di balik tembok/ruangan lain tidak terlihat karena tiap ruangan adalah map terpisah. Fog-of-war raycast top-down dari GDD 4.3 **tidak dipakai**.
-- Realtime WebSocket, server authoritative (role dikirim privat, timer dari server).
+- Realtime WebSocket, server authoritative. `server/game/Match.js` = mesin tahap; `snapshot(player)` di sana adalah **satu-satunya** jalan data pertandingan ke browser. Jangan menambah alat, kronologi, tas tertutup, atau sesi berikutnya ke situ sebelum tahap `end` (dijaga `tests/game.test.js`).
+- Event: `match:state` (keadaan lengkap per pemain), `match:people` (posisi orang di map yang sama, 10×/dtk), `match:chat`, dan `match:act` untuk semua aksi.
+- Layar pertandingan: `public/js/screens/game.js` + `public/css/game.css`.
+- **Mode uji**: jalankan server dengan `MODE_UJI=1`, buka `/uji` (6 klien sekaligus atau 1 klien + 5 bot, pilih kasus, Impostor, dan kecepatan).
 - Kosmetik murni kosmetik (tidak membocorkan peran). **Poin** (Reputation Points) dari kemenangan untuk membuka kosmetik terkunci.
 
 ## UI (folder `assets/ui/`)
@@ -113,7 +128,9 @@ tools/
 | 14 | Pengaturan | Volume utama, musik, efek suara; Mode buta warna; Layar penuh |
 | 15 | Cara bermain | Penjelasan peran, jalannya permainan (5 langkah), daftar kontrol |
 
-UI yang **belum ada** (perlu dibuat nanti): layar dalam game (HUD, Notebook, inventaris 6 barang, dialog NPC, pengarahan Koordinator), ruang sidang diskusi, voting, layar pengumuman peran, layar hasil akhir, layar spectator.
+| 16 | **Pertandingan** | Peran + isi tas, HUD (sesi, tahap, waktu, daftar petunjuk, 6 barang), buku catatan (Tab), periksa barang, dialog saksi dan Koordinator, peta kota, buka tas, diskusi, voting, hasil, penonton, akhir kasus |
+
+UI yang **belum ada**: pengaturan suara (14), popup "Kartu anggota NSIU" (02), obrolan di ruang tunggu (09), item kosmetik terkunci poin.
 
 ## Visual
 - Karakter **berbentuk kotak** (bukan blocky/pixel), lucu & ekspresif — kontras dengan tema pembunuhan.
@@ -169,7 +186,7 @@ Titik petunjuk tiap map ada di `data-map.json` (mis. Taman: bangku taman, semak,
 - `pemain/` — `karakter-pemain.webp` (1024×1024), animasi `idle-*.webm` dan `jalan-*.webm` (putih dan pink), `karakter.js`.
 - `aksesori/` — bohlam-ide, kucing-tidur, pelampung-bebek, pita-garis-polisi, telur-ceplok.
 - `npc/<nama>/` — `diam.webp` (512×512), `animasi-diam.webp` dan `animasi-jalan.webp` (8 frame berjajar, tiap frame 512×512). Semua menghadap **kanan**; untuk kiri, balik horizontal. Tampil **440×440**.
-- NPC bergerak kalau punya `jelajah: [kiri, kanan]` di `layer-map.json` (siang dan malam). Tanpa itu, NPC tetap di tempat: yang di balik konter dan Koordinator Kasus. NPC berhenti kalau pemain diam di dekatnya. Posisi masih acak per browser; di multiplayer nanti harus dikirim server.
+- NPC bergerak kalau punya `jelajah: [kiri, kanan]` di `layer-map.json` (siang dan malam). Tanpa itu, NPC tetap di tempat: yang di balik konter dan Koordinator Kasus. NPC berhenti kalau pemain diam di dekatnya. Di tutorial dan tes map posisinya acak; di pertandingan rutenya dihitung dari waktu server, jadi sama di semua browser. Saksi kasus menggantikan NPC bergambar sama dan tidak berpindah.
 - Malam: gambar siang ditimpa warna `npcMalam` (`#2a2560`, alfa 24/255) dengan `source-atop`.
 - NPC yang tersedia: dokter, koordinator-kasus, pedagang-bunga, pegawai-kafe, pejalan-kaki (2), pemulung, penghuni-apartemen (2), pengunjung, penjaga-toko, penjaga-toko-buku, penumpang (2), perawat, petugas-polisi, petugas-stasiun, resepsionis, satpam.
 
@@ -201,27 +218,23 @@ Diam atau rute tetap; berhenti & bicara saat diinteraksi; dialog diambil dari da
 
 ## Level
 1. **Pelatihan NSIU (tutorial)** — 1 pemain, bisa dilewati. Area: Taman Kota dan Kafe (lihat Bentrok #3). Pemain lain = karakter latihan scripted. 9 tahap: gerak (A/D) → pengarahan → Notebook (Tab) → inspect TKP (E) → barang (1–6) → tanya saksi di Kafe (E) → chat (Enter/T) → diskusi & voting (klik) → pengenalan eliminasi (Q).
-2. **Penugasan Kota** — level utama. Alur: spawn di Taman Kota → pengarahan di Gedung Kantor (sekali di awal) → tiap ronde: TKP → saksi → cocokkan barang/alibi → diskusi → voting.
+2. **Penugasan Kota** — level utama. Alur: spawn di Taman Kota → pengarahan di Gedung Kantor (sekali di awal) → tiap sesi (maks 3): eksplorasi → buka tas → diskusi → voting.
 3. ~~Kasus solo~~ **Tidak dibuat.** Penggantinya rekan bot di room online.
 
-## Urutan pengerjaan yang disarankan (MVP dulu)
-1. Kerangka layar menu memakai aset UI: 01 → 02 → 03 → 05 → 07/08 (+ 06, 10, 11, 09)
-2. Room + koneksi WebSocket (buat/gabung dengan kode, maks 6, aturan room, chat lobi)
-3. Render map berlapis + paralaks, gerak A/D dengan batas map, pintu (E) dan menu teleport di tepi map. Mulai dari `taman`, `kantor-depan`/`kantor`, `kafe-depan`/`kafe`, lalu `lobi` dan `sidang`
-4. Pembagian peran & 6 barang (privat dari server)
-5. Interaksi E → Detective Notebook
-6. Loop ronde: timer eksplorasi → diskusi + chat → voting → cek menang
-7. Eliminasi Impostor (ronde kelipatan 3, jarak + garis pandang)
-8. 6 area lain, kasus acak, tutorial, kosmetik (12, 13), pengaturan (14), cara bermain (15), efek visual
-9. Perilaku rekan bot dalam ronde (gerak, diskusi, voting)
+## Sisa pekerjaan
+1. Pengaturan suara, musik, dan efek (14)
+2. Kosmetik yang dibuka dengan poin
+3. Obrolan di ruang tunggu (09)
+4. Menyesuaikan GDD dengan aturan 3 sesi
 
 ## Bentrok yang belum diputuskan (tanyakan ke user dulu)
 1. ~~Mode offline~~ **SUDAH DIPUTUSKAN: diganti mode Tutorial** (`public/js/screens/tutorial.js`, sudah bisa dimainkan). Di room, host bisa menekan **Tambah rekan bot** (dihitung dalam 6 slot). Bot selalu Investigator karena GDD 7.2 mewajibkan Impostor manusia. GDD 7.2 dan 8.1 perlu disesuaikan: di sana karakter komputer hanya ada di tutorial, dan tutorial dijalankan server.
 2. ~~Arah gerak~~ **SUDAH DIPUTUSKAN: hanya A/D, tampak samping.** Yang masih perlu disesuaikan: layar UI "Cara bermain" (15) masih menampilkan W A S D; GDD 4.3, 4.5, 6.1, 6.2 masih menulis top-down/8 arah.
 3. ~~Area tutorial~~ **Dipakai: Taman Kota dan Kafe** (sesuai GDD 8.1). Di tutorial, Koordinator berdiri di Taman Kota.
-4. **Tabrakan antarpemain.** GDD 4.3: pemain solid. GDD 4.5: pemain bisa saling lewat. (Di tampak samping, saling lewat lebih masuk akal.)
-5. **Batas maksimal ronde** belum ditentukan angkanya.
+4. ~~Tabrakan antarpemain~~ **Dipakai: pemain bisa saling lewat** (GDD 4.5).
+5. ~~Batas maksimal ronde~~ **SUDAH DIPUTUSKAN: 3 sesi.**
 6. ~~Ruang sidang~~ **Sudah ada sebagai map `sidang`.** Begitu juga `lobi` (Lobi NSIU). Perlu dicek: apakah layar room di UI (07/08) = map `lobi`.
-7. **Tech stack** belum ditentukan. Halaman uji map sudah berupa canvas murni, jadi framework web berbasis canvas (mis. Phaser, PixiJS, atau canvas murni) paling cocok.
+7. ~~Tech stack~~ **Node + Express + Socket.IO, canvas murni.**
 8. ~~Tema visual~~ **SUDAH DIPUTUSKAN: tema unyu.** Gambar tema thriller sudah dihapus (masih ada di commit `77b8b4e`).
-9. **Koneksi antar-area.** GDD 6.2 menulis jalur antar-area (mis. Taman ↔ Apartemen). Di aset, perpindahan antar-area memakai **menu teleport** di batas map, dan pintu hanya menghubungkan dalam ↔ depan (plus kafe ↔ gang).
+9. ~~Koneksi antar-area~~ **Dipakai: menu teleport peta kota di tepi map**, pintu hanya dalam ↔ depan (plus kafe ↔ gang).
+10. **Impostor dan bot.** Bot tidak pernah menjadi Impostor (GDD 7.2). Akibatnya, room berisi 1 manusia + 5 bot selalu menjadikan manusia itu Impostor.
