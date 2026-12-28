@@ -2,19 +2,18 @@ const { randomInt } = require("node:crypto");
 
 // chosenId hanya diisi oleh mode uji.
 function assignRoles(players, pickIndex = (length) => randomInt(length), chosenId = null) {
-  if (!Array.isArray(players) || !players.some((player) => !player.isBot)) {
+  if (!Array.isArray(players) || !players.length) {
     throw new TypeError("Daftar pemain tidak valid.");
   }
 
-  // Impostor selalu manusia (GDD 7.2), jadi bot tidak ikut diundi.
-  const humans = players.filter((player) => !player.isBot);
+  // Semua pemain diundi, termasuk rekan bot.
   let impostorId = players.find((player) => player.id === chosenId)?.id;
   if (!impostorId) {
-    const impostorIndex = pickIndex(humans.length);
-    if (!Number.isInteger(impostorIndex) || impostorIndex < 0 || impostorIndex >= humans.length) {
+    const impostorIndex = pickIndex(players.length);
+    if (!Number.isInteger(impostorIndex) || impostorIndex < 0 || impostorIndex >= players.length) {
       throw new RangeError("Pilihan impostor tidak valid.");
     }
-    impostorId = humans[impostorIndex].id;
+    impostorId = players[impostorIndex].id;
   }
 
   return new Map(players.map((player) => [

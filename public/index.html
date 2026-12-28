@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="/css/menu.css">
     <link rel="stylesheet" href="/css/tutorial.css">
     <link rel="stylesheet" href="/css/game.css">
+    <link rel="stylesheet" href="/css/ending.css">
   </head>
   <body>
     <p id="notice" class="notice" role="status" aria-live="polite"></p>
@@ -43,6 +44,7 @@
             <img src="/assets/ui/papan-menu/pengaturan.webp" alt="Pengaturan" width="452" height="124">
           </button>
         </nav>
+        <button id="menu-credits" class="button button-white button-small" type="button">Kredit</button>
       </section>
 
       <section id="help-screen" class="screen scene-desk" aria-labelledby="help-title" hidden>
@@ -54,37 +56,64 @@
           <div class="book-page">
             <h2>Peran</h2>
             <p><strong>Investigator</strong> (5 orang) menemukan Impostor lewat voting.</p>
-            <p><strong>Impostor</strong> (1 orang) membawa alat kejahatan dan harus lolos tiga sesi.</p>
+            <p><strong>Impostor</strong> (1 orang) membawa alat kejahatan dan harus lolos enam sesi atau membunuh sampai tersisa satu Investigator.</p>
             <h2>Empat tahap tiap sesi</h2>
             <ol class="steps">
-              <li>Eksplorasi: periksa TKP dan tanyai dua saksi</li>
+              <li>Eksplorasi: periksa TKP dan tanyai warga. Awas, ada yang menipu!</li>
               <li>Buka tas: pilih satu pemain, tiga barangnya terlihat</li>
               <li>Diskusi: cocokkan petunjuk, alibi, dan isi tas</li>
               <li>Voting: tersingkir jika dipilih lebih dari separuh</li>
             </ol>
-            <p>Satu kasus punya paling banyak tiga sesi. Kalau tim salah menyingkirkan orang,
-              Impostor boleh mengeliminasi satu Investigator di sesi berikutnya.</p>
+            <p>Satu kasus punya paling banyak enam sesi. Mulai sesi 4, Impostor bisa
+              membunuh Investigator yang sendirian, jadi berjalanlah berdua!</p>
           </div>
           <div class="book-page">
             <h2>Kontrol</h2>
             <dl class="controls">
               <dt><kbd>A</kbd><kbd>D</kbd></dt><dd>Bergerak ke kiri dan kanan (atau tombol panah)</dd>
-              <dt><kbd>E</kbd></dt><dd>Periksa benda, bicara dengan saksi, buka pintu</dd>
+              <dt><kbd>E</kbd></dt><dd>Periksa benda, bicara dengan warga, buka pintu</dd>
               <dt><kbd>1</kbd> sampai <kbd>6</kbd></dt><dd>Tunjukkan barang ke pemain di dekatmu, atau simpan lagi</dd>
               <dt><kbd>Tab</kbd></dt><dd>Buka buku catatan</dd>
               <dt><kbd>Enter</kbd><kbd>T</kbd></dt><dd>Kirim obrolan</dd>
-              <dt><kbd>Q</kbd></dt><dd>Eliminasi, khusus Impostor</dd>
+              <dt><kbd>Q</kbd></dt><dd>Bunuh, khusus Impostor</dd>
             </dl>
           </div>
         </div>
       </section>
 
-      <section id="placeholder-screen" class="screen scene-desk is-centered"
-               aria-labelledby="placeholder-title" hidden>
+      <section id="settings-screen" class="screen scene-desk is-centered" aria-labelledby="settings-title" hidden>
         <div class="popup">
-          <h1 id="placeholder-title"></h1>
-          <p id="placeholder-message"></p>
-          <button id="placeholder-back" class="button" type="button">Kembali</button>
+          <h1 id="settings-title">Pengaturan</h1>
+          <div id="settings-volume" class="volume"></div>
+          <label class="switch">
+            <span>Kurangi gerakan<small>Mematikan konfeti, guncangan, dan animasi latar.</small></span>
+            <input id="settings-motion" type="checkbox" role="switch">
+          </label>
+          <button id="settings-back" class="button" type="button">Kembali</button>
+        </div>
+      </section>
+
+      <section id="credits-screen" class="screen credits-screen" aria-labelledby="credits-title" hidden>
+        <header class="screen-header">
+          <button id="credits-back" class="button button-white button-back" type="button">Kembali</button>
+        </header>
+        <div class="credits">
+          <div class="credits-roll">
+            <h1 id="credits-title"><img src="/assets/ui/logo/logo-one-of-us.webp" alt="One Of Us" width="668" height="408"></h1>
+            <h2>Dibuat oleh</h2>
+            <ul>
+              <li>Muhammad Iqbal Habibi</li>
+              <li>Chraitong Pranadipa Mardjun</li>
+              <li>Maulvinazir Achmad Indraraia</li>
+              <li>Azril Maulana Azhar</li>
+              <li>Vio Yuniar Nurdiansyah</li>
+            </ul>
+            <h2>Informatika</h2>
+            <p>Universitas Muhammadiyah Malang</p>
+            <h2>Huruf</h2>
+            <p>Lilita One dan Rubik (lisensi OFL)</p>
+            <p>Terima kasih sudah bermain!</p>
+          </div>
         </div>
       </section>
 
@@ -319,14 +348,27 @@
         <button id="game-prompt" class="tutorial-prompt" type="button" hidden>
           <kbd>E</kbd><span id="game-prompt-label"></span>
         </button>
-        <div id="game-marker" class="tutorial-marker" hidden></div>
+
+        <div id="game-briefing" class="game-briefing" role="dialog" aria-labelledby="game-briefing-speaker" hidden>
+          <div class="briefing-host" aria-hidden="true"></div>
+          <dl id="game-briefing-file" class="briefing-file"></dl>
+          <div class="briefing-speech">
+            <h2 id="game-briefing-speaker">Koordinator Kasus</h2>
+            <span id="game-briefing-count"></span>
+            <p id="game-briefing-line" aria-live="polite"></p>
+            <div>
+              <button id="game-briefing-back" class="button button-white button-small" type="button">Kembali</button>
+              <button id="game-briefing-next" class="button button-small" type="button"></button>
+            </div>
+          </div>
+        </div>
 
         <div class="tutorial-top">
           <div class="game-side">
             <button id="game-exit" class="icon-button" type="button" aria-label="Keluar dari pertandingan">
               <img src="/assets/ui/tombol/ikon-keluar.webp" alt="" width="100" height="100">
             </button>
-            <ul id="game-clues" class="game-clues" aria-label="Petunjuk sesi ini"></ul>
+            <ul id="game-clues" class="game-clues" aria-label="Keterangan terbaru"></ul>
           </div>
           <div class="tutorial-task">
             <span id="game-session"></span>
@@ -336,7 +378,6 @@
           <div class="tutorial-tools">
             <button id="game-open-notebook" class="button button-white button-small" type="button">Catatan (Tab)</button>
             <button id="game-open-chat" class="button button-white button-small" type="button">Obrolan (T)</button>
-            <button id="game-kill" class="button button-red button-small" type="button">Eliminasi (Q)</button>
           </div>
         </div>
 
@@ -355,6 +396,13 @@
             <button class="button button-small" type="submit">Kirim</button>
           </form>
         </div>
+
+        <button id="game-kill" class="kill-button" type="button" aria-label="Bunuh (Q)" hidden>
+          <kbd>Q</kbd>
+          <img src="/assets/item/mencurigakan/pisau-dapur-256.webp" alt="" width="256" height="256">
+          <strong>Bunuh</strong>
+          <span id="game-kill-time"></span>
+        </button>
 
         <div id="game-cutscene" class="game-cutscene" hidden>
           <div class="game-cutscene-bar"><h2 id="game-cutscene-title"></h2></div>
@@ -410,12 +458,14 @@
           <div class="popup">
             <h1 id="game-confirm-title">Keluar dari kasus?</h1>
             <p id="game-confirm-text"></p>
+            <div id="game-volume" class="volume"></div>
             <div class="tutorial-choices">
               <button id="game-stay" class="button" type="button">Lanjut main</button>
               <button id="game-leave" class="button button-white" type="button">Keluar</button>
             </div>
           </div>
         </div>
+        <div id="game-ending" class="ending" hidden></div>
         <div id="game-loading" class="tutorial-overlay tutorial-loading"><span>Memuat...</span></div>
       </section>
     </main>

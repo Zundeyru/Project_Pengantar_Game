@@ -4,13 +4,13 @@ const { map: layerMaps } = require("../../assets/data/layer-map.json");
 
 const maps = new Map(mapList.map((map) => [map.id, map]));
 const HALL = "kantor";
-const OPENING = "taman";
 const COURT = "sidang";
+const AREAS = mapList.filter((map) => map.teleport).map((map) => map.id);
 
 const npcsIn = (mapId) => layerMaps[mapId].malam
   .flatMap((layer) => layer.benda)
   .filter((item) => item.npc)
-  .map((item) => ({ sprite: item.npc, name: item.nama, x: item.x + item.lebar / 2 }));
+  .map((item) => ({ sprite: item.npc, name: item.nama, x: item.x + item.lebar / 2, range: item.jelajah || null }));
 
 const coordinatorX = npcsIn(HALL).find((npc) => npc.sprite === "koordinator-kasus").x;
 
@@ -48,4 +48,4 @@ const teleportTargets = new Set(mapList
   .filter((map) => map.teleport && !maps.has(`${map.id}-depan`))
   .map((map) => map.id));
 
-module.exports = { maps, HALL, OPENING, COURT, coordinatorX, witnessX, entrance, teleportTargets };
+module.exports = { maps, HALL, COURT, AREAS, coordinatorX, npcsIn, witnessX, entrance, teleportTargets };

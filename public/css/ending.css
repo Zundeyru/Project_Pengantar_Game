@@ -1,0 +1,126 @@
+/* Layar akhir pertandingan. Animasinya digambar di kanvas, lihat js/game/ending-stage.js. */
+.ending {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  overflow: hidden;
+  background: var(--night);
+}
+
+.ending canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ending canvas.is-fading { animation: ending-fade 5s ease-out both; }
+
+@keyframes ending-fade {
+  from { filter: saturate(1.15); }
+  60% { filter: saturate(0.5); }
+  to { filter: saturate(0.72); }
+}
+
+.ending-skip {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 2.5rem;
+}
+
+.ending-panel {
+  position: absolute;
+  top: 2.5rem;
+  right: 2.5rem;
+  bottom: 2.5rem;
+  display: flex;
+  width: 45rem;
+  flex-direction: column;
+  border: 0.45rem solid var(--line);
+  border-radius: 2rem;
+  background: var(--paper);
+  animation: ending-side 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+@keyframes ending-side {
+  from { transform: translateX(110%); }
+}
+
+.ending-scroll {
+  min-height: 0;
+  flex: 1;
+  padding: 2rem 2.2rem;
+  overflow-y: auto;
+}
+
+.ending-panel h2 { margin-bottom: 0.4rem; font-size: 3.2rem; outline: none; }
+.ending-panel h3 { margin: 1.4rem 0 0.4rem; color: #b13a27; font: 400 2rem var(--title-font); }
+.ending-panel ol { padding-left: 2.2rem; }
+.ending-panel ul { font-size: 1.4rem; }
+
+.ending-points {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.6rem;
+  border: 0.35rem solid var(--line);
+  border-radius: 1.4rem;
+  margin-top: 1.4rem;
+  background: var(--yellow);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.ending-points strong { font: 400 3.4rem/1.1 var(--title-font); }
+.ending-unlocked { margin-top: 1rem; color: #1d6d64; font-weight: 700; }
+
+.ending-reveal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin: 1.4rem 0;
+}
+
+.ending-reveal figure {
+  display: grid;
+  min-width: 0;
+  align-content: space-between;
+  justify-items: center;
+  padding: 1rem;
+  border: 0.35rem solid var(--line);
+  border-radius: 1.4rem;
+  margin: 0;
+  background: #ffe9a8;
+}
+
+.ending-reveal .character-svg,
+.ending-reveal img { width: 13rem; height: 13rem; }
+.ending-reveal figcaption { overflow-wrap: anywhere; max-width: 100%; font-weight: 700; text-align: center; }
+.ending-text { font-size: 1.8rem; font-weight: 700; }
+
+.ending-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 1.4rem;
+  border-top: 0.35rem solid var(--line);
+}
+
+.ending-actions .button { min-width: 0; flex: 1; padding-inline: 1rem; font-size: 2rem; white-space: nowrap; }
+
+@media (max-aspect-ratio: 1/1) {
+  .ending-panel {
+    top: 38%;
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    width: auto;
+    animation-name: ending-below;
+  }
+
+  @keyframes ending-below {
+    from { transform: translateY(110%); }
+  }
+
+  .ending-actions .button { font-size: 1.7rem; }
+  .ending-skip { left: 50%; transform: translateX(-50%); }
+}

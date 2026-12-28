@@ -1,6 +1,6 @@
 # One Of Us
 
-Game misteri pembunuhan untuk 6 pemain di browser. Satu Impostor membawa alat kejahatan, lima Investigator mencarinya dalam paling banyak tiga sesi: eksplorasi, buka tas, diskusi, lalu voting. Tersedia tutorial, lima kasus, rekan bot, dan kustomisasi karakter.
+Game misteri pembunuhan untuk 6 pemain di browser. Satu Impostor membawa alat kejahatan, lima Investigator mencarinya dalam paling banyak enam sesi: eksplorasi, buka tas, diskusi, lalu voting. Tersedia tutorial, lima kasus, rekan bot, dan kustomisasi karakter.
 
 ## Struktur inti
 
@@ -8,13 +8,13 @@ Game misteri pembunuhan untuk 6 pemain di browser. Satu Impostor membawa alat ke
 - `server/socket/roomHandlers.js`: menangani event Socket.IO untuk room.
 - `server/rooms/RoomManager.js`: menyimpan room dan memvalidasi aksi pemain.
 - `server/game/Match.js`: satu pertandingan (tahap, waktu, petunjuk, voting, eliminasi, hasil). `Game.js` menyimpan pertandingan tiap room.
-- `server/game/bags.js`, `roles.js`, `bots.js`, `city.js`: pembagian tas, peran, gerak bot, dan letak saksi.
+- `server/game/bags.js`, `roles.js`, `bots.js`, `city.js`, `town.js`: pembagian tas, peran, bot, letak tempat, serta warga (saksi, penipu, dan warga biasa).
 - `server/data/kasus.json`: lima kasus beserta jawabannya. Dibuat dari `docs/kasus-dan-item.json` dengan `node tools/cek-kasus.js --tulis`.
 - `public/js/screens/game.js`: layar pertandingan. `public/js/game/` berisi penggambar map, peta kota, dan daftar item.
 - `public/js/core/router.js`: berpindah layar lewat pasangan fungsi `show(context)` dan `hide()`.
 - `public/js/character-editor.js`: editor karakter pada menu kustomisasi profil.
 - `public/js/character-profile.js`: membaca dan menyimpan profil karakter di `localStorage`.
-- `public/js/screens/`: modul layar start, menu, cara bermain, placeholder, online, dan lobby.
+- `public/js/screens/`: modul layar start, menu, cara bermain, pengaturan, kredit, online, dan lobby.
 - `public/js/menu-stage.js` dan `public/css/menu.css`: animasi menu (hujan, kota, karakter).
 - `public/js/game/scene.js`: menggambar map berlapis, paralaks, dan orang di dalamnya.
 - `public/js/screens/testmap.js`: mode **Tes map** untuk memeriksa semua map, pintu, dan titik tata letak.
@@ -23,7 +23,7 @@ Game misteri pembunuhan untuk 6 pemain di browser. Satu Impostor membawa alat ke
 
 ## Menjalankan
 
-Panduan lengkap ada di [CARA-MENJALANKAN.md](CARA-MENJALANKAN.md).
+Panduan lengkap ada di [CARA-MENJALANKAN.md](CARA-MENJALANKAN.md). Cara bermainnya ada di [CARA-BERMAIN.md](CARA-BERMAIN.md).
 
 1. Pasang [Node.js](https://nodejs.org/) versi LTS.
 2. Buka terminal di folder proyek.
@@ -46,7 +46,7 @@ Cara tercepat adalah halaman uji enam klien, lihat [CARA-MENJALANKAN.md](CARA-ME
 7. Tombol **Mulai kasus** host aktif setelah room berisi 6 dari 6 (termasuk bot) dan semua pemain berstatus Ready.
 8. Atur warna, mata, dan aksesori melalui **Kustomisasi** di menu. Setelah masuk room, pastikan avatar di daftar lobby memakai pilihan profil tersebut.
 9. Sebelum game dimulai, uji tombol Kembali atau Esc untuk kembali dari layar koneksi/lobby. Keluar dari lobby mengembalikan pemain ke menu.
-10. Setelah host mulai, setiap pemain melihat peran dan isi tasnya sendiri. Tutup satu tab lalu buka lagi dalam 30 detik: pemain itu kembali ke slotnya.
+10. Setelah host mulai, adegan pembuka diputar, Koordinator menjelaskan kasus, lalu setiap pemain melihat peran dan isi tasnya sendiri. Tutup satu tab lalu buka lagi dalam 30 detik: pemain itu kembali ke slotnya.
 11. Coba menutup tab host saat masih di lobby. Salah satu pemain tersisa otomatis menjadi host.
 
 ## Event Socket.IO

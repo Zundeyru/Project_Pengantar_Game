@@ -1,3 +1,5 @@
+import { isUnlocked, loadPoints } from "./points.js";
+
 const STORAGE_KEY = "murder-mystery.character";
 
 export function loadCharacterProfile(options, defaults, onError = () => {}) {
@@ -23,8 +25,10 @@ export function loadCharacterProfile(options, defaults, onError = () => {}) {
     return resetInvalidProfile(defaults, onError);
   }
 
-  // Aksesori lama yang sudah tidak ada dilepas saja, warna dan ekspresinya tetap.
-  if (character && !options.accessories.some((choice) => choice.id === character.accessory)) {
+  // Aksesori yang sudah tidak ada atau masih terkunci dilepas saja, warna dan ekspresinya tetap.
+  const points = loadPoints();
+  if (character && !options.accessories.some((choice) =>
+    choice.id === character.accessory && isUnlocked(choice, points))) {
     character.accessory = defaults.accessory;
   }
 

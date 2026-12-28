@@ -30,7 +30,7 @@ function openRules(room, isHost, onSave) {
       input.value = seconds;
       input.checked = settings[name] === seconds;
       input.disabled = !isHost;
-      label.append(input, `${seconds} detik`);
+      label.append(input, name === "exploration" ? `${seconds / 60} menit`.replace(".", ",") : `${seconds} detik`);
       return label;
     }));
   }

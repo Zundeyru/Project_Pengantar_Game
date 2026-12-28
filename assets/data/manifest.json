@@ -3595,5 +3595,207 @@
    "lebar": 512,
    "tinggi": 512
   }
+ ],
+ "audio": [
+  {
+   "file": "audio/musik/akhir.mp3",
+   "byte": 1883136
+  },
+  {
+   "file": "audio/musik/akhir.ogg",
+   "byte": 1363677
+  },
+  {
+   "file": "audio/musik/eksplorasi-1.mp3",
+   "byte": 981120
+  },
+  {
+   "file": "audio/musik/eksplorasi-1.ogg",
+   "byte": 950052
+  },
+  {
+   "file": "audio/musik/eksplorasi-2.mp3",
+   "byte": 1159680
+  },
+  {
+   "file": "audio/musik/eksplorasi-2.ogg",
+   "byte": 1105874
+  },
+  {
+   "file": "audio/musik/eksplorasi-3.mp3",
+   "byte": 2867328
+  },
+  {
+   "file": "audio/musik/eksplorasi-3.ogg",
+   "byte": 2596181
+  },
+  {
+   "file": "audio/musik/kredit.mp3",
+   "byte": 2391936
+  },
+  {
+   "file": "audio/musik/kredit.ogg",
+   "byte": 1840651
+  },
+  {
+   "file": "audio/musik/menu-1.mp3",
+   "byte": 3414144
+  },
+  {
+   "file": "audio/musik/menu-1.ogg",
+   "byte": 2534939
+  },
+  {
+   "file": "audio/musik/menu-2.mp3",
+   "byte": 4644864
+  },
+  {
+   "file": "audio/musik/menu-2.ogg",
+   "byte": 4104640
+  },
+  {
+   "file": "audio/musik/sidang.mp3",
+   "byte": 3106560
+  },
+  {
+   "file": "audio/musik/sidang.ogg",
+   "byte": 2468162
+  },
+  {
+   "file": "audio/sfx/buka-tas.mp3",
+   "byte": 21777
+  },
+  {
+   "file": "audio/sfx/buka-tas.ogg",
+   "byte": 17065
+  },
+  {
+   "file": "audio/sfx/buku-catatan.mp3",
+   "byte": 8403
+  },
+  {
+   "file": "audio/sfx/buku-catatan.ogg",
+   "byte": 4318
+  },
+  {
+   "file": "audio/sfx/eliminasi.mp3",
+   "byte": 7200
+  },
+  {
+   "file": "audio/sfx/eliminasi.ogg",
+   "byte": 5425
+  },
+  {
+   "file": "audio/sfx/hasil-voting.mp3",
+   "byte": 26793
+  },
+  {
+   "file": "audio/sfx/hasil-voting.ogg",
+   "byte": 12495
+  },
+  {
+   "file": "audio/sfx/host-bicara.mp3",
+   "byte": 207072
+  },
+  {
+   "file": "audio/sfx/host-bicara.ogg",
+   "byte": 177610
+  },
+  {
+   "file": "audio/sfx/impostor-menang.mp3",
+   "byte": 58558
+  },
+  {
+   "file": "audio/sfx/impostor-menang.ogg",
+   "byte": 30432
+  },
+  {
+   "file": "audio/sfx/langkah-1.mp3",
+   "byte": 3805
+  },
+  {
+   "file": "audio/sfx/langkah-1.ogg",
+   "byte": 2427
+  },
+  {
+   "file": "audio/sfx/langkah-2.mp3",
+   "byte": 3805
+  },
+  {
+   "file": "audio/sfx/langkah-2.ogg",
+   "byte": 2408
+  },
+  {
+   "file": "audio/sfx/npc-bicara.mp3",
+   "byte": 47232
+  },
+  {
+   "file": "audio/sfx/npc-bicara.ogg",
+   "byte": 40124
+  },
+  {
+   "file": "audio/sfx/pemain-keluar.mp3",
+   "byte": 6731
+  },
+  {
+   "file": "audio/sfx/pemain-keluar.ogg",
+   "byte": 4593
+  },
+  {
+   "file": "audio/sfx/pemain-masuk.mp3",
+   "byte": 6731
+  },
+  {
+   "file": "audio/sfx/pemain-masuk.ogg",
+   "byte": 4633
+  },
+  {
+   "file": "audio/sfx/periksa.mp3",
+   "byte": 10493
+  },
+  {
+   "file": "audio/sfx/periksa.ogg",
+   "byte": 8436
+  },
+  {
+   "file": "audio/sfx/pintu.mp3",
+   "byte": 10075
+  },
+  {
+   "file": "audio/sfx/pintu.ogg",
+   "byte": 6203
+  },
+  {
+   "file": "audio/sfx/suara-masuk.mp3",
+   "byte": 5895
+  },
+  {
+   "file": "audio/sfx/suara-masuk.ogg",
+   "byte": 4529
+  },
+  {
+   "file": "audio/sfx/teleport.mp3",
+   "byte": 18016
+  },
+  {
+   "file": "audio/sfx/teleport.ogg",
+   "byte": 7402
+  },
+  {
+   "file": "audio/sfx/ui-klik.mp3",
+   "byte": 3744
+  },
+  {
+   "file": "audio/sfx/ui-klik.ogg",
+   "byte": 3528
+  },
+  {
+   "file": "audio/sfx/waktu-hampir-habis.mp3",
+   "byte": 160958
+  },
+  {
+   "file": "audio/sfx/waktu-hampir-habis.ogg",
+   "byte": 45196
+  }
  ]
 }

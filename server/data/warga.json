@@ -1,0 +1,209 @@
+{
+ "catatan": "Bahan obrolan warga. Rahasia: jangan ditaruh di assets/. Nama tidak boleh sama dengan nama di data kasus. Kunci jebakan = sifat di sifat-item.json; server hanya memakai sifat yang TIDAK dimiliki alat kasus itu.",
+ "sapaan": [
+  "Eh, kamu dari NSIU, ya?",
+  "Selamat malam.",
+  "Wah, akhirnya ada yang mengajak saya bicara.",
+  "Hm? Oh, maaf, saya sedang melamun.",
+  "Malam-malam begini masih kerja?",
+  "Kaget saya. Kirain siapa.",
+  "Lencanamu bagus juga.",
+  "Boleh, boleh. Saya ada waktu sebentar."
+ ],
+ "pembukaJebakan": [
+  "Soal [korban], kan?",
+  "Malam itu saya ada di dekat sana.",
+  "Sini, saya bisikkan.",
+  "Saya belum bilang ini ke siapa pun."
+ ],
+ "warga": {
+  "pejalan-kaki": {
+   "peran": ["Guru les", "Kurir makanan", "Penjual koran"], "nama": ["Danu", "Wulan", "Hendra", "Citra"],
+   "cerita": [
+    "Dokter menyuruh saya jalan sepuluh ribu langkah sehari. Ini baru tiga ribu, dan dua ribunya karena nyasar.",
+    "Dulu saya punya mobil. Lalu saya sadar parkirnya lebih mahal daripada mobilnya.",
+    "Anak saya baru bisa naik sepeda. Yang belum bisa sekarang malah rem-nya."
+   ]
+  },
+  "pejalan-kaki-2": {
+   "peran": ["Pegawai bank", "Mahasiswa", "Agen properti"], "nama": ["Bagas", "Nadia", "Fajar", "Intan"],
+   "cerita": [
+    "Saya sedang menghindari grup keluarga. Kalau ponsel ini berbunyi, tolong bilang saya tidak ada.",
+    "Hari ini ulang tahun pernikahan saya. Saya ingat baru satu jam yang lalu, jadi doakan saya.",
+    "Kata orang kota ini tenang. Saya pindah ke sini justru karena itu."
+   ]
+  },
+  "penjaga-toko": {
+   "peran": ["Pemilik toko kelontong", "Pedagang"], "nama": ["Pak Gani", "Pak Umar"],
+   "cerita": [
+    "Tiga puluh tahun saya buka toko ini. Yang paling laku tetap permen, yang paling sering hilang juga permen.",
+    "Istri saya bilang toko ini anak pertama kami. Anak pertama yang sungguhan agak tersinggung.",
+    "Kalau hujan, atap belakang bocor. Saya taruh ember, lalu embernya ada yang beli."
+   ]
+  },
+  "penjaga-toko-buku": {
+   "peran": ["Penjaga toko buku", "Penulis"], "nama": ["Bu Lastri", "Bu Mega"],
+   "cerita": [
+    "Buku misteri paling cepat habis. Buku resep paling sering dikembalikan, biasanya ada bekas kuahnya.",
+    "Saya sudah menulis novel selama sebelas tahun. Sekarang sampai halaman empat.",
+    "Ada pelanggan yang selalu membaca bab terakhir dulu. Saya tidak bisa memercayai orang seperti itu."
+   ]
+  },
+  "pedagang-bunga": {
+   "peran": ["Pedagang bunga", "Perangkai bunga"], "nama": ["Bu Ratih", "Bu Yanti"],
+   "cerita": [
+    "Mawar untuk minta maaf, melati untuk ibu, kaktus untuk mantan. Itu urutan yang paling laris.",
+    "Bunga itu seperti cucu saya. Kalau tidak diperhatikan sebentar, langsung layu.",
+    "Dulu saya alergi serbuk sari. Sekarang bunganya yang alergi sama saya, cepat sekali rontok."
+   ]
+  },
+  "pegawai-kafe": {
+   "peran": ["Barista", "Pelayan"], "nama": ["Gilang", "Putri"],
+   "cerita": [
+    "Tadi ada yang pesan kopi tanpa kopi. Saya kasih air panas, dia bilang enak.",
+    "Saya bisa menggambar kucing di busa susu. Sebenarnya beruang, tapi semua orang bilang kucing.",
+    "Kalau lembur begini, saya minum sisa espreso. Sudah dua hari saya tidak berkedip."
+   ]
+  },
+  "pengunjung": {
+   "peran": ["Mahasiswa", "Penerjemah", "Pengunjung kafe"], "nama": ["Kevin", "Melati", "Surya", "Tiara"],
+   "cerita": [
+    "Saya di sini karena sambungan internetnya kencang. Kopinya cuma alasan.",
+    "Saya sedang menunggu kencan pertama. Sudah dua jam. Mungkin macet, ya?",
+    "Skripsi saya tinggal bab terakhir. Sudah tinggal bab terakhir sejak dua tahun lalu."
+   ]
+  },
+  "resepsionis": {
+   "peran": ["Resepsionis"], "nama": ["Vera", "Anisa"],
+   "cerita": [
+    "Sehari saya bilang 'mohon ditunggu' kira-kira dua ratus kali. Di rumah pun kebawa.",
+    "Tanaman di meja ini plastik. Tapi saya tetap menyiramnya, supaya kelihatan sibuk.",
+    "Lift gedung ini suka berhenti sendiri di lantai tiga. Kami sepakat tidak membahasnya."
+   ]
+  },
+  "satpam": {
+   "peran": ["Satpam", "Penjaga malam"], "nama": ["Pak Tono", "Pak Darma"],
+   "cerita": [
+    "Dua puluh tahun jaga malam, musuh terbesar saya tetap nyamuk.",
+    "Anak saya ingin jadi satpam juga. Saya bilang, coba dulu melek sampai jam dua.",
+    "Kucing di depan itu namanya Komandan. Kalau dia tidur, artinya aman."
+   ]
+  },
+  "penghuni-apartemen": {
+   "peran": ["Penghuni lantai satu", "Tetangga"], "nama": ["Hana", "Bima"],
+   "cerita": [
+    "Tetangga atas saya belajar tap dance. Tetangga bawah saya belajar sabar.",
+    "Kunci saya ketinggalan di dalam. Untung tukang kunci sudah hafal nama saya.",
+    "Saya pindah ke sini karena pemandangannya. Lalu mereka membangun gedung di depannya."
+   ]
+  },
+  "penghuni-apartemen-2": {
+   "peran": ["Penghuni lantai empat", "Pekerja lepas"], "nama": ["Lukman", "Salsa"],
+   "cerita": [
+    "Ikan mas saya bernama Hiu. Biar percaya diri.",
+    "Saya memasak rendang empat jam, lalu alarm kebakaran satu gedung bunyi. Rendangnya tetap jadi.",
+    "Sejak kerja dari rumah, saya cuma keluar untuk buang sampah. Malam ini sampahnya sedikit, jadi saya jalan pelan-pelan."
+   ]
+  },
+  "pemulung": {
+   "peran": ["Pemulung"], "nama": ["Pak Karto", "Pak Slamet"],
+   "cerita": [
+    "Orang buang barang bagus terus. Radio saya, kursi saya, sampai payung ini, semua dari tempat sampah.",
+    "Dulu saya pelaut. Sekarang gang ini laut saya, dan tikusnya lebih galak daripada hiu.",
+    "Kemarin saya menemukan surat cinta tahun delapan puluhan. Sudah saya antar ke alamatnya. Yang membuka pintu menangis."
+   ]
+  },
+  "perawat": {
+   "peran": ["Perawat", "Perawat magang"], "nama": ["Maya", "Yusuf", "Lina"],
+   "cerita": [
+    "Saya sudah berdiri sebelas jam. Kalau saya duduk sekarang, saya tidak akan bangun lagi.",
+    "Pasien kamar dua belas minta dinyanyikan sebelum tidur. Umurnya tujuh puluh.",
+    "Rahasia kecil: puding rumah sakit sebenarnya enak. Kami yang menghabiskannya."
+   ]
+  },
+  "dokter": {
+   "peran": ["Dokter", "Dokter jaga"], "nama": ["dr. Farhan", "dr. Nita"],
+   "cerita": [
+    "Tulisan saya memang jelek. Kemarin apotek mengira resep saya undangan rapat.",
+    "Ibu saya masih bertanya kapan saya jadi dokter sungguhan. Saya dokter bedah.",
+    "Kalau capek, saya menyusun kaus kaki berdasarkan warna. Menenangkan sekali."
+   ]
+  },
+  "petugas-polisi": {
+   "peran": ["Petugas jaga", "Petugas laporan"], "nama": ["Briptu Eka", "Aiptu Rudi", "Bripka Sari"],
+   "cerita": [
+    "Laporan terbanyak minggu ini soal ayam tetangga. Berkasnya sudah setebal ini.",
+    "Saya masuk polisi karena film. Ternyata di film tidak ada bagian mengisi formulirnya.",
+    "Mesin kopi kantor rusak sejak Senin. Kalau ada kejahatan yang ingin saya pecahkan, itu dia."
+   ]
+  },
+  "petugas-stasiun": {
+   "peran": ["Petugas peron", "Petugas karcis"], "nama": ["Pak Yono", "Pak Heru"],
+   "cerita": [
+    "Barang tertinggal paling aneh: gigi palsu, lengkap dengan surat terima kasih.",
+    "Saya hafal suara setiap kereta. Istri saya bilang itu bukan bakat yang berguna.",
+    "Setiap Jumat ada nenek yang datang hanya untuk melambai ke kereta terakhir. Saya ikut melambai."
+   ]
+  },
+  "penumpang": {
+   "peran": ["Penumpang", "Perantau"], "nama": ["Rini", "Agus"],
+   "cerita": [
+    "Kereta saya terlambat empat puluh menit. Saya terlambat lima puluh, jadi siapa yang salah?",
+    "Saya mau pulang kampung. Ibu sudah masak sejak kemarin, padahal saya bilang jangan repot.",
+    "Koper ini isinya oleh-oleh semua. Baju saya sendiri ketinggalan."
+   ]
+  },
+  "penumpang-2": {
+   "peran": ["Penumpang", "Turis"], "nama": ["Doni", "Sekar", "Rama"],
+   "cerita": [
+    "Saya salah naik kereta tadi pagi. Kotanya bagus, jadi sekalian saja jalan-jalan.",
+    "Bantal leher ini hadiah dari kantor setelah sepuluh tahun kerja. Sepuluh tahun, bantal leher.",
+    "Saya suka stasiun. Semua orang di sini punya tujuan, kecuali saya."
+   ]
+  }
+ },
+ "jebakan": {
+  "berbilah": [
+   "Saya lihat pelakunya, sumpah. Yang dia pegang berkilat dan tajam, seperti bilah. Jangan bilang saya yang cerita.",
+   "Orang yang buru-buru lewat tadi membungkus sesuatu dengan koran. Korannya sampai robek kena sisi tajamnya.",
+   "Kalian cari benda berbilah, kan? Saya dengar sendiri suara sayatannya."
+  ],
+  "berengsel": [
+   "Bendanya bisa dilipat. Saya dengar bunyi klik waktu dia menutupnya, lalu masuk ke saku.",
+   "Ada orang membuka dan menutup sesuatu berkali-kali sambil jalan. Pasti ada engselnya."
+  ],
+  "dua-lubang-jari": [
+   "Jarinya masuk ke dua lubang di gagang benda itu. Saya ingat karena cincinnya ikut tersangkut.",
+   "Dia memutar-mutar benda itu dengan jari. Gagangnya punya dua lubang, saya yakin."
+  ],
+  "cap-sayap": [
+   "Di benda itu ada cap sayap. Persis seperti lencana di jaketmu.",
+   "Saya sempat memungut barangnya waktu jatuh. Ada gambar sayap kecil di sisinya. Lalu dia merebutnya."
+  ],
+  "lentur": [
+   "Barangnya lemas, bisa digulung. Dia memasukkannya ke saku seperti memasukkan sapu tangan.",
+   "Saya lihat dia melilitkan sesuatu di tangannya. Panjang dan lentur, menjuntai sampai lutut.",
+   "Jangan cari benda keras. Yang saya lihat itu bisa ditekuk ke mana saja."
+  ],
+  "dua-konektor": [
+   "Ada colokan di kedua ujungnya. Saya kira tukang servis, ternyata bukan.",
+   "Dia mencabut sesuatu dari dinding. Dua ujungnya sama-sama colokan. Aneh, kan, malam-malam begitu?"
+  ],
+  "dua-rahang": [
+   "Bendanya punya dua rahang, seperti mulut buaya. Saya sampai mundur.",
+   "Saya lihat dia menjepit sesuatu dengan alat berahang dua. Bunyinya krek, begitu."
+  ],
+  "roda-ulir": [
+   "Ada roda kecil di alat itu. Dia memutarnya pakai jempol sambil menunggu di pojok.",
+   "Saya ingat betul, dia menyetel alatnya dulu dengan memutar ulirnya. Orang yang tenang sekali."
+  ],
+  "gagang-silinder": [
+   "Pegangannya bulat dan panjang, seperti gagang sapu yang dipotong.",
+   "Dia menggenggam batang bundar. Waktu ditaruh di meja, bendanya menggelinding."
+  ],
+  "ujung-kaca": [
+   "Ada kaca di ujung benda itu. Lampu jalan memantul ke mata saya, jadi saya ingat.",
+   "Ujungnya bening, seperti lensa. Dia mengelapnya pakai lengan baju."
+  ]
+ }
+}

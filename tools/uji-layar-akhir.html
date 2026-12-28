@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uji layar akhir - One Of Us</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/ending.css">
+<style>
+  /* Isi layar akhir memakai rem yang dihitung dari tinggi jendela, jadi bilah alat ditumpuk di atasnya. */
+  #layar { position: fixed; inset: 0; }
+  #alat { position: fixed; z-index: 20; top: 0; left: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 6px 10px; background: #fbf7f0e6; font: 500 13px Rubik, sans-serif; }
+  #alat select, #alat button { font: inherit; padding: 3px 6px; }
+  #acuan { position: fixed; z-index: 15; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0.5; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="layar" class="ending"></div>
+<img id="acuan" alt="" hidden>
+<form id="alat">
+  <label>Layar <select id="pilih-layar">
+    <option value="investigator-win">1. Investigator menang</option>
+    <option value="investigator-lose">2. Investigator kalah</option>
+    <option value="impostor-win">3. Impostor menang</option>
+    <option value="impostor-lose">4. Impostor kalah</option>
+  </select></label>
+  <label>Hidup <select id="hidup"></select></label>
+  <label>Gugur <select id="gugur"></select></label>
+  <label>Kasus <select id="kasus"></select></label>
+  <label><input type="checkbox" id="kurangi"> Kurangi gerakan</label>
+  <label><input type="checkbox" id="lihat-acuan"> Tumpuk PNG acuan</label>
+  <button type="button" id="acak">Kostum acak</button>
+  <button type="submit">Ulangi</button>
+  <span id="fps"></span>
+</form>
+<script src="/assets/karakter/pemain/karakter.js"></script>
+<script type="module">
+// Jalankan: node tools/server-uji.js  lalu buka http://localhost:8123/tools/uji-layar-akhir.html
+// Alamat bisa diisi langsung, misalnya ?layar=impostor-win&hidup=1&gugur=4&kurangi=1&bilah=0
+import { showEnding } from "/js/screens/ending.js";
+import { loadItems } from "/js/game/items.js";
+import { isMotionReduced, setMotionReduced } from "/js/motion.js";
+
+const el = (id) => document.getElementById(id);
+const PNG = {
+  "investigator-win": "1-investigator-menang", "investigator-lose": "2-investigator-kalah",
+  "impostor-win": "3-impostor-menang", "impostor-lose": "4-impostor-kalah"
+};
+const NAMA = ["Iqbal", "Dipa", "Nazir", "Azril", "Pemain Bernama Panja", "Bot Kiko"];
+const query = new URLSearchParams(location.search);
+const baca = async (alamat) => (await fetch(alamat)).json();
+const [opsi, data, items] = await Promise.all([
+  baca("/opsi-karakter.json"), baca("/docs/kasus-dan-item.json"), loadItems()
+]);
+const kasus = data.kasus;
+const pilih = (daftar) => daftar[Math.floor(Math.random() * daftar.length)].id;
+const kostum = (index, acak) => (acak
+  ? { color: pilih(opsi.colors), eyes: pilih(opsi.eyes), accessory: pilih(opsi.accessories) }
+  : { color: opsi.colors[(index * 3 + 7) % opsi.colors.length].id, eyes: opsi.eyes[index % 4].id, accessory: opsi.accessories[index % 6].id });
+let baju = NAMA.map((_, index) => kostum(index, false));
+let tampilan = null;
+
+for (const id of ["hidup", "gugur"]) {
+  el(id).append(...[0, 1, 2, 3, 4, 5].map((n) => new Option(n, n)));
+}
+el("kasus").append(...kasus.map((k) => new Option(k.judul, k.id)));
+el("pilih-layar").value = query.get("layar") || "investigator-win";
+el("hidup").value = query.get("hidup") || 4;
+el("gugur").value = query.get("gugur") || 1;
+el("kurangi").checked = query.has("kurangi") ? query.get("kurangi") === "1" : isMotionReduced();
+el("alat").hidden = query.get("bilah") === "0";
+
+function mulai() {
+  tampilan?.stop();
+  const layar = el("pilih-layar").value;
+  const [peran, hasil] = layar.split("-");
+  const pemenang = hasil === "win" ? peran : peran === "impostor" ? "investigator" : "impostor";
+  const k = kasus.find((entry) => entry.id === el("kasus").value);
+  const hidup = Number(el("hidup").value);
+  const jumlah = Math.max(1, Math.min(5, hidup + Number(el("gugur").value)));
+  const players = NAMA.slice(0, jumlah + 1).map((name, index) => ({
+    id: `p${index}`, name, character: baju[index], alive: index === 0 || index <= hidup
+  }));
+  const akhir = pemenang === "impostor" ? k.akhir.impostorMenang : k.akhir.investigatorMenang;
+  setMotionReduced(el("kurangi").checked);
+  el("acuan").src = `/docs/referensi/layar-akhir/${PNG[layar]}.png`;
+  el("acuan").hidden = !el("lihat-acuan").checked;
+  tampilan = showEnding(el("layar"), {
+    options: opsi, items, total: 300,
+    state: {
+      caseTitle: k.judul, players,
+      me: { id: peran === "impostor" ? "p0" : "p1", role: peran },
+      ending: {
+        winner: pemenang, impostorId: "p0", weapon: k.alat, victim: k.korban.nama,
+        reason: pemenang === "impostor" ? "Impostor lolos dari voting terakhir." : "Impostor tersingkir lewat voting.",
+        text: akhir.replaceAll("[nama]", NAMA[0]), timeline: k.kronologi,
+        history: [{ session: 1, votes: players.map((p) => [p.id, p.id === "p0" ? null : "p0"]) }],
+        liars: ["Danu, Kurir makanan", "Bu Ratih, Pedagang bunga"],
+        points: hasil === "win" ? 100 : 0
+      }
+    },
+    onLobby: mulai, onMenu: mulai
+  });
+  window.siap = tampilan.ready;
+}
+
+el("alat").addEventListener("submit", (event) => { event.preventDefault(); mulai(); });
+el("alat").addEventListener("change", mulai);
+el("acak").addEventListener("click", () => { baju = NAMA.map((_, index) => kostum(index, true)); mulai(); });
+el("alat").addEventListener("keydown", (event) => event.stopPropagation());
+mulai();
+
+let hitung = 0, sejak = performance.now();
+(function ukur(now) {
+  hitung += 1;
+  if (now - sejak > 1000) {
+    el("fps").textContent = `${Math.round(hitung * 1000 / (now - sejak))} fps`;
+    hitung = 0;
+    sejak = now;
+  }
+  requestAnimationFrame(ukur);
+})(sejak);
+</script>
+</body>
+</html>

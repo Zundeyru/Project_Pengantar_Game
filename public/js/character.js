@@ -44,18 +44,34 @@ export async function embedAccessory(id) {
   if (!IMAGE_ACCESSORIES[id] || embeddedImages.has(id)) {
     return;
   }
-  const response = await fetch(imagePath(id));
+  embeddedImages.set(id, await readImage(imagePath(id)));
+}
+
+async function readImage(path) {
+  const response = await fetch(path);
   if (!response.ok) {
-    throw new Error(`Gambar aksesori tidak bisa dimuat (${response.status}).`);
+    throw new Error(`Gambar ${path} tidak bisa dimuat (${response.status}).`);
   }
   const blob = await response.blob();
-  embeddedImages.set(id, await new Promise((resolve, reject) => {
+  return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result);
     reader.onerror = () => reject(reader.error);
     reader.readAsDataURL(blob);
-  }));
+  });
 }
+
+// Item kasus di tangan karakter. Setelah ini, pose { barang: "alat" } memegang item itu.
+export async function embedWeapon(path) {
+  const source = await readImage(path);
+  window.Karakter.BARANG.alat = {
+    nama: "Alat kasus",
+    g: () => `<image href="${source}" x="-68" y="-112" width="136" height="136"/>`
+  };
+}
+
+// Aksesori digambar tampak samping, jadi karakternya ikut menghadap samping.
+export const facingOf = (character) => (IMAGE_ACCESSORIES[character?.accessory] ? "kanan" : "depan");
 
 // Puncak karakter di kanvas 512, supaya label nama tidak menutupi aksesori yang tinggi.
 export function characterTop(character) {
@@ -64,6 +80,7 @@ export function characterTop(character) {
 
 // Teks SVG untuk satu pose, misalnya { arah: "kanan", gerak: "jalan", t: 0.25 }.
 // Pose { outline: true } menghasilkan garis kapur untuk pemain yang tersingkir.
+// Pose { face: { mata, mulut, kacamata } } mengganti wajah tanpa mengubah pilihan pemain.
 export function createCharacterMarkup(character, options, pose = { arah: "depan" }) {
   const { Karakter } = window;
   const colors = options?.colors || [];
@@ -78,10 +95,15 @@ export function createCharacterMarkup(character, options, pose = { arah: "depan"
     ...(EXPRESSIONS[character?.eyes] || EXPRESSIONS.round),
     warna: color.id,
     baju: "polos",
-    topi: "tanpa"
+    topi: "tanpa",
+    ...pose.face
   };
   if (pose.outline) {
     return Karakter.kapur(look, pose.atr);
+  }
+
+  if (pose.hanya) {
+    return Karakter.svg(look, pose);
   }
 
   // Masuk ke grup badan yang terakhir supaya aksesori ikut bergerak bersama badan.
@@ -92,9 +114,7 @@ export function createCharacterMarkup(character, options, pose = { arah: "depan"
 }
 
 export function createCharacterSvg(character, options) {
-  // Karakter ikut menghadap samping kalau memakai aksesori, supaya gambarnya cocok.
-  const arah = IMAGE_ACCESSORIES[character?.accessory] ? "kanan" : "depan";
-  const markup = createCharacterMarkup(character, options, { arah });
+  const markup = createCharacterMarkup(character, options, { arah: facingOf(character) });
   if (!markup) {
     const empty = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     empty.setAttribute("class", "character-svg");

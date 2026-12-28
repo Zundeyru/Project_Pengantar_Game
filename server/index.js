@@ -11,11 +11,11 @@ const server = http.createServer(app);
 const io = new Server(server);
 const port = process.env.PORT || 3000;
 
-// Gambar, video, dan font jarang berubah, jadi browser menyimpannya sehari tanpa bertanya lagi.
+// Gambar, video, suara, dan font jarang berubah, jadi browser menyimpannya sehari tanpa bertanya lagi.
 // File lain (JS, CSS, JSON) tetap dicek ke server supaya perubahan langsung terlihat.
 const ONE_DAY = 24 * 60 * 60;
 function cacheMedia(response, filePath) {
-  if (/\.(webp|webm|woff2)$/.test(filePath)) {
+  if (/\.(webp|webm|woff2|ogg|mp3)$/.test(filePath)) {
     response.setHeader("Cache-Control", `public, max-age=${ONE_DAY}`);
   }
 }

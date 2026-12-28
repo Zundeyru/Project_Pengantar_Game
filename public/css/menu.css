@@ -303,10 +303,8 @@ body:not(:has(.scene-menu:not([hidden]))) .menu-stage {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .stage-rain,
-  .stage-ripple,
-  .stage-cloud {
-    display: none;
-  }
+.reduce-motion .stage-rain,
+.reduce-motion .stage-ripple,
+.reduce-motion .stage-cloud {
+  display: none;
 }

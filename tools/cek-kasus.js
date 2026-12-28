@@ -72,6 +72,19 @@ function cekKasus() {
     if (!k.pengecoh.toLowerCase().includes(item.get(palsu).nama.toLowerCase())) salah("teks pengecoh menyebut item lain");
     console.log(`${k.id}: ${curiga.length} -> ${[1, 2, 3].map((n) => lolos(n).length).join(" -> ")} (${k.alat})`);
   }
+
+  // Warga: tiap gambar NPC punya bahan obrolan, dan namanya tidak sama dengan nama di kasus.
+  const { warga, jebakan } = baca("server", "data", "warga.json");
+  const teksKasus = JSON.stringify(sumber.kasus);
+  for (const id of fs.readdirSync(lokasi("assets", "karakter", "npc")).filter((nama) => nama !== "koordinator-kasus")) {
+    const isi = warga[id];
+    cek(isi?.nama.length >= 2 && isi.peran.length && isi.cerita.length >= 3, `warga ${id}: butuh minimal 2 nama, 1 peran, dan 3 cerita`);
+    for (const nama of isi?.nama || []) {
+      cek(!new RegExp(`\\b${nama.replace(".", "\\.")}\\b`).test(teksKasus), `warga ${id}: nama ${nama} sudah dipakai di kasus`);
+    }
+  }
+  const semuaSifat = new Set(Object.values(sifat).flat());
+  Object.keys(jebakan).forEach((s) => cek(semuaSifat.has(s), `jebakan ${s}: sifat tidak dikenal`));
   return { sumber, masalah };
 }
 

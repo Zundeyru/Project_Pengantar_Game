@@ -1,5 +1,6 @@
 // Setiap layar menyediakan show(context) dan hide() dengan bentuk yang sama.
-export function createRouter(screens) {
+// onShow(nama) dipanggil setiap layar berganti.
+export function createRouter(screens, onShow = () => {}) {
   for (const [name, screen] of Object.entries(screens)) {
     if (typeof screen.show !== "function" || typeof screen.hide !== "function") {
       throw new TypeError(`Layar "${name}" harus memiliki fungsi show() dan hide().`);
@@ -28,6 +29,7 @@ export function createRouter(screens) {
       }
       activeScreen = null;
       nextScreen.show(context);
+      onShow(name);
       activeScreen = name;
       activeContext = context;
     },
@@ -49,6 +51,7 @@ export function createRouter(screens) {
       screens[activeScreen].hide();
       const previous = history.pop();
       screens[previous.name].show(previous.context);
+      onShow(previous.name);
       activeScreen = previous.name;
       activeContext = previous.context;
       return true;

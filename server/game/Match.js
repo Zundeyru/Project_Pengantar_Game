@@ -1,18 +1,56 @@
 const { randomInt } = require("node:crypto");
 const config = require("../config");
 const { assignRoles } = require("./roles");
-const { dealBags } = require("./bags");
-const { cases, suspiciousIds } = require("./cases");
+const { dealBags, shuffle } = require("./bags");
+const { cases, suspiciousIds, requirements } = require("./cases");
 const city = require("./city");
 const { planBots, updateBots } = require("./bots");
+const { buildTown, conversation, COORDINATOR } = require("./town");
 
 const { match: rules } = config;
 const suspicious = new Set(suspiciousIds);
-const WALKING = new Set(["gather", "explore"]);
+const WALKING = new Set(["explore"]);
+const HALL_SPOTS = [-560, -390, -220, 220, 390, 560]; // jarak dari Koordinator, supaya tidak bertumpuk
 const SKIPPABLE = new Set(["role", "cutscene", "briefing"]);
 const clean = (text) => (typeof text === "string"
   ? text.trim().replace(/\s+/g, " ").slice(0, rules.chatMaxLength)
   : "");
+
+// Penutup pengarahan, sama untuk semua kasus.
+const DUTIES = [
+  `Waktu kita paling banyak ${rules.sessions} sesi. Di tiap sesi, periksa TKP dan tanyai warga di seluruh kota. Setelah itu, pilih satu tas untuk dibuka.`,
+  "Hati-hati. Jejak di TKP selalu benar, tetapi tidak semua warga berkata jujur. Ada yang hanya ingin mengobrol, ada juga yang sengaja menyesatkan. Cocokkan semua keterangan di catatan kalian.",
+  `Satu hal lagi. Pelakunya ada di antara kalian, dan mulai sesi ${rules.killFromSession} ia bisa membunuh lagi. Diskusikan temuan kalian, lalu pilih siapa yang harus keluar dari tim.`
+];
+
+const RADIO = [
+  "Penyelidikan dimulai. Kami belum tahu siapa yang melihat kejadian itu, jadi tanyai warga di seluruh kota.",
+  "Belum ada jejak baru di TKP. Cek catatan kalian: apakah ada keterangan yang saling bertentangan?",
+  "Tim kami masih memeriksa TKP. Cari orang yang belum sempat kalian tanyai. Setelah sesi ini, pelakunya bisa membunuh.",
+  "Hati-hati. Mulai sekarang pelakunya bisa membunuh siapa pun yang sendirian. Berjalanlah berdua.",
+  "Tersangkanya makin sedikit. Perhatikan siapa yang selalu berada di dekat korban.",
+  "Ini sesi terakhir, dan ada jejak baru di TKP. Kalau pelakunya lolos dari voting nanti, ia bebas."
+];
+
+// Tidak menyebut ciri apa pun, supaya tidak membocorkan keterangan mana yang benar.
+const QUESTIONS = [
+  "Siapa yang sudah ke TKP? Cocokkan jejak yang kalian temukan dengan cerita warga.",
+  "Keterangan siapa yang bertentangan dengan jejak TKP? Barang mana yang paling cocok dengan sisanya?",
+  "Siapa yang tasnya belum pernah dibuka? Siapa yang berjalan sendirian di sesi ini?",
+  "Siapa yang tidak terlihat bersama orang lain di sesi ini? Barang mana yang masih cocok?",
+  "Siapa pemilik barang yang paling cocok dengan semua jejak?",
+  "Kesempatan terakhir. Apa yang ditunjukkan jejak baru di TKP, dan siapa pelakunya?"
+];
+
+// Memecah narasi Koordinator menjadi bagian pendek, paling banyak dua kalimat.
+function splitStory(text) {
+  const sentences = text.split(/(?<=[.?!])\s+/);
+  const parts = [];
+  for (let index = 0; index < sentences.length; index += 2) {
+    parts.push(sentences.slice(index, index + 2).join(" "));
+  }
+  return parts;
+}
 
 // Satu pertandingan. Semua acak, waktu, dan hasil dihitung di sini; browser hanya menerima
 // snapshot() miliknya sendiri. emit(playerId, event, data) dan now() diberikan dari luar.
@@ -43,7 +81,7 @@ class Match {
       gone: false,
       connected: true,
       lostAt: 0,
-      map: city.OPENING,
+      map: city.HALL,
       x: 0,
       facing: 1,
       moving: false,
@@ -53,23 +91,30 @@ class Match {
       held: null,
       chatAt: 0,
       notes: [],
-      clues: new Set()
+      clues: new Map(), // kunci petunjuk -> isinya, sesuai urutan ditemukan
+      talks: new Map(), // warga -> berapa kali diajak bicara
+      traced: 0 // jumlah jejak TKP yang sudah ditemukan
     }]));
 
+    this.town = buildTown(this.case, this.impostor.bag, this.pick);
+    this.traces = shuffle(this.case.sesi.map((_, index) => index), this.pick).slice(0, rules.traceSessions.length); // jejak TKP
     this.session = 0;
     this.opened = new Map(); // id pemain -> alasan tasnya terbuka
     this.bodies = [];
     this.history = [];
     this.votes = new Map();
     this.ready = new Set();
-    this.killSession = 0; // sesi saat Impostor boleh mengeliminasi
+    this.botGuess = null; // tebakan bersama para bot di voting terakhir
+    this.killWait = 0; // lama cooldown membunuh yang sedang berjalan, dalam milidetik
+    this.killAt = 0; // saat cooldown itu selesai
+    this.killBonus = false; // tim salah pilih, jadi sesi berikutnya tanpa cooldown awal
     this.result = null;
     this.ending = null;
     this.dirtyMaps = new Set();
     this.startedAt = now();
     this.tickedAt = now();
-    this.gatherAt(city.OPENING);
-    this.enter("role", rules.seconds.role);
+    this.gather();
+    this.enter("cutscene", rules.seconds.cutscene);
   }
 
   // Daftar pemain
@@ -99,20 +144,14 @@ class Match {
   advance() {
     const { seconds } = rules;
     switch (this.phase) {
-      case "role": return this.enter("gather", seconds.gather);
-      case "gather":
-        // Yang belum sampai tetap ikut pengarahan di ruang rapat.
-        this.all.filter((player) => player.map !== city.HALL).forEach((player) => this.placeAtHall(player));
-        return this.enter("cutscene", seconds.cutscene);
       case "cutscene":
         this.addNote(this.all, { kind: "briefing", title: "Koordinator Kasus", text: this.case.narasiHost });
         return this.enter("briefing", seconds.briefing);
-      case "briefing": return this.startSession();
-      case "explore": return this.enter("bag", seconds.bag);
+      case "briefing": return this.enter("role", seconds.role);
+      case "role": return this.startSession();
+      case "explore": return this.bagChoices().length ? this.enter("bag", seconds.bag) : this.openCourt();
       case "bag": return this.openChosenBag();
-      case "bagResult":
-        this.all.forEach((player) => this.place(player, city.COURT, 900 + player.seat * 240, player.seat < 3 ? 1 : -1));
-        return this.enter("discuss", this.settings.discussion);
+      case "bagResult": return this.openCourt();
       case "discuss": return this.enter("vote", seconds.vote);
       case "vote": return this.countVotes();
       case "voteResult":
@@ -121,14 +160,17 @@ class Match {
     }
   }
 
+  openCourt() {
+    this.all.forEach((player) => this.place(player, city.COURT, 900 + player.seat * 240, player.seat < 3 ? 1 : -1));
+    this.enter("discuss", this.settings.discussion);
+  }
+
   startSession() {
     this.session += 1;
     this.result = null;
-    if (this.session === 1) {
-      this.addNote(this.all, { kind: "radio", title: "Radio Koordinator", text: this.case.radioHostSesi1 });
-    } else {
-      this.gatherAt(city.OPENING);
-    }
+    this.gather();
+    this.waitToKill(this.killBonus ? 0 : rules.killWarmup);
+    this.killBonus = false;
     this.enter("explore", this.settings.exploration);
   }
 
@@ -166,10 +208,6 @@ class Match {
     if (SKIPPABLE.has(this.phase)) {
       return humans.length > 0 && humans.every((player) => this.ready.has(player.id));
     }
-    if (this.phase === "gather") {
-      return humans.length > 0 && humans.every((player) =>
-        player.map === city.HALL && Math.abs(player.x - city.coordinatorX) <= rules.hallRadius);
-    }
     if (this.phase === "bag" || this.phase === "vote") {
       return this.living.every((player) => this.votes.has(player.id) || !player.connected);
     }
@@ -182,13 +220,12 @@ class Match {
     Object.assign(player, { map, x, facing, moving: false, movedAt: this.now(), placed: player.placed + 1 });
   }
 
-  gatherAt(mapId) {
-    const { muncul } = city.maps.get(mapId);
-    this.all.forEach((player) => this.place(player, mapId, muncul + (player.seat - 2.5) * 130, 1));
-  }
-
-  placeAtHall(player) {
-    this.place(player, city.HALL, city.coordinatorX + 160 + player.seat * 60, -1);
+  // Semua orang mulai di kantor, di sekitar Koordinator Kasus.
+  gather() {
+    this.all.forEach((player) => {
+      const offset = HALL_SPOTS[player.seat];
+      this.place(player, city.HALL, city.coordinatorX + offset, -Math.sign(offset));
+    });
   }
 
   // Aksi pemain. Setiap aksi mengembalikan { error } atau { ok: true, ... }.
@@ -254,46 +291,71 @@ class Match {
     return undefined;
   }
 
-  // Petunjuk yang aktif di sesi ini. Teksnya baru dikirim setelah diperiksa.
-  clueSpots() {
-    const { sesi, tkp } = this.case;
-    const current = sesi[this.session - 1];
-    return [
-      { id: "tkp", map: tkp.map, x: city.maps.get(tkp.map).tkp.x, name: tkp.titik.split(" (")[0] },
-      ...current.saksi.map((witness, index) => ({
-        id: `saksi-${index + 1}`,
-        map: witness.map,
-        x: city.witnessX(witness.map, witness.spriteNpc),
-        name: witness.nama,
-        job: witness.peran,
-        sprite: witness.spriteNpc
-      }))
-    ];
+  // Jejak yang sudah muncul di TKP sampai sesi ini. Isinya dipilih acak tiap pertandingan,
+  // dan yang terlewat masih bisa ditemukan di sesi berikutnya.
+  get visibleTraces() {
+    return this.traces.slice(0, rules.traceSessions.filter((session) => session <= this.session).length);
   }
 
-  inspect(player, { id }) {
+  inspect(player) {
+    const { map, titik } = this.case.tkp;
     if (this.phase !== "explore" || !player.alive) {
       return { error: "Belum bisa memeriksa." };
     }
-    const spot = this.clueSpots().find((entry) => entry.id === id);
-    if (!spot || spot.map !== player.map || Math.abs(spot.x - player.x) > rules.reach) {
+    if (map !== player.map || Math.abs(city.maps.get(map).tkp.x - player.x) > rules.reach) {
       return { error: "Dekati dulu sebelum memeriksa." };
     }
-    const session = this.case.sesi[this.session - 1];
-    const witness = session.saksi[Number(id.at(-1)) - 1];
-    const text = witness ? witness.dialog : session.objekTkp;
-    const title = witness ? `${witness.nama}, ${witness.peran}` : `TKP: ${spot.name}`;
-    const key = `${this.session}:${id}`;
-    if (!player.clues.has(key)) {
-      player.clues.add(key);
-      this.addNote([player], { kind: witness ? "witness" : "scene", title, text });
-      // Kesimpulan sesi muncul setelah dua temuan yang saling menguatkan.
-      if ([...player.clues].filter((clue) => clue.startsWith(`${this.session}:`)).length === 2) {
-        this.addNote([player], { kind: "conclusion", title: session.judul, text: session.catatan });
-      }
+    const title = `TKP: ${titik.split(" (")[0]}`;
+    const visible = this.visibleTraces;
+    const fresh = visible.slice(player.traced);
+    const found = fresh.length ? fresh : visible.slice(-1);
+    player.traced = visible.length;
+    for (const trace of fresh) {
+      this.record(player, `tkp/${trace}`, {
+        kind: "scene", title, text: this.case.sesi[trace].objekTkp, map, trait: requirements[this.case.id][trace]
+      });
+    }
+    return { ok: true, title, pages: found.map((trace) => this.case.sesi[trace].objekTkp), noted: true };
+  }
+
+  // Semua warga bisa diajak bicara. Saksi dan penipu sama-sama masuk ke catatan tanpa tanda pembeda.
+  talk(player, { npc }) {
+    if (this.phase !== "explore" || !player.alive) {
+      return { error: "Belum bisa bertanya." };
+    }
+    if (npc === COORDINATOR && player.map === city.HALL) {
+      const area = city.maps.get(this.case.tkp.map).nama;
+      return { ok: true, title: "Koordinator Kasus", pages: [`TKP-nya di ${area}. Soal warga, jangan langsung percaya. Kalau ceritanya bertentangan dengan jejak di TKP, percayai jejaknya.`], noted: false };
+    }
+    const key = `${player.map}/${npc}`;
+    const person = this.town.get(key);
+    if (!person) {
+      return { error: "Orang itu tidak ada di sini." };
+    }
+    const [left, right] = person.range || [person.x, person.x];
+    if (player.x < left - rules.reach || player.x > right + rules.reach) {
+      return { error: "Dekati dulu sebelum bertanya." };
+    }
+    const times = player.talks.get(key) || 0;
+    const { name, job, testimony, trait, map } = person;
+    const title = `${name}, ${job}`;
+    player.talks.set(key, times + 1);
+    if (testimony) {
+      this.record(player, key, { kind: "witness", title, text: testimony, map, trait });
+    }
+    if (times === 0) {
       this.sync([player]);
     }
-    return { ok: true, title, text };
+    return { ok: true, title, pages: conversation(person, times), noted: Boolean(testimony) };
+  }
+
+  // trait hanya untuk bot, tidak ikut ke catatan yang dikirim ke pemain.
+  record(player, key, { kind, title, text, map, trait }) {
+    if (!player.clues.has(key)) {
+      player.clues.set(key, { title, map, trait, weight: kind === "scene" ? 3 : 1 });
+      this.addNote([player], { kind, title, text });
+      this.sync([player]);
+    }
   }
 
   addNote(players, note) {
@@ -403,7 +465,7 @@ class Match {
     }
     if (outId) {
       this.eliminate(this.players.get(outId), `Tersingkir lewat voting sesi ${this.session}`);
-      this.killSession = this.session + 1;
+      this.killBonus = true;
       if (this.checkLastInvestigator()) {
         return;
       }
@@ -415,11 +477,14 @@ class Match {
     this.enter("voteResult", rules.seconds.voteResult);
   }
 
-  eliminate(player, reason) {
+  // Tas korban pembunuhan tetap tertutup, supaya membunuh tidak membantu tim menyempitkan tersangka.
+  eliminate(player, reason, showBag = true) {
     player.alive = false;
     player.moving = false;
     player.held = null;
-    this.openBag(player, reason);
+    if (showBag) {
+      this.openBag(player, reason);
+    }
     this.dirtyMaps.add(player.map);
   }
 
@@ -432,14 +497,33 @@ class Match {
   }
 
   // Eliminasi oleh Impostor
+  waitToKill(share) {
+    this.killWait = share * this.settings.exploration * 1000 / this.speed;
+    this.killAt = this.now() + this.killWait;
+  }
+
+  killOpen() {
+    return this.phase === "explore" && this.session >= rules.killFromSession && this.impostor.alive;
+  }
+
+  // from: sesi pertama Impostor boleh membunuh, hanya diisi selama masih terkunci.
+  killInfo(now) {
+    return this.killOpen()
+      ? { from: null, remaining: Math.max(0, this.killAt - now), total: this.killWait }
+      : { from: rules.killFromSession, remaining: 0, total: 0 };
+  }
+
   canKill() {
-    return this.phase === "explore" && this.killSession === this.session && this.impostor.alive;
+    return this.killOpen() && this.now() >= this.killAt;
   }
 
   kill(player) {
     const now = this.now();
-    if (player.id !== this.impostorId || !this.canKill() || now < player.frozenUntil) {
-      return { error: "Kamu belum punya kesempatan eliminasi." };
+    if (player.id !== this.impostorId || !this.killOpen()) {
+      return { error: `Kamu tidak bisa membunuh sekarang. Tunggu eksplorasi mulai sesi ${rules.killFromSession}.` };
+    }
+    if (!this.canKill() || now < player.frozenUntil) {
+      return { error: `Tunggu ${Math.max(1, Math.ceil((this.killAt - now) / 1000))} detik lagi sebelum membunuh.` };
     }
     const others = this.living
       .filter((other) => other.id !== player.id && other.map === player.map)
@@ -453,11 +537,11 @@ class Match {
       return { error: "Ada Investigator lain yang bisa melihatmu." };
     }
     const victim = target.other;
-    this.killSession = 0;
+    this.waitToKill(rules.killCooldown);
     player.frozenUntil = now + rules.freezeSeconds * 1000;
     player.moving = false;
     this.bodies.push({ id: victim.id, map: victim.map, x: victim.x });
-    this.eliminate(victim, `Dieliminasi Impostor di sesi ${this.session}`);
+    this.eliminate(victim, `Dibunuh Impostor di sesi ${this.session}`, false);
     if (!this.checkLastInvestigator()) {
       this.sync();
     }
@@ -557,9 +641,7 @@ class Match {
   snapshot(player) {
     const { phase, session, ending } = this;
     const now = this.now();
-    const current = this.case.sesi[session - 1];
     const isImpostor = player.id === this.impostorId;
-    const known = !["role", "gather"].includes(phase);
     return {
       code: this.code,
       phase,
@@ -567,10 +649,9 @@ class Match {
       sessions: rules.sessions,
       remaining: this.endsAt === null ? null : Math.max(0, this.endsAt - now),
       clock: now - this.startedAt,
-      mood: known ? "malam" : "siang",
-      caseTitle: known ? this.case.judul : null,
-      sceneMap: known ? this.case.tkp.map : null,
-      hall: { map: city.HALL, x: city.coordinatorX },
+      mood: "malam",
+      caseTitle: this.case.judul,
+      sceneMap: this.case.tkp.map,
       players: this.all.map((entry) => ({
         id: entry.id,
         name: entry.name,
@@ -582,7 +663,8 @@ class Match {
           ? { ...this.opened.get(entry.id), items: this.suspiciousItems(entry) }
           : null
       })),
-      bodies: this.bodies,
+      // Letak korban hanya diketahui orang yang ada di map itu.
+      bodies: this.bodies.filter((body) => body.map === player.map),
       people: this.peopleNear(player),
       me: {
         id: player.id,
@@ -594,23 +676,34 @@ class Match {
         facing: player.facing,
         placed: player.placed,
         frozen: Math.max(0, player.frozenUntil - now),
-        canKill: isImpostor && this.canKill(),
+        // Hanya dikirim ke Impostor, supaya tombolnya tidak pernah muncul di layar lain.
+        kill: isImpostor && phase === "explore" && player.alive ? this.killInfo(now) : null,
         secret: isImpostor ? this.case.pesanImpostor : null,
         ready: this.ready.has(player.id),
-        notes: player.notes,
-        clues: [...player.clues].filter((clue) => clue.startsWith(`${session}:`)).map((clue) => clue.slice(2))
+        notes: player.notes
       },
       cutscene: phase === "cutscene"
         ? {
-          x: city.maps.get(this.case.tkp.map).tkp.x,
+          id: this.case.id,
           total: this.endsAt - this.phaseAt,
           lines: [this.case.cutscene.awal, this.case.cutscene.kejadian, this.case.cutscene.akhir]
         }
         : null,
-      briefing: phase === "briefing" ? this.case.narasiHost : null,
-      radio: phase === "explore" && session === 1 ? this.case.radioHostSesi1 : null,
-      clues: phase === "explore" ? this.clueSpots() : [],
-      question: ["discuss", "vote"].includes(phase) ? current.pertanyaanDiskusi : null,
+      briefing: phase === "briefing"
+        ? { victim: this.case.korban, lines: [...splitStory(this.case.narasiHost), ...DUTIES] }
+        : null,
+      radio: phase === "explore" ? RADIO[session - 1] : null,
+      // Hanya yang sudah ditemukan atau diajak bicara oleh pemain ini.
+      clues: [...player.clues.values()].map(({ title, map }) => ({ title, map })),
+      met: [...player.talks.keys()].map((key) => {
+        const { map, sprite, name } = this.town.get(key);
+        return { map, sprite, name };
+      }),
+      // Orang di map ini yang tidak ada di gambar map. Bisa saksi, penipu, atau warga biasa.
+      visitors: phase !== "explore" ? [] : [...this.town.values()]
+        .filter((person) => person.visitor && person.map === player.map)
+        .map(({ x, sprite }) => ({ x, sprite })),
+      question: ["discuss", "vote"].includes(phase) ? QUESTIONS[session - 1] : null,
       choices: phase === "bag" ? this.bagChoices().map((choice) => choice.id)
         : phase === "vote" ? this.living.map((choice) => choice.id) : [],
       voted: [...this.votes.keys()],
@@ -629,9 +722,11 @@ class Match {
       reason,
       impostorId: this.impostorId,
       weapon: this.case.alat,
+      victim: this.case.korban.nama,
       timeline: this.case.kronologi,
       text: text.replaceAll("[nama]", () => name),
       history: this.history,
+      liars: [...this.town.values()].filter((person) => person.lying).map(({ name, job }) => `${name}, ${job}`),
       points: player.role === winner ? rules.winPoints : 0
     };
   }
@@ -641,6 +736,7 @@ const ACTIONS = {
   move: Match.prototype.move,
   travel: Match.prototype.travel,
   inspect: Match.prototype.inspect,
+  talk: Match.prototype.talk,
   hold: Match.prototype.hold,
   chat: Match.prototype.chat,
   vote: Match.prototype.vote,

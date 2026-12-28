@@ -9,13 +9,13 @@
    "Alat kasus dimasukkan ke tas Impostor. 17 item mencurigakan lainnya dan 18 item aman diacak sehingga setiap tas berisi tepat 3 mencurigakan + 3 aman, tanpa duplikat. Seluruh 36 item terbagi habis.",
    "Barang yang masih cocok dengan petunjuk sesi 2 sebaiknya berada di tas yang berbeda, agar petunjuk sesi 3 tetap berguna.",
    "Hanya Impostor yang menerima pesan privat berisi nama alat (pesanImpostor).",
-   "Pemain muncul di Taman Kota, lalu berjalan ke Gedung Kantor. Cutscene kasus diputar, lalu Host memberi pengarahan (narasiHost). Pengarahan tersimpan di Detective Notebook."
+   "Adegan pembuka kasus diputar, lalu Host memberi pengarahan (narasiHost) di Gedung Kantor. Pengarahan tersimpan di Detective Notebook. Setelah itu setiap pemain melihat perannya, dan setiap sesi dimulai dari Gedung Kantor."
   ],
   "urutanSesi": [
    {
     "tahap": "eksplorasi",
-    "detik": "60-90 (dari aturan room)",
-    "aturan": "Aktifkan petunjuk sesi ini: objek TKP + 2 saksi. Sesi 1 juga memutar radioHostSesi1. Pemain memeriksa dengan E, buka catatan dengan Tab. Keterangan saksi selalu sama jika ditanya ulang."
+    "detik": "120 (60, 120, atau 180 dari aturan room)",
+    "aturan": "Petunjuk tidak dibagi per sesi. Sejak sesi 1 semua warga bisa ditanya: 4 dari 6 saksi kasus (dipilih acak) berkata benar, sekitar 5 warga acak menipu dengan menunjuk satu barang umpan milik orang tak bersalah, sisanya hanya bercerita tentang hidupnya. TKP membuka satu jejak benar yang baru di sesi 1 dan 6, dipilih acak dari tiga objekTkp. Jejak dan kesaksian, benar maupun palsu, masuk catatan (Tab) tanpa penanda. Koordinator hanya memperingatkan bahwa ada warga yang menipu. Penipunya diungkap di layar akhir. Catatan, pertanyaanDiskusi, dan radioHostSesi1 tidak ditampilkan karena membocorkan jawaban."
    },
    {
     "tahap": "bukaTas",
@@ -35,12 +35,13 @@
   ],
   "sesudahVoting": {
    "impostorTerpilih": "Investigator langsung menang.",
-   "investigatorTerpilih": "Pemain itu tersingkir dan menjadi penonton. Impostor mendapat SATU kesempatan eliminasi pada eksplorasi sesi berikutnya (tombol Q, jarak maks 1,2 m, tidak terlihat Investigator lain). Kesempatan yang tidak dipakai hangus saat eksplorasi selesai.",
-   "seriAtauDilewati": "Tidak ada yang tersingkir, Impostor tidak mendapat kesempatan eliminasi."
+   "investigatorTerpilih": "Pemain itu tersingkir dan menjadi penonton. Kalau sesi berikutnya sesi 4 atau lebih, Impostor bisa langsung membunuh tanpa cooldown awal.",
+   "seriAtauDilewati": "Tidak ada yang tersingkir."
   },
-  "tasPemainGugur": "Tiga item mencurigakan pemain yang tersingkir (lewat voting atau Impostor) langsung diungkap ke semua pemain. Ini tidak mengurangi jatah buka satu tas pilihan tim.",
-  "batasAkhir": "Maksimal 3 sesi. Impostor menang jika hanya 1 Investigator tersisa, atau jika lolos dari voting sesi 3. Tidak ada sesi 4. Identitas Impostor diungkap di kedua akhir, lalu tampilkan teks akhir kasus (ganti [nama] dengan nama pemain Impostor).",
-  "batasInformasi": "Pemain hanya melihat isi tas pribadinya dan hasil buka tas. Jawaban kasus, alat, dan kronologi TIDAK boleh dikirim ke klien Investigator sebelum permainan selesai. Kirim data per sesi hanya saat sesi itu dimulai."
+  "membunuh": "Mulai sesi 4, Impostor boleh membunuh beberapa kali di setiap eksplorasi (tombol Q, jarak maks 1,2 m, tidak terlihat Investigator lain). Cooldown awal tiap sesi 20% lama eksplorasi, dan setelah membunuh 25%.",
+  "tasPemainGugur": "Tiga item mencurigakan pemain yang tersingkir lewat voting langsung diungkap ke semua pemain. Tas korban pembunuhan tetap tertutup. Ini tidak mengurangi jatah buka satu tas pilihan tim.",
+  "batasAkhir": "Maksimal 6 sesi. Impostor menang jika hanya 1 Investigator tersisa, atau jika lolos dari voting sesi 6. Identitas Impostor diungkap di kedua akhir, lalu tampilkan teks akhir kasus (ganti [nama] dengan nama pemain Impostor).",
+  "batasInformasi": "Pemain hanya melihat isi tas pribadinya dan hasil buka tas. Jawaban kasus, alat, dan kronologi TIDAK boleh dikirim ke klien Investigator sebelum permainan selesai. Siapa saksi dan siapa penipu juga tidak dikirim. Jejak dan kesaksian hanya dikirim ke pemain yang menemukannya."
  },
  "item": [
   {

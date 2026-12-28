@@ -71,6 +71,18 @@ test("room membatasi jumlah pemain dan memindahkan host saat host keluar", () =>
   }
 });
 
+test("host berpindah terus ke pemain yang paling dulu masuk, dan bot dilewati", () => {
+  const room = createPlayer("chain-0", "Host");
+  rooms.addBot("chain-0");
+  for (const id of ["chain-1", "chain-2", "chain-3"]) {
+    assert.ok(rooms.join(id, id, room.code).room);
+  }
+  for (let left = 0; left < 3; left += 1) {
+    assert.equal(rooms.removePlayer(`chain-${left}`).state.hostId, `chain-${left + 1}`);
+  }
+  assert.equal(rooms.removePlayer("chain-3").state, null);
+});
+
 test("kode room lima karakter tanpa huruf dan angka yang mirip", () => {
   for (let index = 0; index < 50; index += 1) {
     const room = createPlayer("code-test", "Host");
@@ -112,7 +124,7 @@ test("hanya host yang mengatur bot, bot memenuhi syarat mulai, dan tidak pernah 
 test("hanya host yang mengubah aturan room, dan hanya ke pilihan yang tersedia", () => {
   const room = createPlayer("settings-host", "Host");
   assert.ok(rooms.join("settings-guest", "Tamu", room.code).room);
-  const settings = { exploration: 90, discussion: 50, secretVoting: true };
+  const settings = { exploration: 120, discussion: 50, secretVoting: true };
 
   assert.deepEqual(rooms.setSettings("settings-host", settings).state.settings, settings);
   assert.match(rooms.setSettings("settings-guest", settings).error, /Hanya host/);

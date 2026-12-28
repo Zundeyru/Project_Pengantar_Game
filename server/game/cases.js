@@ -12,4 +12,13 @@ function itemsMatching(caseId, sessionCount) {
   return suspiciousIds.filter((id) => needed.every((trait) => traits[id].includes(trait)));
 }
 
-module.exports = { cases, suspiciousIds, safeIds, itemsMatching };
+// Jejak TKP selalu benar, jadi bobotnya lebih besar daripada omongan warga.
+// Mengembalikan item yang paling cocok dengan semua keterangan, dan selisihnya dari yang berikutnya.
+function weighEvidence(evidence) {
+  const scores = suspiciousIds
+    .map((id) => ({ id, score: evidence.reduce((sum, { trait, weight }) => sum + (traits[id].includes(trait) ? weight : 0), 0) }))
+    .sort((a, b) => b.score - a.score);
+  return { item: scores[0].id, lead: scores[0].score - scores[1].score };
+}
+
+module.exports = { cases, suspiciousIds, safeIds, itemsMatching, weighEvidence, traits, requirements };

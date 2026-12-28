@@ -5,6 +5,7 @@
    Karakter.svg({warna:'kuning', mata:'bulat', mulut:'senyum', baju:'trench',
                  warnaBaju:'pasir', topi:'fedora', kacamata:'tanpa'},
                 {arah:'depan', gerak:'jalan', t:0.25, barang:'senter'})  -> teks <svg>
+   hanya: 'kacamata' menggambar satu bagian saja, di letak yang sama dengan karakter utuh
    arah : depan | belakang | kanan | kiri      gerak: diam | jalan      t: 0..1 (satu putaran) */
 (function (root) {
   const O = '#2b2233', SW = 9;
@@ -104,7 +105,7 @@
 
   function lengan(cfg, sudut, x, y, barang) {
     if (cfg.baju === 'polos') { const k = WARNA[cfg.warna][1], f = 'M-21 -8V46Q-21 70 0 70Q21 70 21 46V-8';
-      return G(`translate(${x} ${y}) rotate(${sudut}) scale(1.12 1)`, F(f + 'Q21 -22 0 -22Q-21 -22 -21 -8Z', k) + F('M8 0H21V46Q21 70 0 70Q10 62 8 40Z', gelap(k, .16)) + L(f, O, SW)); }
+      return G(`translate(${x} ${y}) rotate(${sudut}) scale(1.12 1)`, (barang ? G(`translate(0 52) rotate(${-sudut})`, BARANG[barang].g()) : '') + F(f + 'Q21 -22 0 -22Q-21 -22 -21 -8Z', k) + F('M8 0H21V46Q21 70 0 70Q10 62 8 40Z', gelap(k, .16)) + L(f, O, SW)); }
     const b = BAJU[cfg.baju], c = kainWarna(cfg), s = b.lengan ? b.lengan(c) : c, k = WARNA[cfg.warna][1];
     const isi = (barang ? G(`translate(0 50) rotate(${-sudut})`, BARANG[barang].g()) : '') + C(0, 48, 24, k, SW)
       + potong('M-24 0Q-24 -24 0 -24Q24 -24 24 0V22Q24 34 12 34H-12Q-24 34 -24 22Z', s, F('M8 -30H30V40H8Z', gelap(s, .16)));
@@ -195,7 +196,7 @@
     const a = sp ? 258 : 212, b = sp ? 326 : 300, s = sp ? .78 : 1, mx = sp ? 294 : 256;
     const h = [];
     const add = (id, grup, svg) => svg && h.push({ id, grup, svg });
-    const kananS = brg ? (sp ? -62 : -64) : p.aR, kananL = () => sp ? lengan(cfg, kananS, cfg.baju === 'polos' ? 318 : 300, 344, brg) : lengan(cfg, kananS, 366, 344, brg);
+    const kananS = brg ? (sp ? (cfg.baju === 'polos' ? -98 : -62) : -64) : p.aR, kananL = () => sp ? lengan(cfg, kananS, cfg.baju === 'polos' ? 318 : 300, 344, brg) : lengan(cfg, kananS, 366, 344, brg);
     if (sp) add('lengan-kanan', 'atas', kananL());
     if (bl) { add('lengan-kiri', 'atas', lengan(cfg, p.aL, 146, 344)); add('lengan-kanan', 'atas', kananL()); }
     add('kaki-kanan', 'kaki', kaki(cfg, v, (sp ? (jln ? 262 : 280) : 304) + (p.kR[2] || 0), p.kR[0], p.kR[1], sp));
@@ -219,7 +220,7 @@
   function isi(cfg, o = {}) {
     const { h, p } = bagian(cfg, o);
     const T = `translate(0 ${p.naik}) rotate(${p.miring} 256 440) translate(${256 * (1 - 1 / p.sy)} ${440 * (1 - p.sy)}) scale(${1 / p.sy} ${p.sy})`;
-    const s = h.map(b => `<g data-bagian="${b.id}"${b.grup === 'atas' ? ` transform="${T}"` : ''}>${b.svg}</g>`).join('');
+    const s = h.filter(b => !o.hanya || b.id === o.hanya).map(b => `<g data-bagian="${b.id}"${b.grup === 'atas' ? ` transform="${T}"` : ''}>${b.svg}</g>`).join('');
     const bay = o.bayangan === false ? '' : E(256, 470, 122, 17, '#1d142766');
     return bay + (o.arah === 'kiri' ? G('translate(512 0) scale(-1 1)', s) : s);
   }

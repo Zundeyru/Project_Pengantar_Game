@@ -1,7 +1,9 @@
 import { createAccessorySvg, createCharacterSvg } from "./character.js";
+import { isUnlocked, loadPoints } from "./points.js";
 
 export function renderCharacterEditor(container, character, options, onChange) {
   const preview = container.querySelector(".character-preview");
+  const points = loadPoints();
   let selected = { ...character };
 
   const groups = [
@@ -21,6 +23,10 @@ export function renderCharacterEditor(container, character, options, onChange) {
         ? createCharacterSvg({ ...selected, accessory: "none" }, options)
         : createAccessorySvg(choice.id);
       showCard(button, picture, choice.label);
+      if (!isUnlocked(choice, points)) {
+        button.disabled = true;
+        button.append(makeLock(choice.points));
+      }
     })
   ];
 
@@ -50,6 +56,16 @@ export function renderCharacterEditor(container, character, options, onChange) {
   }
 
   refresh();
+}
+
+function makeLock(needed) {
+  const lock = document.createElement("span");
+  lock.className = "choice-lock";
+  const icon = document.createElement("img");
+  icon.src = "/assets/ui/ikon-putih/gembok.webp";
+  icon.alt = "Terkunci";
+  lock.append(icon, `${needed} poin`);
+  return lock;
 }
 
 function showCard(button, picture, text) {

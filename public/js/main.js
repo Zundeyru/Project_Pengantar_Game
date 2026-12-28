@@ -8,14 +8,21 @@ import * as helpScreen from "./screens/help.js";
 import * as modeScreen from "./screens/mode.js";
 import * as tutorialScreen from "./screens/tutorial.js";
 import * as testMapScreen from "./screens/testmap.js";
-import * as placeholderScreen from "./screens/placeholder.js";
+import * as settingsScreen from "./screens/settings.js";
+import * as creditsScreen from "./screens/credits.js";
+import "./motion.js";
 import { createMenuStage } from "./menu-stage.js";
 import { createRouter } from "./core/router.js";
-import { addPoints, loadPoints } from "./points.js";
+import { hush, playMusic, playSound } from "./audio.js";
+import { addPoints, isUnlocked, loadPoints } from "./points.js";
 import { loadCharacterProfile, saveCharacterProfile } from "./character-profile.js";
 
 const socket = window.io();
 const notice = document.querySelector("#notice");
+// Layar lain memakai menu-1. Musik pertandingan diatur screens/game.js menurut tahapnya.
+const SCREEN_MUSIC = {
+  lobby: "menu-2", credits: "kredit", tutorial: "eksplorasi-1", testmap: "eksplorasi-1"
+};
 const router = createRouter({
   start: startScreen,
   menu: menuScreen,
@@ -27,7 +34,13 @@ const router = createRouter({
   mode: modeScreen,
   tutorial: tutorialScreen,
   testmap: testMapScreen,
-  placeholder: placeholderScreen
+  settings: settingsScreen,
+  credits: creditsScreen
+}, (name) => {
+  if (name !== "game") {
+    hush();
+    playMusic(SCREEN_MUSIC[name] || "menu-1");
+  }
 });
 let currentRoom = null;
 let appConfig = null;
@@ -61,10 +74,8 @@ function menuActions() {
     onPlay: () => router.show("mode", modeActions()),
     onCustomize: () => router.show("customize", customizeContext()),
     onHelp: () => router.show("help", { onBack: () => router.back() }),
-    onSettings: () => showPlaceholder(
-      "Pengaturan",
-      "Pengaturan nama, audio, animasi, dan ukuran teks tersedia pada tahap berikutnya."
-    )
+    onSettings: () => router.show("settings", { onBack: () => router.back() }),
+    onCredits: () => router.show("credits", { onBack: () => router.back() })
   };
 }
 
@@ -116,14 +127,6 @@ function updateCharacterProfile(character) {
   saveCharacterProfile(characterProfile, showNotice);
 }
 
-function showPlaceholder(title, message) {
-  router.show("placeholder", {
-    title,
-    message,
-    onBack: () => router.back()
-  });
-}
-
 function showLobby(room) {
   router.show("lobby", {
     room,
@@ -156,11 +159,20 @@ function showGame(state) {
       }
       socket.emit("match:act", { action, data }, resolve);
     }),
-    onPoints: addPoints,
+    onPoints: earnPoints,
     onNotice: showNotice,
     onLeave: leaveToMenu,
     onLobby: () => (currentRoom ? showLobby(currentRoom) : showMenu())
   }, { reset: true });
+}
+
+// Mengembalikan nama aksesori yang baru terbuka karena poin ini.
+function earnPoints(amount) {
+  const before = loadPoints();
+  const total = addPoints(amount);
+  return appConfig.characterOptions.accessories
+    .filter((choice) => isUnlocked(choice, total) && !isUnlocked(choice, before))
+    .map((choice) => choice.label);
 }
 
 function saveSeat({ room, playerId, token }) {
@@ -296,7 +308,16 @@ function receiveRoom(room) {
   if (!selfId) {
     return;
   }
+  const before = currentRoom ? currentRoom.players : [];
+  const missing = (list, others) => list.some(({ id }) => !others.some((other) => other.id === id));
   currentRoom = room;
+  if (before && router.current() !== "game") {
+    if (missing(room.players, before)) {
+      playSound("pemain-masuk");
+    } else if (missing(before, room.players)) {
+      playSound("pemain-keluar");
+    }
+  }
   if (router.current() === "game" || room.started) {
     return;
   }

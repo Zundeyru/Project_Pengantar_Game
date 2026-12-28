@@ -70,7 +70,18 @@ if (fs.existsSync(satuan)) {
   }
 }
 
-// 5. Penamaan dan file map yang tidak dipakai
+// 5. Suara yang dipakai public/js/audio.js harus punya versi .ogg dan .mp3
+const kodeSuara = fs.readFileSync(path.join(AKAR, "public/js/audio.js"), "utf8");
+const suaraDipakai = new Set([...kodeSuara.matchAll(/"(sfx\/[^"]+)"/g)].map(([, f]) => `audio/${f}`));
+const suaraAda = new Set([...fileAset].filter((f) => f.startsWith("audio/")).map((f) => f.replace(/\.\w+$/, "")));
+for (const f of new Set([...suaraDipakai, ...suaraAda])) {
+  for (const akhiran of [".ogg", ".mp3"]) {
+    jumlah++;
+    if (!fileAset.has(f + akhiran)) masalah.push(`suara: ${f + akhiran} tidak ada`);
+  }
+}
+
+// 6. Penamaan dan file map yang tidak dipakai
 const dipakai = new Set(kumpulkanPath(layerMap));
 for (const f of fileAset) {
   if (f !== "ui/font/LICENSE" && !/^[a-z0-9/.-]+$/.test(f)) masalah.push(`nama tidak kebab-case: ${f}`);

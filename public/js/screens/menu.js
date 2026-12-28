@@ -15,6 +15,7 @@ export function show(actions) {
   document.querySelector("#menu-points").hidden = !actions.points;
   document.querySelector("#menu-points span").textContent = `${actions.points} poin`;
   updateSelection(true);
+  document.querySelector("#menu-credits").onclick = actions.onCredits;
 
   for (const [action, callback] of menuActions) {
     menu.querySelector(`[data-menu-action="${action}"]`).onclick = actions[callback];
@@ -52,7 +53,7 @@ export function show(actions) {
       const direction = event.key === "ArrowDown" ? 1 : -1;
       selectedIndex = (selectedIndex + direction + buttons.length) % buttons.length;
       updateSelection(true, true);
-    } else if (event.key === "Enter" && screen.contains(document.activeElement)) {
+    } else if (event.key === "Enter" && menu.contains(document.activeElement)) {
       event.preventDefault();
       buttons[selectedIndex].click();
     }

@@ -5,7 +5,7 @@ const NPC_FRAME = 512;
 const PLAYER_FRAME = 440;
 export const ACTOR_SIZE = 440;
 export const ACTOR_TOP = 508;
-const WALK_SPEED = 420;
+export const WALK_SPEED = 420;
 const NPC_SPEED = 150;
 const NPC_STOP = 140; // NPC berhenti dan menoleh kalau pemain diam sedekat ini
 const NPC_NOTICE = 520; // NPC yang bertugas menoleh ke orang sedekat ini
@@ -66,8 +66,10 @@ export async function createActorSheets(draw) {
   return { idle, walk };
 }
 
-export async function loadNpcSheets(name) {
-  return { idle: await loadImage(`${ASSETS}karakter/npc/${name}/animasi-diam.webp`) };
+export async function loadNpcSheets(name, walking = false) {
+  const load = (gerak) => loadImage(`${ASSETS}karakter/npc/${name}/animasi-${gerak}.webp`);
+  const [idle, walk] = await Promise.all([load("diam"), walking ? load("jalan") : null]);
+  return { idle, walk };
 }
 
 export function createScene(canvas) {
@@ -81,16 +83,17 @@ export function createScene(canvas) {
   let view = { scale: 1, width: 1920, camera: 0, cssScale: 1, left: 0, top: 0 };
 
   // Mengembalikan false kalau sudah ada pemuatan yang lebih baru.
-  // witnesses: saksi kasus { x, name, sprite }. Saksi menggantikan NPC bergambar sama dan tidak berpindah.
+  // visitors: orang tambahan { x, sprite } yang tidak ada di gambar map.
+  // npcs: false menyembunyikan semua NPC, dipakai adegan pembuka.
   // clock: detik pertandingan dari server. Dengan clock, langkah NPC sama di semua browser.
   async function load(id, mood, {
-    x, actors = [], showTkp = false, cameraX = null, witnesses = [], clock = null
+    x, actors = [], showTkp = false, cameraX = null, visitors = [], npcs = true, clock = null
   } = {}) {
     const number = ++loadNumber;
     const [layerData, mapData] = await loadMapData();
     const map = mapData.map.find((entry) => entry.id === id);
     const layers = layerData.map[id][mood];
-    const files = new Set([...layers.flatMap((layer) => layer.benda), ...witnesses.map(witnessItem)].map(fileOf));
+    const files = new Set([...layers.flatMap((layer) => layer.benda), ...visitors.map(visitorItem)].map(fileOf));
     const images = new Map();
     await Promise.all([...files].map(async (file) => images.set(file, await loadImage(ASSETS + file))));
     if (number !== loadNumber) {
@@ -102,9 +105,13 @@ export function createScene(canvas) {
       maxWidth: layerData.lebarLayarMaks,
       tint: mood === "malam" ? layerData.npcMalam : null,
       tinted: new Map(),
-      npcs: layers.flatMap((layer) => layer.benda.filter((item) => item.npc).map(createNpc))
+      npcs: npcs ? layers.flatMap((layer) => layer.benda.filter((item) => item.npc).map(createNpc)) : [],
+      shot: null, // { x, span, y } mengganti kamera di adegan pembuka
+      drawings: [],
+      effects: [],
+      listener: null // NPC yang sedang diajak bicara
     };
-    witnesses.forEach(addWitness);
+    current.npcs.push(...visitors.map((visitor) => ({ ...createNpc(visitorItem(visitor)), extra: true })));
     if (clock) {
       current.npcs.forEach((npc) => planRoute(npc, id));
     }
@@ -130,17 +137,8 @@ export function createScene(canvas) {
     };
   }
 
-  function witnessItem({ x, sprite, name }) {
-    return { npc: sprite, nama: name, x: x - ACTOR_SIZE / 2, y: ACTOR_TOP, lebar: ACTOR_SIZE, tinggi: ACTOR_SIZE };
-  }
-
-  function addWitness(witness) {
-    let npc = current.npcs.find((entry) => entry.item.npc === witness.sprite);
-    if (!npc) {
-      npc = { ...createNpc(witnessItem(witness)), extra: true };
-      current.npcs.push(npc);
-    }
-    Object.assign(npc, { name: witness.name, x: witness.x, home: witness.x, range: null, label: witness.name });
+  function visitorItem({ x, sprite }) {
+    return { npc: sprite, nama: "Warga", x: x - ACTOR_SIZE / 2, y: ACTOR_TOP, lebar: ACTOR_SIZE, tinggi: ACTOR_SIZE };
   }
 
   // Rute tetap dari angka acak berbenih nama map, supaya setiap browser menghitung posisi yang sama.
@@ -153,7 +151,7 @@ export function createScene(canvas) {
     npc.route = { random, from: npc.x, to: npc.x, start: 0, end: 1 + random() * 3 };
   }
 
-  function followRoute(npc, seconds) {
+  function followRoute(npc, seconds, delta) {
     const { route } = npc;
     while (seconds >= route.end) {
       const [left, right] = npc.range;
@@ -165,9 +163,13 @@ export function createScene(canvas) {
     }
     const walking = seconds < (route.arrive ?? 0);
     const progress = walking ? (seconds - route.start) / (route.arrive - route.start) : 1;
-    npc.x = route.from + (route.to - route.from) * progress;
-    npc.facing = Math.sign(route.to - route.from) || npc.facing;
-    npc.goal = walking && npc.walkSheet ? route.to : null;
+    // NPC yang baru selesai bicara menyusul rutenya sambil berjalan, tidak melompat.
+    const gap = route.from + (route.to - route.from) * progress - npc.x;
+    const late = npc.paused && Math.abs(gap) > 5;
+    npc.paused = late;
+    npc.x += late ? Math.sign(gap) * Math.min(Math.abs(gap), NPC_SPEED * 2 * delta) : gap;
+    npc.facing = Math.sign(late ? gap : route.to - route.from) || npc.facing;
+    npc.goal = (walking || late) && npc.walkSheet ? route.to : null;
   }
 
   // Gambar jalan menyusul di belakang, jadi map tetap cepat terbuka. NPC mulai berjalan setelah siap.
@@ -184,6 +186,14 @@ export function createScene(canvas) {
     const distanceTo = (person) => Math.abs(person.x - npc.x);
     const faceTo = (x) => { npc.facing = Math.sign(x - npc.x) || npc.facing; };
     npc.wait -= delta;
+    const near = player.sheets && !player.ghost && !player.moving && distanceTo(player) < NPC_STOP;
+    if (current.listener === npc || (npc.range && near)) {
+      faceTo(player.x);
+      npc.goal = null;
+      npc.paused = true;
+      npc.wait = Math.max(npc.wait, 1);
+      return;
+    }
 
     if (!npc.range) {
       const people = [player, ...current.actors, ...current.npcs.filter((entry) => entry !== npc)];
@@ -200,13 +210,7 @@ export function createScene(canvas) {
     }
 
     if (current.clock) {
-      followRoute(npc, current.clock());
-      return;
-    }
-    if (player.sheets && !player.moving && distanceTo(player) < NPC_STOP) {
-      faceTo(player.x);
-      npc.goal = null;
-      npc.wait = Math.max(npc.wait, 1);
+      followRoute(npc, current.clock(), delta);
       return;
     }
     if (npc.goal === null) {
@@ -255,8 +259,9 @@ export function createScene(canvas) {
     current.npcs.forEach((npc) => moveNpc(npc, delta));
     for (const actor of current.actors) {
       const distance = (actor.goal ?? actor.x) - actor.x;
-      actor.moving = Math.abs(distance) > 1;
-      if (actor.moving) {
+      // walking: masih berjalan menurut server, walau posisinya sudah tersusul.
+      actor.moving = Math.abs(distance) > 1 || Boolean(actor.walking);
+      if (Math.abs(distance) > 1) {
         actor.facing = Math.sign(distance);
         actor.x += actor.facing * Math.min(Math.abs(distance), WALK_SPEED * (actor.speed || 0.8) * delta);
       }
@@ -267,13 +272,17 @@ export function createScene(canvas) {
   function measure() {
     const { clientWidth, clientHeight } = canvas.parentElement;
     const ratio = window.devicePixelRatio || 1;
-    const width = overview ? current.map.lebar : Math.min(
+    const { shot } = current;
+    const fullWidth = overview ? current.map.lebar : Math.min(
       clientWidth / clientHeight * current.height,
       current.maxWidth,
       current.map.lebar
     );
-    const cssHeight = Math.min(clientHeight, clientWidth / width * current.height);
-    const cssWidth = cssHeight * width / current.height;
+    const cssHeight = Math.min(clientHeight, clientWidth / fullWidth * current.height);
+    const cssWidth = cssHeight * fullWidth / current.height;
+    const zoom = shot ? Math.max(0.5, Math.min(2.2, fullWidth / shot.span)) : 1;
+    const width = fullWidth / zoom;
+    const spare = current.height - current.height / zoom;
     const pixelWidth = Math.max(1, Math.round(cssWidth * ratio));
     const pixelHeight = Math.max(1, Math.round(cssHeight * ratio));
     if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
@@ -282,11 +291,13 @@ export function createScene(canvas) {
       canvas.style.width = `${cssWidth}px`;
       canvas.style.height = `${cssHeight}px`;
     }
-    const focus = current.cameraX ?? player.x;
+    const focus = shot?.x ?? current.cameraX ?? player.x;
     view = {
       width,
-      scale: pixelHeight / current.height,
-      cssScale: cssHeight / current.height,
+      scale: pixelHeight / current.height * zoom,
+      cssScale: cssHeight / current.height * zoom,
+      // Layar tegak melihat lebih tinggi dari map, jadi gambarnya diletakkan di tengah.
+      cameraY: spare < 0 ? spare / 2 : Math.max(0, Math.min(spare, (shot?.y ?? 0) - current.height / zoom / 2)),
       left: (clientWidth - cssWidth) / 2,
       top: (clientHeight - cssHeight) / 2,
       camera: Math.max(0, Math.min(current.map.lebar - width, focus - width / 2))
@@ -295,7 +306,7 @@ export function createScene(canvas) {
 
   function useLayer(factor, stretch = 1) {
     context.setTransform(view.scale * stretch, 0, 0, view.scale,
-      -view.camera * factor * view.scale, 0);
+      -view.camera * factor * view.scale, -view.cameraY * view.scale);
   }
 
   // Malam: gambar siang ditimpa satu warna tipis, jadi tidak perlu file terpisah.
@@ -361,16 +372,22 @@ export function createScene(canvas) {
       context.fillText(label, actor.x, top + 1);
     }
     if (actor.bubble) {
-      context.font = "500 26px Rubik, sans-serif";
-      const lines = wrap(actor.bubble, 340);
-      const width = Math.max(...lines.map((line) => context.measureText(line).width)) + 44;
-      const height = lines.length * 34 + 28;
-      const center = top - 36 - height / 2;
-      box(actor.x, center, width, height, "#fbf7f0", "#2b2233");
-      context.fillStyle = "#2b2233";
-      lines.forEach((line, index) =>
-        context.fillText(line, actor.x, center - (lines.length - 1) * 17 + index * 34));
+      drawBubble(actor.x, top - 36, actor.bubble);
     }
+  }
+
+  // Balon teks dengan tepi bawah di y.
+  function drawBubble(x, y, text) {
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+    context.font = "500 26px Rubik, sans-serif";
+    const lines = wrap(text, 340);
+    const width = Math.max(...lines.map((line) => context.measureText(line).width)) + 44;
+    const height = lines.length * 34 + 28;
+    const center = y - height / 2;
+    box(x, center, width, height, "#fbf7f0", "#2b2233");
+    context.fillStyle = "#2b2233";
+    lines.forEach((line, index) => context.fillText(line, x, center - (lines.length - 1) * 17 + index * 34));
   }
 
   function box(centerX, centerY, width, height, fill, stroke) {
@@ -422,7 +439,10 @@ export function createScene(canvas) {
       context.globalCompositeOperation = layer.mode === "additive" ? "lighter" : "source-over";
       for (const item of layer.benda) {
         if (item.npc) {
-          drawNpc(current.npcs.find((npc) => npc.item === item));
+          const npc = current.npcs.find((entry) => entry.item === item);
+          if (npc) {
+            drawNpc(npc);
+          }
           continue;
         }
         const left = item.x - view.camera * layer.faktor;
@@ -443,10 +463,13 @@ export function createScene(canvas) {
     }
     useLayer(1);
     context.globalCompositeOperation = "source-over";
+    current.drawings.forEach((paint) => paint(context));
     current.npcs.filter((npc) => npc.label).forEach((npc) =>
       drawLabel({ x: npc.x, y: npc.item.y, label: npc.label }));
     [...current.actors, player].forEach(drawLabel);
     drawMarkers();
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    current.effects.forEach((paint) => paint(context, canvas.width, canvas.height));
   }
 
   // Tulisan penanda tetap terbaca saat map diperkecil, dan dibuat berundak supaya tidak bertumpuk.
@@ -482,11 +505,15 @@ export function createScene(canvas) {
     set overview(value) { overview = value; },
     set markers(value) { markers = value; },
     set showTkp(value) { current.showTkp = value; },
-    set cameraX(value) { current.cameraX = value; },
+    drawBubble,
+    set shot(value) { current.shot = value; },
+    set drawings(value) { current.drawings = value; },
+    set effects(value) { current.effects = value; },
+    set listener(value) { current.listener = value; },
     // Koordinat dunia menjadi piksel CSS di dalam wadah kanvas.
     toScreen: (x, y) => ({
       x: view.left + (x - view.camera) * view.cssScale,
-      y: view.top + y * view.cssScale
+      y: view.top + (y - view.cameraY) * view.cssScale
     })
   };
 }

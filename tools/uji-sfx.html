@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uji efek suara - One Of Us</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+  :root { font-size: 10px; }
+  body { max-width: 90rem; padding: 2rem; margin: auto; color: #fbf7f0; }
+  .baris { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; margin: 1.6rem 0; }
+  #suara { display: grid; grid-template-columns: repeat(auto-fill, minmax(24rem, 1fr)); gap: 1rem; }
+  #suara button, .baris button { padding: 1rem; border: 0.3rem solid var(--line); border-radius: 1rem; color: var(--line); background: var(--yellow); font-weight: 700; }
+  #suara small { display: block; font-weight: 500; }
+  #suara button:disabled { background: #aaa; }
+  .volume { max-width: 50rem; }
+</style>
+</head>
+<body>
+<h1>Uji efek suara</h1>
+<form class="baris" id="format">
+  <strong>Format:</strong>
+  <label><input type="radio" name="audio" value="ogg"> OGG (Opus)</label>
+  <label><input type="radio" name="audio" value="mp3"> MP3 (cadangan)</label>
+  <span id="dimuat"></span>
+</form>
+<div id="volume" class="volume"></div>
+<div class="baris">
+  <label>Musik latar <select id="musik"><option value="">Hening</option><option>eksplorasi-1</option><option>eksplorasi-2</option><option>eksplorasi-3</option><option>sidang</option><option>akhir</option></select></label>
+  <label><input type="checkbox" id="jalan"> Langkah sendiri</label>
+  <label>Jarak langkah pemain lain <input type="range" id="jarak" min="0" max="1280" step="80" value="1280"> <output id="angka">mati</output></label>
+  <label>Detak mulai dari detik <input type="number" id="mulai" min="0" max="9" value="0" style="width: 5rem; color: #2b2233"></label>
+  <button type="button" id="henti">Hentikan semua</button>
+</div>
+<div id="suara"></div>
+<script type="module">
+// Jalankan: node tools/server-uji.js  lalu buka http://localhost:8123/tools/uji-sfx.html
+// Memakai modul audio game yang sebenarnya, jadi kenyaringannya sama dengan di game.
+import { SOUNDS, playMusic, playSound } from "/js/audio.js";
+import { renderVolume } from "/js/volume-panel.js";
+
+const el = (id) => document.getElementById(id);
+const alamat = new URLSearchParams(location.search);
+const berbunyi = new Set();
+renderVolume(el("volume"));
+
+for (const pilihan of el("format").elements) {
+  pilihan.checked = pilihan.value === (alamat.get("audio") || "ogg");
+  pilihan.onchange = () => { location.search = `?audio=${pilihan.value}`; };
+}
+
+function putar(nama) {
+  const suara = playSound(nama, nama === "waktu-hampir-habis" ? { from: Number(el("mulai").value) || 0 } : {});
+  if (suara) berbunyi.add(suara);
+}
+
+for (const [nama, { file, gain = 1 }] of Object.entries(SOUNDS)) {
+  const tombol = document.createElement("button");
+  const rincian = document.createElement("small");
+  rincian.textContent = file ? `volume ${Math.round(gain * 100)}%` : "belum ada filenya";
+  tombol.append(nama, rincian);
+  tombol.disabled = !file;
+  tombol.dataset.nama = nama;
+  tombol.onclick = () => putar(nama);
+  el("suara").append(tombol);
+}
+
+el("musik").onchange = () => playMusic(el("musik").value || null);
+el("henti").onclick = () => {
+  berbunyi.forEach((suara) => suara.stop());
+  berbunyi.clear();
+  el("jalan").checked = false;
+  el("jarak").value = 1280;
+  el("musik").value = "";
+  playMusic(null);
+};
+setInterval(() => {
+  const jarak = Number(el("jarak").value);
+  el("angka").textContent = jarak < 1280 ? jarak : "mati";
+  if (el("jalan").checked) playSound("langkah");
+  if (jarak < 1280) playSound("langkah", { who: "lain", volume: 0.6 * (1 - jarak / 1280) });
+  const file = performance.getEntriesByType("resource").map(({ name }) => name).filter((name) => name.includes("/audio/")).at(-1);
+  el("dimuat").textContent = file ? `Terakhir dimuat: ${file.split("/").at(-1)}` : "";
+}, 50);
+</script>
+</body>
+</html>

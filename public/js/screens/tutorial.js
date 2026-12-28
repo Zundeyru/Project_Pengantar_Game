@@ -4,6 +4,7 @@ import {
 import {
   ACTOR_SIZE, createActorSheets, createScene, loadNpcSheets, svgToImage
 } from "../game/scene.js";
+import { hush, playSound, preloadSounds, speak } from "../audio.js";
 
 // Pelatihan NSIU (GDD 8.1): sembilan tahap, satu pemain, rekan latihan memakai naskah tetap.
 const STEPS = [
@@ -115,12 +116,14 @@ function startSession({ character, options, onExit, onMultiplayer, onError }) {
 
   function showLine() {
     const [speaker, text] = dialog.lines[dialog.index];
+    speak(speaker.startsWith("Koordinator") ? "host" : "npc", 0.6 + text.length * 0.035);
     element("speaker").textContent = speaker;
     element("line").textContent = text;
     element("next").focus();
   }
 
   function nextLine() {
+    hush();
     dialog.index += 1;
     if (dialog.index < dialog.lines.length) {
       showLine();
@@ -179,6 +182,7 @@ function startSession({ character, options, onExit, onMultiplayer, onError }) {
     fill("note-findings", notes.findings, "Belum ada temuan.");
     fill("note-witnesses", notes.witnesses, "Belum ada keterangan.");
     fill("note-items", ITEMS);
+    playSound("buku-catatan");
     setMode("notebook");
     element("close-notebook").focus();
   }
@@ -290,6 +294,7 @@ function startSession({ character, options, onExit, onMultiplayer, onError }) {
   }
 
   function inspect(place) {
+    playSound("periksa");
     const finding = place === "tkp"
       ? "Ada tumpahan kopi yang masih hangat di TKP."
       : "Ada gelas kopi dari Kafe di tempat sampah.";
@@ -402,8 +407,8 @@ function startSession({ character, options, onExit, onMultiplayer, onError }) {
     talk([
       [COORDINATOR, "Bobi mendapat 3 dari 4 suara, lebih dari 50%. Bobi tersingkir, dan dia memang Impostor!"],
       [COORDINATOR, "Dia mengaku tidak ke kafe, padahal saksi melihat orang berbadan merah membeli kopi di sana."],
-      [COORDINATOR, "Terakhir, coba jadi Impostor. Kalau tim salah menyingkirkan orang, kamu boleh mengeliminasi satu Investigator di sesi berikutnya."],
-      [COORDINATOR, "Syaratnya, targetmu dekat dan tidak ada Investigator lain yang melihat. Setelah itu kamu diam selama 1,5 detik."]
+      [COORDINATOR, "Terakhir, coba jadi Impostor. Mulai sesi 4, kamu bisa membunuh Investigator dengan tombol Q saat eksplorasi."],
+      [COORDINATOR, "Syaratnya, targetmu dekat dan tidak ada Investigator lain yang melihat. Setelah itu kamu diam 1,5 detik, dan harus menunggu cooldown sebelum membunuh lagi."]
     ], enterNight);
   }
 
@@ -456,6 +461,9 @@ function startSession({ character, options, onExit, onMultiplayer, onError }) {
       : 0;
     const before = player.x;
     scene.move(direction, delta);
+    if (player.moving) {
+      playSound("langkah");
+    }
 
     if (step === 0) {
       walked.right += Math.max(0, player.x - before);
@@ -693,6 +701,7 @@ function startSession({ character, options, onExit, onMultiplayer, onError }) {
   }
 
   bind();
+  preloadSounds();
   goToStep(0);
   setMode("loading");
   frameRequest = requestAnimationFrame(loop);

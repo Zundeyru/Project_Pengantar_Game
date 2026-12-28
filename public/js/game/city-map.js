@@ -14,9 +14,7 @@ const areaOf = (mapId) => mapId.replace("-depan", "");
 
 export const areaName = (mapId) => AREAS.find((area) => areaOf(area.map) === areaOf(mapId))?.name || "";
 
-// marked: id map yang masih punya petunjuk belum diperiksa.
-export function renderCityMap(container, { mood, here, marked, onChoose }) {
-  const areas = new Set(marked.map(areaOf));
+export function renderCityMap(container, { mood, here, onChoose }) {
   const picture = document.createElement("img");
   picture.src = `/assets/ui/peta-kota/${mood}.webp`;
   picture.alt = "";
@@ -31,10 +29,6 @@ export function renderCityMap(container, { mood, here, marked, onChoose }) {
     const name = document.createElement("span");
     name.textContent = area.name;
     button.append(name);
-    if (areas.has(areaOf(area.map))) {
-      button.classList.add("has-clue");
-      button.title = "Ada petunjuk di area ini";
-    }
     if (areaOf(area.map) === areaOf(here)) {
       button.setAttribute("aria-current", "true");
     }

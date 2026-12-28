@@ -10,6 +10,9 @@ export function loadPoints() {
   }
 }
 
+// Poin tidak berkurang: aksesori terbuka begitu jumlahnya tercapai.
+export const isUnlocked = (choice, points) => points >= (choice.points || 0);
+
 export function addPoints(amount) {
   const total = loadPoints() + amount;
   try {

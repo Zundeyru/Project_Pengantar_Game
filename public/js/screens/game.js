@@ -2,19 +2,23 @@ import {
   characterTop, createCharacterMarkup, createCharacterSvg, embedAccessory
 } from "../character.js";
 import {
-  ACTOR_SIZE, createActorSheets, createScene, loadMapList, svgToImage
+  ACTOR_SIZE, WALK_SPEED, createActorSheets, createScene, loadMapList, svgToImage
 } from "../game/scene.js";
 import { areaName, renderCityMap } from "../game/city-map.js";
 import { loadItems, makeItemButton } from "../game/items.js";
+import { LEAD_SECONDS, PART_SECONDS, loadCutscene } from "../game/cutscenes.js";
+import { hush, playMusic, playSound, preloadSounds, speak } from "../audio.js";
+import { renderVolume } from "../volume-panel.js";
+import { loadPoints } from "../points.js";
+import { showEnding } from "./ending.js";
 
 // Layar pertandingan. Server menentukan tahap, waktu, dan hasil lewat "match:state";
 // layar ini hanya menampilkan keadaan itu dan mengirim aksi pemain.
 const PHASES = {
   role: { title: "Peranmu", hint: "Ingat peran dan isi tasmu. Jangan tunjukkan layar ini." },
-  gather: { title: "Berkumpul", hint: "Jalan ke tepi taman, pilih Gedung Kantor, lalu temui Koordinator Kasus di dalam." },
   cutscene: { title: "Pembukaan", hint: "" },
-  briefing: { title: "Pengarahan", hint: "Dengarkan Koordinator Kasus." },
-  explore: { title: "Eksplorasi", hint: "Periksa TKP dan tanyai dua saksi. Tepi map membuka peta kota." },
+  briefing: { title: "Pengarahan", hint: "Dengarkan penjelasan Koordinator Kasus." },
+  explore: { title: "Eksplorasi", hint: "Periksa TKP dan tanyai warga." },
   bag: { title: "Buka tas", hint: "Pilih satu pemain. Tiga barang mencurigakannya akan dibuka." },
   bagResult: { title: "Buka tas", hint: "" },
   discuss: { title: "Diskusi", hint: "" },
@@ -23,8 +27,17 @@ const PHASES = {
   end: { title: "Kasus selesai", hint: "" }
 };
 const REACH = 170;
+const KILL_REACH = 200;
 const SEND_EVERY = 100; // milidetik
 const BUBBLE_TIME = 5000;
+const PEOPLE_TIME = 0.16; // detik untuk menyusul posisi terbaru dari server, supaya jalannya mulus
+const TYPE_SPEED = 45; // huruf per detik
+const BODY_SIGHT = 800;
+const HEARING = 1280; // jarak terjauh langkah orang lain masih terdengar
+const HEARD_WALKERS = 2; // hanya yang terdekat, supaya langkahnya tidak menumpuk
+const WARNING_SECONDS = 10;
+const WARNED_PHASES = new Set(["explore", "bag", "discuss", "vote"]);
+const STING_SECONDS = 3; // nada kemenangan Impostor sebelum musik akhir masuk
 const COURT_VIEW = { y: 330, camera: 1720 }; // sedikit ke kanan, karena obrolan menutupi sisi itu
 const element = (id) => document.querySelector(`#game-${id}`);
 
@@ -42,6 +55,7 @@ export const addChat = (message) => session?.addChat(message);
 
 export function hide() {
   session?.stop();
+  hush();
   session = null;
   document.querySelector("#game-screen").hidden = true;
 }
@@ -67,12 +81,24 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
   let state = null;
   let people = [];
   let overlay = null; // notebook, map, item, dialog, chat, confirm
+  let briefingPage = 0;
+  let playCutscene = null;
+  let warning = null; // detak jam yang sedang berbunyi di tahap ini
+  let musicTimer = 0;
+  let endingView = null;
+  let unlocked = []; // aksesori yang baru terbuka karena poin pertandingan ini
+  let pages = []; // sisa halaman obrolan
+  let pageEnd = ""; // tulisan tombol di halaman terakhir
+  let listener = null; // warga yang sedang diajak bicara
+  let typing = null; // teks yang sedang muncul huruf demi huruf
+  const seenBodies = new Set();
   let itemReturn = null; // buku catatan dibuka lagi setelah melihat barang dari sana
   let shownItem = null;
   let held = null;
   let deadline = null;
   let clockStart = 0;
   let frozenUntil = 0;
+  let killAt = 0; // saat cooldown membunuh selesai, khusus Impostor
   let placed = null;
   let sceneKey = "";
   let loading = true;
@@ -91,7 +117,7 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
   const findPlayer = (id) => state.players.find((entry) => entry.id === id);
   const nameOf = (id) => (id === state.me.id ? "Kamu" : findPlayer(id)?.name || "Pemain");
   const mapName = (id) => maps.find((map) => map.id === id)?.nama || "";
-  const walkingPhase = () => state.phase === "gather" || state.phase === "explore";
+  const walkingPhase = () => state.phase === "explore";
   const chatDocked = () => state.phase === "discuss";
   const canWalk = () => walkingPhase() && !overlay && !loading && !travelling && performance.now() >= frozenUntil;
 
@@ -117,13 +143,18 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
     deadline = next.remaining === null ? null : now + next.remaining;
     clockStart = now - next.clock;
     frozenUntil = now + next.me.frozen;
+    killAt = now + (next.me.kill?.remaining || 0);
     if (!ready) {
       return;
     }
     if (previous) {
       announce(previous);
     }
-    if (previous?.phase !== next.phase) {
+    if (previous?.phase !== next.phase || previous === next) {
+      warning?.stop();
+      warning = null;
+      startPhaseMusic();
+      startPhaseSound();
       setOverlay(null);
       keys.clear();
       held = null;
@@ -135,21 +166,95 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
     if (overlay === "notebook") {
       renderNotebook();
     }
-    placeScene();
+    if (state.ending) {
+      renderEnding();
+    } else {
+      placeScene();
+    }
+  }
+
+  // Kalau Impostor menang, nadanya berbunyi dulu, baru musiknya masuk perlahan.
+  function startPhaseMusic() {
+    const music = musicFor(state);
+    if (state.ending?.winner !== "impostor") {
+      playMusic(music);
+      return;
+    }
+    playMusic(null);
+    musicTimer = setTimeout(() => playMusic(music), STING_SECONDS * 1000);
+  }
+
+  function musicFor({ phase, session: number, me, ending }) {
+    if (["cutscene", "briefing", "role"].includes(phase)) {
+      return "eksplorasi-1";
+    }
+    return phase === "explore" ? `eksplorasi-${Math.min(3, number)}` : phase !== "end" ? "sidang"
+      : ending.winner === me.role ? "akhir" : "eksplorasi-1"; // musik kalah belum ada
+  }
+
+  function startPhaseSound() {
+    typing?.finish();
+    if (state.phase === "explore" && state.me.alive) {
+      speak("host", state.radio.length / TYPE_SPEED);
+    } else if (state.phase === "bagResult" && state.result.id) {
+      playSound("buka-tas");
+    } else if (state.phase === "voteResult") {
+      playSound("hasil-voting");
+    } else if (state.phase === "end" && state.ending.winner === "impostor") {
+      playSound("impostor-menang");
+    }
+  }
+
+  // Teks muncul bertahap bersama suara yang berbicara.
+  function typeText(node, text, speaker) {
+    typing?.finish();
+    const shown = make("span");
+    const rest = make("span", "is-untyped");
+    const started = performance.now();
+    const step = () => {
+      const count = Math.floor((performance.now() - started) / 1000 * TYPE_SPEED);
+      shown.textContent = text.slice(0, count);
+      rest.textContent = text.slice(count);
+      if (count >= text.length) {
+        typing?.finish();
+      }
+    };
+    const timer = setInterval(step, 33);
+    node.replaceChildren(shown, rest);
+    node.setAttribute("aria-busy", "true"); // pembaca layar menunggu teksnya lengkap
+    speak(speaker);
+    typing = {
+      finish() {
+        clearInterval(timer);
+        shown.textContent = text;
+        rest.textContent = "";
+        node.removeAttribute("aria-busy");
+        typing = null;
+        hush();
+      }
+    };
+    step();
   }
 
   function announce(previous) {
+    if (state.phase === previous.phase && state.voted.length > previous.voted.length) {
+      playSound("suara-masuk");
+    }
     const out = state.players.filter((entry) =>
       !entry.alive && previous.players.find((old) => old.id === entry.id)?.alive);
-    if (state.phase === "explore" && previous.phase !== "explore" && state.me.canKill) {
-      tell("Tim salah pilih. Kamu punya satu kesempatan eliminasi di sesi ini. Dekati target saat tidak ada yang melihat, lalu tekan Q.");
+    if (state.phase === "explore" && previous.phase !== "explore" && state.me.kill) {
+      const { from, remaining } = state.me.kill;
+      const wait = Math.ceil(remaining / 1000);
+      tell(from ? `Kamu baru bisa membunuh mulai sesi ${from}. Sekarang berbaurlah dan arahkan kecurigaan ke orang lain.` : `${wait ? `Kamu bisa membunuh ${wait} detik lagi.` : "Tim salah pilih, jadi kamu bisa langsung membunuh."} Dekati target saat tidak ada yang melihat, lalu tekan Q.`);
+    } else if (out.some((entry) => entry.id === state.me.id) && state.bodies.some((body) => body.id === state.me.id)) {
+      tell("Kamu dibunuh Impostor. Sekarang kamu menjadi penonton: tidak terlihat dan hanya bisa mengobrol dengan penonton lain.");
     } else if (out.some((entry) => entry.id === state.me.id) && state.phase !== "end") {
       tell("Kamu tersingkir. Sekarang kamu menjadi penonton: tidak terlihat dan hanya bisa mengobrol dengan penonton lain.");
     } else if (out.length && state.phase !== "voteResult" && state.phase !== "end") {
-      tell(`${out.map((entry) => entry.name).join(" dan ")} tersingkir. Isi tasnya ada di buku catatan.`);
+      tell(out.map((entry) => `${entry.name} ${entry.opened ? "tersingkir. Isi tasnya ada di buku catatan." : "ditemukan tewas. Pelakunya masih di antara kalian."}`).join(" "));
     }
     if (state.phase === "end" && previous.phase !== "end" && state.ending.points) {
-      onPoints(state.ending.points);
+      unlocked = onPoints(state.ending.points);
     }
   }
 
@@ -158,10 +263,8 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
     const { phase, me } = state;
     const cutscene = state.cutscene;
     const map = cutscene ? state.sceneMap : me.map;
-    const witnesses = state.clues
-      .filter((clue) => clue.sprite && clue.map === map)
-      .map(({ x, sprite, name }) => ({ x, sprite, name }));
-    const key = JSON.stringify([map, state.mood, witnesses, Boolean(cutscene)]);
+    const visitors = cutscene ? [] : state.visitors;
+    const key = JSON.stringify([map, state.mood, visitors, Boolean(cutscene)]);
     const court = map === "sidang";
     player.y = court ? COURT_VIEW.y : undefined;
     player.ghost = !me.alive;
@@ -182,16 +285,22 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
     loading = true;
     keys.clear();
     element("loading").hidden = false;
+    playCutscene = null;
+    const preparing = cutscene && loadCutscene(cutscene.id, scene, () => playSound("eliminasi"));
+    preparing?.catch(() => {}); // kegagalannya ditangani di bawah
     scene.load(map, state.mood, {
       x: me.x,
-      cameraX: court ? COURT_VIEW.camera : cutscene ? cutscene.x : null,
-      showTkp: !cutscene && map === state.sceneMap && phase !== "gather",
-      witnesses,
+      cameraX: court ? COURT_VIEW.camera : null,
+      showTkp: !cutscene && map === state.sceneMap,
+      visitors,
+      npcs: !cutscene,
       clock: () => (performance.now() - clockStart) / 1000
-    }).then((loaded) => {
-      if (!loaded || stopped) {
+    }).then(async (loaded) => {
+      const play = await preparing;
+      if (!loaded || stopped || key !== sceneKey) {
         return;
       }
+      playCutscene = play;
       loading = false;
       player.x = state.me.x;
       player.facing = state.me.facing;
@@ -210,13 +319,16 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
   }
 
   function refreshActors() {
-    if (loading || !scene.map) {
+    if (loading || !scene.map || state.cutscene) {
       return;
     }
     const { actors } = scene;
-    const visible = state.cutscene ? [] : people.filter((person) => sheets.has(person.id));
-    const bodies = state.cutscene ? [] : state.bodies.filter((body) =>
-      body.map === scene.map.id && outlines.has(body.id));
+    // Warga yang sudah diajak bicara diberi nama, supaya mudah dikenali lagi.
+    for (const npc of scene.npcs) {
+      npc.label = state.met.find((person) => person.map === scene.map.id && person.sprite === npc.item.npc)?.name;
+    }
+    const visible = people.filter((person) => sheets.has(person.id));
+    const bodies = state.bodies.filter((body) => body.map === scene.map.id && outlines.has(body.id));
     const wanted = new Set([...visible.map(({ id }) => id), ...bodies.map(({ id }) => id)]);
     for (let index = actors.length - 1; index >= 0; index -= 1) {
       if (!wanted.has(actors[index].id)) {
@@ -237,13 +349,15 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
     for (const person of visible) {
       let actor = actors.find((entry) => entry.id === person.id);
       if (!actor) {
-        actor = { id: person.id, x: person.x, name: findPlayer(person.id).name, sheets: sheets.get(person.id), speed: 1.15 };
+        actor = { id: person.id, x: person.x, name: findPlayer(person.id).name, sheets: sheets.get(person.id) };
         actors.push(actor);
       }
       if (Math.abs(actor.x - person.x) > 700) {
         actor.x = person.x;
       }
       actor.goal = person.x;
+      actor.speed = Math.abs(person.x - actor.x) / PEOPLE_TIME / WALK_SPEED;
+      actor.walking = person.moving;
       actor.y = scene.map.id === "sidang" ? COURT_VIEW.y : undefined;
       if (Math.abs(actor.x - person.x) < 2) {
         actor.facing = person.facing;
@@ -271,23 +385,25 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
     ].filter(Boolean).join(" · ");
     element("phase").textContent = info.title;
     element("hint").textContent = hintText(info);
-    element("kill").hidden = !me.canKill;
+    element("kill").hidden = !me.kill;
     element("open-chat").hidden = !walkingPhase() && phase !== "voteResult";
     element("open-notebook").hidden = ["role", "cutscene", "end"].includes(phase);
     element("chat-title").textContent = me.alive ? "Obrolan" : "Obrolan penonton";
 
-    element("clues").hidden = !state.clues.length;
-    element("clues").replaceChildren(...state.clues.map((clue) => {
-      const done = me.clues.includes(clue.id);
-      const row = make("li", done ? "is-done" : "");
+    // Hanya yang sudah ditemukan. Sisanya harus dicari sendiri.
+    element("clues").hidden = phase !== "explore" || !me.alive;
+    const count = make("li");
+    count.append(make("strong", "", `Catatan: ${state.clues.length} keterangan`));
+    element("clues").replaceChildren(count, ...state.clues.slice(-4).map((clue) => {
+      const row = make("li", "is-done");
       row.append(
-        make("strong", "", clue.job ? `${clue.name}, ${clue.job}` : `TKP: ${clue.name}`),
-        make("span", "", done ? "Sudah diperiksa" : mapName(clue.map))
+        make("strong", "", clue.title),
+        make("span", "", mapName(clue.map))
       );
       return row;
     }));
 
-    element("items").hidden = !["gather", "explore", "discuss"].includes(phase) || !me.alive;
+    element("items").hidden = !["explore", "discuss"].includes(phase) || !me.alive;
     element("items").replaceChildren(...me.bag.map((id, index) => {
       const button = makeItemButton(items.get(id), () => openItem(id));
       button.prepend(make("kbd", "", String(index + 1)));
@@ -300,7 +416,7 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
     if (!state.me.alive && state.phase !== "end") {
       return "Kamu menonton. Penonton boleh berkeliling, tetapi tidak bisa memeriksa atau memilih.";
     }
-    return state.question || (state.phase === "explore" && state.radio ? `Radio: ${state.radio}` : info.hint);
+    return state.question || (state.phase === "explore" && state.radio ? `Koordinator: ${state.radio}` : info.hint);
   }
 
   // Panel di tengah layar
@@ -392,8 +508,8 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
         key, wide: true, body,
         title: impostor ? "Kamu Impostor" : "Kamu Investigator",
         text: impostor
-          ? "Berbaur dan jangan sampai terpilih selama tiga sesi. Kalau tim salah menyingkirkan orang, kamu boleh mengeliminasi satu Investigator di sesi berikutnya."
-          : "Temukan Impostor dalam tiga sesi. Alat kejahatannya ada di tas Impostor.",
+          ? "Berbaur dan jangan sampai terpilih. Mulai sesi 4, bunuh Investigator yang sendirian dengan tombol Q sampai tersisa satu. Setelah membunuh, tunggu cooldown-nya selesai."
+          : `Temukan Impostor dalam ${state.sessions} sesi. Alat kejahatannya ada di tas Impostor. Mulai sesi 4 Impostor bisa membunuh, jadi jangan berjalan sendirian.`,
         actions: [me.ready ? make("p", "", "Menunggu pemain lain...") : makeButton("Siap", () => send("ready"))]
       });
     } else if (phase === "bag") {
@@ -422,8 +538,6 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
       });
     } else if (phase === "voteResult") {
       renderVoteResult(key);
-    } else if (phase === "end") {
-      renderEnding(key);
     } else {
       closePanel();
     }
@@ -451,38 +565,10 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
     });
   }
 
-  function renderEnding(key) {
-    const { ending } = state;
-    const impostor = findPlayer(ending.impostorId);
-    const weapon = items.get(ending.weapon);
-
-    const reveal = make("div", "end-reveal");
-    const who = make("figure");
-    who.append(createCharacterSvg(impostor.character, options), make("figcaption", "", `Impostor: ${nameOf(impostor.id) === "Kamu" ? `${impostor.name} (kamu)` : impostor.name}`));
-    const what = make("figure");
-    const picture = document.createElement("img");
-    picture.src = `/assets/${weapon.ikonBesar}`;
-    picture.alt = "";
-    what.append(picture, make("figcaption", "", `Alat: ${weapon.nama}`));
-    reveal.append(who, what);
-
-    const timeline = make("ol", "end-timeline");
-    timeline.append(...ending.timeline.map((line) => make("li", "", line)));
-    const story = make("div", "end-story");
-    story.append(make("p", "end-text", ending.text), make("h2", "", "Kronologi"), timeline);
-    if (ending.history.length) {
-      const votes = make("ul", "end-votes");
-      votes.append(...ending.history.map(({ session: number, votes: list }) => make("li", "",
-        `Sesi ${number}: ${list.length ? list.map(([from, to]) => `${findPlayer(from).name} → ${to ? findPlayer(to).name : "lewati"}`).join(", ") : "tidak ada suara"}`)));
-      story.append(make("h2", "", "Riwayat voting"), votes);
-    }
-    const body = make("div", "end-columns");
-    body.append(reveal, story);
-    openPanel({
-      key, wide: true, body: [body],
-      title: ending.winner === "investigator" ? "Investigator menang" : "Impostor menang",
-      text: `${ending.reason} ${ending.points ? `Kamu mendapat ${ending.points} poin.` : ""}`,
-      actions: [makeButton("Kembali ke room", onLobby), makeButton("Keluar", onLeave, "button-white")]
+  // Dibuat sekali. Kiriman keadaan berikutnya tidak mengulang animasinya.
+  function renderEnding() {
+    endingView ||= showEnding(element("ending"), {
+      state, options, items, unlocked, total: loadPoints(), onLobby, onMenu: onLeave
     });
   }
 
@@ -494,9 +580,8 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
       element("cutscene-skip").disabled = state.me.ready;
       element("cutscene-skip").textContent = state.me.ready ? "Menunggu yang lain" : "Lewati";
     }
-    if (state.briefing) {
-      showDialog("Koordinator Kasus", state.briefing, state.me.ready ? "Menunggu yang lain" : "Siap bertugas (E)", state.me.ready);
-    } else if (overlay !== "dialog") {
+    renderBriefing();
+    if (overlay !== "dialog") {
       element("dialog").hidden = true;
     }
     element("chat").hidden = !chatDocked() && overlay !== "chat";
@@ -511,48 +596,99 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
     }));
   }
 
-  function updateCutscene(now) {
-    const { total, lines, x } = state.cutscene;
-    const progress = Math.min(0.999, Math.max(0, 1 - (deadline - now) / total));
-    const step = Math.floor(progress * lines.length);
-    if (element("cutscene-text").textContent !== lines[step]) {
-      element("cutscene-text").textContent = lines[step];
+  // Koordinator menjelaskan kasus. Tiap pemain membuka halamannya sendiri.
+  function renderBriefing() {
+    const { briefing, me } = state;
+    element("briefing").hidden = !briefing;
+    if (!briefing) {
+      briefingPage = 0;
+      element("briefing-line").textContent = "";
+      return;
     }
-    element("cutscene").dataset.step = step;
-    if (!loading) {
-      scene.cameraX = x - 260 + progress * 520;
-      scene.showTkp = step === 2;
+    const { victim, lines } = briefing;
+    const last = briefingPage === lines.length - 1;
+    const row = (label, value) => [make("dt", "", label), make("dd", "", value)];
+    element("briefing-file").replaceChildren(
+      ...row("Berkas kasus", state.caseTitle),
+      ...row("Korban", `${victim.nama}, ${victim.umur} tahun`),
+      ...row("Pekerjaan", victim.pekerjaan),
+      ...row("Tempat kejadian", areaName(state.sceneMap))
+    );
+    element("briefing-count").textContent = `${briefingPage + 1} dari ${lines.length}`;
+    if (element("briefing-line").textContent !== lines[briefingPage]) {
+      typeText(element("briefing-line"), lines[briefingPage], "host");
     }
+    element("briefing-back").disabled = briefingPage === 0;
+    element("briefing-next").disabled = last && me.ready;
+    element("briefing-next").textContent = !last ? "Lanjut (E)" : me.ready ? "Menunggu yang lain" : "Siap bertugas (E)";
   }
 
-  function showDialog(speaker, text, button, waiting = false) {
-    element("speaker").textContent = speaker;
-    element("line").textContent = text;
-    element("next").textContent = button;
-    element("next").disabled = waiting;
-    element("dialog").hidden = false;
-  }
-
-  function nextLine() {
-    if (state.briefing) {
+  function turnBriefing(step) {
+    if (typing && step > 0) {
+      typing.finish();
+      return;
+    }
+    const page = briefingPage + step;
+    if (page >= state.briefing.lines.length) {
       if (!state.me.ready) {
         send("ready");
       }
-      return;
+    } else if (page >= 0) {
+      briefingPage = page;
+      renderBriefing();
     }
-    setOverlay(null);
+  }
+
+  function updateCutscene(now) {
+    const { total, lines } = state.cutscene;
+    const progress = Math.max(0, 1 - (deadline - now) / total);
+    const seconds = progress * (LEAD_SECONDS + PART_SECONDS * lines.length) - LEAD_SECONDS;
+    const step = Math.min(lines.length - 1, Math.floor(seconds / PART_SECONDS));
+    const text = lines[step] || "";
+    if (element("cutscene-text").textContent !== text) {
+      element("cutscene-text").textContent = text;
+    }
+    element("cutscene").classList.toggle("is-title", step < 0);
+    playCutscene?.(seconds);
+  }
+
+  function showPage() {
+    const speaker = element("speaker").textContent;
+    typeText(element("line"), pages.shift(), speaker === "Koordinator Kasus" ? "host" : "npc");
+    element("next").textContent = pages.length ? "Lanjut (E)" : pageEnd;
+  }
+
+  // Tekan pertama melengkapi teks yang masih muncul, berikutnya ganti halaman atau menutup.
+  function turnPage() {
+    if (typing) {
+      typing.finish();
+    } else if (pages.length) {
+      showPage();
+    } else {
+      setOverlay(null);
+    }
   }
 
   // Jendela yang dibuka pemain sendiri
   function setOverlay(next) {
+    if (overlay === "dialog" && next !== "dialog") {
+      typing?.finish();
+    }
+    if (scene.map) {
+      scene.listener = next === "dialog" ? listener : null;
+    }
+    const returning = overlay === "item";
     overlay = next;
     keys.clear();
     for (const id of ["notebook", "map", "item", "confirm"]) {
       element(id).hidden = next !== id;
     }
-    element("dialog").hidden = next !== "dialog" && !state?.briefing;
+    element("dialog").hidden = next !== "dialog";
     element("chat").hidden = next !== "chat" && !chatDocked();
     if (next === "notebook") {
+      if (!returning) {
+        playSound("buku-catatan");
+      }
       renderNotebook();
       element("close-notebook").focus();
     } else if (next === "chat") {
@@ -561,6 +697,7 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
       element("confirm-text").textContent = state.me.alive
         ? "Kamu akan dianggap tersingkir dan isi tasmu dibuka."
         : "Kamu tidak akan melihat akhir kasus ini.";
+      renderVolume(element("volume"));
       element("stay").focus();
     } else {
       document.activeElement?.blur?.();
@@ -576,8 +713,8 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
     const noteList = (notes, empty) => {
       const list = make("ul");
       list.append(...(notes.length ? notes.map((note) => {
-        const row = make("li", note.kind === "conclusion" ? "is-conclusion" : "");
-        row.append(make("strong", "", note.kind === "conclusion" ? "Kesimpulan:" : `${note.title}:`), ` ${note.text}`);
+        const row = make("li");
+        row.append(make("strong", "", `${note.title}:`), ` ${note.text}`);
         return row;
       }) : [make("li", "", empty)]));
       return list;
@@ -648,28 +785,44 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
       return [];
     }
     const doors = scene.map.pintu.map((door) => ({
-      x: door.x, label: door.nama, important: state.phase === "gather" && door.ke === state.hall.map, action: () => travel(door.ke, true)
+      x: door.x, label: door.nama, action: () => travel(door.ke, true)
     }));
-    if (state.phase === "gather" && scene.map.id === state.hall.map) {
-      doors.push({ x: state.hall.x, important: true });
-    } else if (state.phase === "gather" && !doors.some((door) => door.important)) {
-      doors.push(...scene.map.batas.map((x) => ({ x, important: true })));
+    if (!state.me.alive) {
+      return doors;
     }
-    const clues = state.me.alive ? state.clues.filter((clue) => clue.map === scene.map.id) : [];
-    return [...doors, ...clues.map((clue) => ({
-      x: clue.x,
-      label: clue.job ? `Tanya ${clue.name}` : "Periksa TKP",
-      important: !state.me.clues.includes(clue.id),
-      action: () => inspect(clue)
-    }))];
+    // Semua warga bisa diajak bicara, jadi pemain harus mencari sendiri siapa yang tahu sesuatu.
+    const people = scene.npcs.map((npc) => ({
+      x: npc.x, label: npc.label ? `Tanya ${npc.label}` : `Bicara dengan ${npc.name}`, action: () => talk(npc)
+    }));
+    if (scene.map.id === state.sceneMap) {
+      people.push({ x: scene.map.tkp.x, label: "Periksa TKP", action: inspect });
+    }
+    return [...doors, ...people];
   }
 
-  async function inspect(clue) {
+  async function talk(npc) {
     sendMove(true);
-    const result = await send("inspect", { id: clue.id });
+    listener = npc;
+    openAnswer(await send("talk", { npc: npc.item.npc }));
+  }
+
+  async function inspect() {
+    sendMove(true);
+    listener = null;
+    const result = await send("inspect");
+    if (result.ok) {
+      playSound("periksa");
+    }
+    openAnswer(result);
+  }
+
+  function openAnswer(result) {
     if (result.ok && state.phase === "explore") {
-      showDialog(result.title, result.text, "Tutup (E)");
       setOverlay("dialog");
+      pages = [...result.pages];
+      pageEnd = result.noted ? "Simpan di catatan (E)" : "Tutup (E)";
+      element("speaker").textContent = result.title;
+      showPage();
     }
   }
 
@@ -677,7 +830,9 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
     setOverlay(null);
     sendMove(true);
     travelling = true;
-    await send("travel", { to, door });
+    if ((await send("travel", { to, door })).ok) {
+      playSound(door ? "pintu" : "teleport");
+    }
     travelling = false;
   }
 
@@ -685,17 +840,33 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
     renderCityMap(element("map-areas"), {
       mood: state.mood,
       here: scene.map.id,
-      marked: state.phase === "gather"
-        ? [state.hall.map]
-        : state.clues.filter((clue) => !state.me.clues.includes(clue.id)).map((clue) => clue.map),
       onChoose: (map) => travel(map)
     });
     setOverlay("map");
     element("close-map").focus();
   }
 
+  // Tombol membunuh: gelap dan menghitung mundur saat cooldown, menyala saat ada target di dekat.
+  function updateKill(now) {
+    const { kill: info } = state.me;
+    if (!info) {
+      return;
+    }
+    const left = Math.max(0, killAt - now);
+    const near = !left && !info.from && scene.actors.some((actor) => findPlayer(actor.id) && Math.abs(actor.x - player.x) <= KILL_REACH);
+    const button = element("kill");
+    const text = info.from ? `Sesi ${info.from}` : left ? String(Math.ceil(left / 1000)) : "";
+    button.style.setProperty("--left", info.total ? (left / info.total).toFixed(3) : 0);
+    button.classList.toggle("is-near", near);
+    button.classList.toggle("is-locked", Boolean(info.from));
+    if (element("kill-time").textContent !== text) {
+      element("kill-time").textContent = text;
+      button.setAttribute("aria-disabled", String(Boolean(text)));
+    }
+  }
+
   function kill() {
-    if (state.me.canKill && canWalk()) {
+    if (state.me.kill && !state.me.kill.from && canWalk()) {
       sendMove(true);
       send("kill");
     }
@@ -720,6 +891,8 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
       ? Number(pressed("KeyD", "ArrowRight")) - Number(pressed("KeyA", "ArrowLeft"))
       : 0;
     scene.move(direction, delta);
+    playSteps();
+    findBody();
     sendMove();
     if (!canWalk() || !scene.map.teleport) {
       return;
@@ -734,31 +907,56 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
     }
   }
 
-  function updateMarkers() {
+  // Langkah orang lain makin pelan kalau makin jauh. Semua peran bunyinya sama.
+  function playSteps() {
+    if (!walkingPhase() || loading) {
+      return;
+    }
+    if (player.moving && state.me.alive) {
+      playSound("langkah");
+    }
+    scene.actors
+      .filter((actor) => actor.moving && !actor.outline)
+      .map((actor) => ({ id: actor.id, distance: Math.abs(actor.x - player.x) }))
+      .filter(({ distance }) => distance < HEARING)
+      .sort((a, b) => a.distance - b.distance)
+      .slice(0, HEARD_WALKERS)
+      .forEach(({ id, distance }) => playSound("langkah", { who: id, volume: 0.6 * (1 - distance / HEARING) }));
+  }
+
+  // Detak 10 detik terakhir. Kalau pemain baru masuk lagi, mulai dari posisi yang sesuai.
+  function warnTime(now) {
+    const left = (deadline - now) / 1000;
+    if (!warning && deadline !== null && left > 0 && left <= WARNING_SECONDS && WARNED_PHASES.has(state.phase)) {
+      warning = playSound("waktu-hampir-habis", { from: WARNING_SECONDS - left });
+    }
+  }
+
+  // Hanya terdengar oleh orang yang melihat korbannya: pelaku, korban, atau yang menemukannya.
+  function findBody() {
+    const body = !loading && walkingPhase() && state.bodies.find((entry) =>
+      !seenBodies.has(entry.id) && entry.map === scene.map.id && Math.abs(entry.x - player.x) < BODY_SIGHT);
+    if (body) {
+      seenBodies.add(body.id);
+      playSound("eliminasi");
+    }
+  }
+
+  function updatePrompt() {
     const prompt = element("prompt");
-    const marker = element("marker");
     const distance = (target) => Math.abs(target.x - player.x);
     const list = canWalk() ? targets().sort((a, b) => distance(a) - distance(b)) : [];
     nearby = list.find((target) => target.action && distance(target) < REACH) || null;
-    const goal = nearby ? null : list.find((target) => target.important);
     prompt.hidden = !nearby;
-    marker.hidden = !goal;
-    if (!nearby && !goal) {
+    if (!nearby) {
       return;
     }
     const width = element("canvas").parentElement.clientWidth;
-    const point = scene.toScreen((nearby || goal).x, (player.bubble ? 390 : 480) + player.labelTop);
-    if (nearby) {
-      element("prompt-label").textContent = nearby.label;
-      const half = prompt.offsetWidth / 2 + 8;
-      prompt.style.left = `${Math.max(half, Math.min(width - half, point.x))}px`;
-      prompt.style.top = `${point.y}px`;
-      return;
-    }
-    const margin = marker.offsetWidth;
-    marker.dataset.side = point.x < margin ? "left" : point.x > width - margin ? "right" : "down";
-    marker.style.left = `${Math.max(margin, Math.min(width - margin, point.x))}px`;
-    marker.style.top = `${point.y}px`;
+    const point = scene.toScreen(nearby.x, (player.bubble ? 390 : 480) + player.labelTop);
+    element("prompt-label").textContent = nearby.label;
+    const half = prompt.offsetWidth / 2 + 8;
+    prompt.style.left = `${Math.max(half, Math.min(width - half, point.x))}px`;
+    prompt.style.top = `${point.y}px`;
   }
 
   function updateTimer(now) {
@@ -776,14 +974,18 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
     lastTime = now;
     if (ready) {
       updateTimer(now);
+      warnTime(now);
+      updateKill(now);
       if (state.cutscene) {
         updateCutscene(now);
       }
-      if (scene.map) {
+      if (scene.map && !endingView) {
         updateWalk(delta);
-        updateBubbles(now);
+        if (!state.cutscene) {
+          updateBubbles(now);
+        }
         scene.render();
-        updateMarkers();
+        updatePrompt();
       }
     }
     frameRequest = requestAnimationFrame(loop);
@@ -831,7 +1033,11 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
       if (code === "KeyE" || code === "Enter") {
         consume();
         if (!event.repeat) {
-          nextLine();
+          if (overlay === "dialog") {
+            turnPage();
+          } else {
+            turnBriefing(1);
+          }
         }
       }
       return;
@@ -880,7 +1086,9 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
     window.addEventListener("keydown", onKeyDown, { capture: true, signal });
     window.addEventListener("keyup", (event) => keys.delete(event.code), { signal });
     window.addEventListener("blur", () => keys.clear(), { signal });
-    click("next", nextLine);
+    click("next", turnPage);
+    click("briefing-next", () => turnBriefing(1));
+    click("briefing-back", () => turnBriefing(-1));
     click("prompt", () => canWalk() && nearby?.action());
     click("exit", () => setOverlay("confirm"));
     click("stay", () => setOverlay(null));
@@ -947,7 +1155,8 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
   }
 
   bind();
-  for (const id of ["panel", "dialog", "cutscene", "opened", "chat", "notebook", "map", "item", "confirm"]) {
+  preloadSounds();
+  for (const id of ["panel", "dialog", "cutscene", "briefing", "opened", "chat", "notebook", "map", "item", "confirm", "ending"]) {
     element(id).hidden = true;
   }
   element("chat-log").replaceChildren();
@@ -961,6 +1170,9 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
     addChat,
     stop() {
       stopped = true;
+      warning?.stop();
+      clearTimeout(musicTimer);
+      endingView?.stop();
       clearTimeout(noticeTimer);
       onNotice("");
       listeners.abort();

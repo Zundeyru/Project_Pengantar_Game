@@ -1,4 +1,5 @@
 import { renderCharacterEditor } from "../character-editor.js";
+import { loadPoints } from "../points.js";
 
 export function show(context) {
   document.querySelector("#customize-screen").hidden = false;
@@ -12,7 +13,7 @@ export function render({ character, options, onChange, onBack }) {
     return;
   }
 
-  screen.querySelector("#customize-help").textContent = "Pilihanmu langsung tersimpan.";
+  screen.querySelector("#customize-help").textContent = `Pilihanmu langsung tersimpan. Poinmu: ${loadPoints()}. Menangkan kasus untuk membuka aksesori.`;
   bindTabs(screen);
   renderCharacterEditor(
     screen.querySelector("#profile-customizer"),
