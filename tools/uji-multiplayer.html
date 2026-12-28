@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <link rel="icon" href="/assets/ui/ikon/mahkota.webp" type="image/webp">
+    <title>Uji multiplayer</title>
+    <style>
+      body { margin: 0; color: #fff; background: #2a2548; font: 500 15px/1.4 sans-serif; }
+      form { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 14px; }
+      select, button { padding: 6px 10px; font: inherit; }
+      #klien { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 0 6px 6px; }
+      iframe { width: 100%; border: 0; aspect-ratio: 16 / 9; background: #000; }
+    </style>
+  </head>
+  <body>
+    <!-- Hanya disajikan kalau server dijalankan dengan MODE_UJI=1, di alamat /uji -->
+    <form id="kendali">
+      <label>Kasus <select name="kasus">
+        <option value="">Acak</option>
+        <option value="kopi-terakhir">Kopi Terakhir</option>
+        <option value="kamar-307">Misteri Kamar 307</option>
+        <option value="koper-kosong">Koper Kosong</option>
+        <option value="undangan-kematian">Undangan Kematian</option>
+        <option value="berkas-hantu">Berkas yang Tidak Pernah Ada</option>
+      </select></label>
+      <label>Klien <select name="klien">
+        <option value="6">6 klien</option>
+        <option value="1">1 klien + 5 bot</option>
+      </select></label>
+      <label>Impostor <select name="impostor">
+        <option value="">Acak</option>
+        <option value="0">Klien 1</option>
+        <option value="1">Klien 2 atau bot pertama</option>
+      </select></label>
+      <label>Kecepatan <select name="kecepatan">
+        <option value="1">Biasa</option>
+        <option value="3">3 kali</option>
+        <option value="10">10 kali</option>
+      </select></label>
+      <button>Mulai kasus</button>
+      <span id="status"></span>
+    </form>
+    <div id="klien"></div>
+    <script>
+      const status = document.querySelector("#status");
+      const tunggu = async (cek) => {
+        for (let i = 0; i < 200; i += 1) {
+          const hasil = cek();
+          if (hasil) return hasil;
+          await new Promise((lanjut) => setTimeout(lanjut, 100));
+        }
+        throw new Error("Terlalu lama menunggu klien.");
+      };
+
+      async function masuk(nomor, kode) {
+        const bingkai = document.createElement("iframe");
+        bingkai.src = `/?klien=${nomor}`;
+        document.querySelector("#klien").append(bingkai);
+        await new Promise((siap) => { bingkai.onload = siap; });
+        const uji = await tunggu(() => bingkai.contentWindow.uji);
+        await uji.masuk(`Klien ${nomor}`, kode);
+        return uji;
+      }
+
+      document.querySelector("#kendali").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const pilihan = Object.fromEntries(new FormData(event.target));
+        document.querySelector("#klien").replaceChildren();
+        status.textContent = "Menyiapkan klien...";
+        try {
+          const host = await masuk(1);
+          const { code } = host.room();
+          for (let i = 2; i <= 6; i += 1) {
+            if (Number(pilihan.klien) === 6) await (await masuk(i, code)).kirim("player:ready", { ready: true });
+            else await host.kirim("room:add-bot");
+          }
+          const pemain = host.room().players;
+          const hasil = await host.kirim("room:start", { test: {
+            caseId: pilihan.kasus,
+            impostorId: pilihan.impostor === "" ? null : pemain[Number(pilihan.impostor)].id,
+            speed: Number(pilihan.kecepatan)
+          } });
+          status.textContent = hasil.ok ? `Room ${code} berjalan.` : hasil.error;
+        } catch (error) {
+          status.textContent = error.message;
+        }
+      });
+    </script>
+  </body>
+</html>
