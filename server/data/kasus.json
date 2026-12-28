@@ -1,0 +1,540 @@
+[
+ {
+  "id": "kopi-terakhir",
+  "judul": "Kopi Terakhir",
+  "judulInggris": "The Last Coffee",
+  "kesulitan": "mudah",
+  "tkp": {
+   "map": "kafe",
+   "titik": "Dapur kafe / meja Adrian"
+  },
+  "korban": {
+   "nama": "Adrian",
+   "umur": 27,
+   "pekerjaan": "Pegawai toko buku"
+  },
+  "kejahatan": [
+   "pembunuhan",
+   "pencurian laptop"
+  ],
+  "kisahKorban": "Adrian menabung dua tahun dari gaji toko buku untuk membeli laptop bekas. Di laptop itu ia menulis novel pertamanya, dan tutupnya ia tempeli stiker buku buatannya sendiri. Setiap pulang kerja ia duduk di meja yang sama di Kafe dan memesan kopi. Malam itu, saat hujan, ada orang yang mengaku ingin membeli laptopnya. Adrian sebenarnya tidak berniat menjual, tetapi ia tetap memesankan kopi untuk tamunya karena tidak enak menolak. Saat barista sedang di dapur, laptop itu dirampas. Adrian menahan kabelnya, dan ia tidak pernah pulang.",
+  "narasiHost": "Selamat malam. Seorang warga bernama Adrian ditemukan tewas di Kafe. Ia pelanggan tetap yang hampir setiap malam menulis di sini. Laptop berisi novel yang sedang ia tulis hilang, dan di mejanya masih ada dua cangkir kopi. Adrian tidak sempat menyelesaikan ceritanya. Bantu kami menyelesaikan ceritanya dengan menemukan siapa yang mengambilnya.",
+  "cutscene": {
+   "awal": "Hujan mengaburkan jendela. Adrian menempelkan stiker buku di tutup laptop. Bel pintu berbunyi. Adrian mengangkat dua jari ke arah kasir.",
+   "kejadian": "Kamera mengikuti Rina ke dapur. Dari balik pintu terdengar gesekan kursi, lalu bunyi benda jatuh. Musik dari radio Kafe terus mengalun.",
+   "akhir": "Rina kembali ke meja. Kabel pengisi daya terayun di tepinya. Di kopi kedua, gambar daun dari busa susu masih utuh."
+  },
+  "radioHostSesi1": "Bekas pada kain kursi mengarah ke benda berbilah. Tanyakan kepada barista bagaimana kondisi kursi itu sebelum Adrian datang.",
+  "sesi": [
+   {
+    "judul": "Kursi yang terbalik",
+    "objekTkp": "Sandaran kursi Adrian. Ada sayatan baru yang menembus lapisan kain.",
+    "saksi": [
+     {
+      "nama": "Rina",
+      "peran": "Barista",
+      "map": "kafe",
+      "spriteNpc": "pegawai-kafe",
+      "dialog": "Saya memasang kain kursi itu tadi sore. Waktu dibalik, ada bekas sayatan di sisinya. Ujung kainnya terpotong rapi."
+     },
+     {
+      "nama": "dr. Sarah",
+      "peran": "Dokter",
+      "map": "rs",
+      "spriteNpc": "dokter",
+      "dialog": "Hasil pemeriksaan mengarah ke tepi benda berbilah. Dari sini saja saya belum bisa memastikan jenisnya."
+     }
+    ],
+    "catatan": "Alat tersebut memiliki bilah pemotong.",
+    "pertanyaanDiskusi": "Barang mana di tas yang terbuka yang punya bilah?"
+   },
+   {
+    "judul": "Bayangan di jendela",
+    "objekTkp": "Rekaman pantulan di kaca Kafe. Dua bagian benda bergerak mengitari satu titik.",
+    "saksi": [
+     {
+      "nama": "Pak Budi",
+      "peran": "Pedagang",
+      "map": "pertokoan",
+      "spriteNpc": "penjaga-toko",
+      "dialog": "Dari seberang saya lihat tamunya memainkan benda itu. Ada dua bagian yang membuka dan menutup, seperti engsel pintu."
+     },
+     {
+      "nama": "Pak Joko",
+      "peran": "Pemulung",
+      "map": "gang",
+      "spriteNpc": "pemulung",
+      "dialog": "Orang yang keluar dari dapur itu menjatuhkan barangnya. Waktu dipungut, dua bagiannya berputar pada satu sambungan."
+     }
+    ],
+    "catatan": "Dua bagian alat terhubung oleh engsel.",
+    "pertanyaanDiskusi": "Dari semua alat berbilah, mana yang bisa dilipat atau ditutup?"
+   },
+   {
+    "judul": "Dua lingkaran",
+    "objekTkp": "Bingkai terakhir rekaman, gagang diperbesar. Ada dua bukaan berdampingan.",
+    "saksi": [
+     {
+      "nama": "Dimas",
+      "peran": "Petugas loker",
+      "map": "stasiun",
+      "spriteNpc": "petugas-stasiun",
+      "dialog": "Ada yang menitipkan laptop berstiker buku. Dua jarinya masih terselip di dua lubang pegangan benda yang ia bawa."
+     },
+     {
+      "nama": "Andi",
+      "peran": "Petugas rekaman",
+      "map": "polisi",
+      "spriteNpc": "petugas-polisi",
+      "dialog": "Di pantulan jendela, saya bisa melihat meja lewat dua lubang di gagang itu. Ukurannya pas untuk jari."
+     }
+    ],
+    "catatan": "Gagang alat memiliki dua lubang jari.",
+    "pertanyaanDiskusi": "Siapa yang membawa benda dengan ketiga ciri itu? Jika belum terlihat, alibi siapa yang perlu diuji?"
+   }
+  ],
+  "alat": "gunting",
+  "pesanImpostor": "Kamu menggunakan gunting. Kamu mengambil laptop Adrian, dan Rina mengenali stiker di tutupnya.",
+  "kronologi": [
+   "20.00 Adrian tiba. Lima menit kemudian ia memesan kopi untuk tamu yang mengaku ingin membeli laptopnya.",
+   "20.15 Tamu itu merampas laptop tanpa membayar. Adrian menahan kabelnya. Impostor membunuh Adrian, lalu kabur lewat dapur.",
+   "20.25 Impostor menitipkan laptop di loker stasiun, menyimpan alatnya, dan kembali bergabung dengan tim."
+  ],
+  "pengecoh": "Pisau lipat juga berengsel, tetapi gagangnya tidak punya dua lubang jari.",
+  "akhir": {
+   "investigatorMenang": "Impostor [nama] tertangkap. Laptop Adrian kembali dari loker stasiun, novelnya masih utuh. Rina mencoret pesanan kedua dari bon. Kopi itu tak sempat diminum.",
+   "impostorMenang": "Impostor [nama] lolos. Besok paginya, loker sudah kosong. Di mejanya, Rina menemukan stiker buku yang dikelupas dari laptop Adrian."
+  }
+ },
+ {
+  "id": "kamar-307",
+  "judul": "Misteri Kamar 307",
+  "judulInggris": "Room 307",
+  "kesulitan": "sedang",
+  "tkp": {
+   "map": "apartemen",
+   "titik": "Kamar 307 (gunakan titik TKP 'Kamar 04' di data map, ganti label menjadi 307)"
+  },
+  "korban": {
+   "nama": "Clara",
+   "umur": 29,
+   "pekerjaan": "Penyiar radio"
+  },
+  "kejahatan": [
+   "pembunuhan",
+   "pencurian peralatan siaran",
+   "pemalsuan alibi"
+  ],
+  "kisahKorban": "Clara siaran dari studio mini di kamarnya. Tetangganya, Lani, tinggal sendirian, dan setiap malam Clara menyapanya lewat dinding: \"Masih bangun, Lani?\" Lani mengetuk dua kali, Clara membalas tiga kali. Malam itu Clara sedang merekam ucapan ulang tahun kejutan untuk Lani. Seorang tamu yang ia izinkan masuk membunuhnya, mengambil pemutar berisi rekaman itu, dan memakainya untuk membuat seolah-olah Clara masih hidup dua jam kemudian.",
+  "narasiHost": "Selamat pagi. Clara, penyiar radio yang dikenal ramah oleh seluruh lantai tiga, ditemukan tewas di kamar 307. Pintunya mengunci otomatis dan kuncinya tidak rusak. Tetangganya mendengar suara Clara pukul 22.00, padahal dokter memperkirakan Clara meninggal sekitar pukul 20.00. Pastikan dulu apa yang sebenarnya didengar tetangganya.",
+  "cutscene": {
+   "awal": "Lani memasuki lorong. Suara Clara memanggil namanya. Dua ketukan terdengar, disusul batuk kecil.",
+   "kejadian": "Potong ke dua jam sebelumnya. Clara menoleh dari meja siaran. Pintu studio mini berayun menutupi kamera. Lampu indikator padam.",
+   "akhir": "Kembali ke lorong. Saat Lani sudah masuk, suara Clara sekali lagi menyapa lorong yang kosong."
+  },
+  "radioHostSesi1": "Di meja siaran ada benda lentur yang hilang. Cari foto meja Clara sebelum kejadian.",
+  "sesi": [
+   {
+    "judul": "Meja siaran",
+    "objekTkp": "Foto meja sebelum kejadian. Benda yang sekarang hilang tampak tergulung di sebelah mikrofon.",
+    "saksi": [
+     {
+      "nama": "Lani",
+      "peran": "Tetangga",
+      "map": "apartemen",
+      "spriteNpc": "penghuni-apartemen",
+      "dialog": "Di cermin lorong, saya lihat seseorang membungkuk dekat pintu Clara. Dia menggulung sesuatu di telapak tangannya."
+     },
+     {
+      "nama": "Tegar",
+      "peran": "Produser radio",
+      "map": "kantor",
+      "spriteNpc": "pejalan-kaki-2",
+      "dialog": "Saya baru mengirim foto meja siaran Clara. Barang yang hilang itu lentur sekali. Biasanya dia menggulungnya sebelum disimpan."
+     }
+    ],
+    "catatan": "Benda itu lentur dan bisa digulung.",
+    "pertanyaanDiskusi": "Dari barang yang terlihat, mana yang lentur dan bisa digulung?"
+   },
+   {
+    "judul": "Dua ujung",
+    "objekTkp": "Foto berikutnya. Kedua ujung benda terhubung ke perangkat elektronik yang berbeda.",
+    "saksi": [
+     {
+      "nama": "Bu Ina",
+      "peran": "Teknisi elektronik",
+      "map": "pertokoan",
+      "spriteNpc": "penjaga-toko-buku",
+      "dialog": "Saya pernah memperbaiki perangkat Clara. Benda yang kalian cari punya konektor di kedua ujungnya."
+     },
+     {
+      "nama": "Arif",
+      "peran": "Teknisi apartemen",
+      "map": "kafe",
+      "spriteNpc": "pengunjung",
+      "dialog": "Tadi malam ada yang membereskan peralatan di lantai tiga. Dia melepas satu ujung dari pemutar dan ujung lain dari pengeras suara."
+     }
+    ],
+    "catatan": "Kedua ujungnya berupa konektor elektronik.",
+    "pertanyaanDiskusi": "Apakah kalian sudah memeriksa kedua ujung barang yang cocok?"
+   },
+   {
+    "judul": "Suara yang berulang",
+    "objekTkp": "Foto dua konektor di atas kertas putih. Keduanya bulat, sama besar, dan bergaris hitam.",
+    "saksi": [
+     {
+      "nama": "Seno",
+      "peran": "Pemeriksa rekaman",
+      "map": "polisi",
+      "spriteNpc": "petugas-polisi",
+      "dialog": "Di pembesaran foto, kedua ujungnya sama persis. Masing-masing punya dua garis hitam mengelilingi batang bundar."
+     },
+     {
+      "nama": "Rika",
+      "peran": "Rekan siaran Clara",
+      "map": "rs",
+      "spriteNpc": "pejalan-kaki",
+      "dialog": "Clara sering meminjamkan benda itu. Saya bisa membalik arahnya karena kedua colokannya bulat dan sama bentuknya."
+     }
+    ],
+    "catatan": "Kedua konektor berbentuk batang bulat identik.",
+    "pertanyaanDiskusi": "Alibi siapa yang bergantung pada anggapan bahwa suara pukul 22.00 berasal dari Clara yang masih hidup?"
+   }
+  ],
+  "alat": "kabel-audio",
+  "pesanImpostor": "Kamu menggunakan kabel audio. Kamu mengambil pemutar Clara dan tahu mengapa suaranya terdengar dua jam kemudian.",
+  "kronologi": [
+   "19.55 Clara membiarkan seorang tamu masuk. Ia sedang memutar rekaman ucapan ulang tahun untuk Lani.",
+   "20.05 Impostor membunuh Clara, lalu membawa kabel dari meja siaran dan pemutar berisi rekaman itu. Pintu mengunci saat ditutup.",
+   "22.00 Impostor memakai kabel yang sama untuk menyambungkan pemutar ke pengeras suara di relung lorong. Rekaman diputar berulang, lalu peralatan dibereskan."
+  ],
+  "pengecoh": "Kabel USB juga lentur, tetapi konektornya pipih dan ukurannya berbeda.",
+  "akhir": {
+   "investigatorMenang": "Impostor [nama] terungkap. Lani memutar rekaman lengkap dari studio. Setelah batuk kecil, terdengar tiga ketukan yang ia tunggu malam itu. Lalu Clara berbisik, 'Selamat ulang tahun, Lani.'",
+   "impostorMenang": "Impostor [nama] lolos. Tegar menemukan rekaman ucapan ulang tahun di studio. Lani mendengarkannya sendiri. Kali ini ia tidak mengetuk dinding."
+  }
+ },
+ {
+  "id": "koper-kosong",
+  "judul": "Koper Kosong",
+  "judulInggris": "The Empty Suitcase",
+  "kesulitan": "sedang",
+  "tkp": {
+   "map": "stasiun",
+   "titik": "Ruang tunggu peron dua (titik TKP 'Peron')"
+  },
+  "korban": {
+   "nama": "Vincent",
+   "umur": 46,
+   "pekerjaan": "Penerjemah lepas"
+  },
+  "kejahatan": [
+   "pembunuhan",
+   "pencurian koper"
+  ],
+  "kisahKorban": "Vincent bekerja lembur selama tiga tahun menerjemahkan dokumen agar bisa membayar uang muka rumah untuk adiknya, Nala. Ia akan naik kereta terakhir untuk menyerahkan berkas terjemahan kepada kliennya dan menerima pembayaran. Semua berkas, ditambah tabungan tunainya, ada di satu koper hitam dengan roda yang miring. Sebelum berangkat, ia mengirim foto timbangan bagasi kepada Nala: 8,4 kilogram. Ia menulis, \"Berat juga rupanya tiga tahun kerja lembur.\" Di peron, seseorang menawarkan bantuan memperbaiki rodanya.",
+  "narasiHost": "Vincent, seorang penerjemah, ditemukan tewas di ruang tunggu peron dua. Ia akan menyerahkan hasil kerja tiga tahunnya malam ini. Kopernya masih terkunci di antara kedua kakinya, tetapi beratnya hanya 2,1 kilogram dan kunci di sakunya tidak cocok. Periksa sekitar bangku tempat ia menunggu, dan cari tahu barang apa yang dibawa orang yang menawarkan bantuan kepadanya.",
+  "cutscene": {
+   "awal": "Kamera mengikuti satu roda yang tersendat di sambungan ubin. Tek, tek, tek. Vincent duduk dan mengangkat telepon.",
+   "kejadian": "Sebuah roda lain muncul di tepi gambar. Pengumuman keberangkatan menenggelamkan suara Vincent. Gerbong kereta melintas di depan kamera.",
+   "akhir": "Peron kembali terlihat. Sebuah koper tertinggal di depan bangku. Dari arah pintu keluar terdengar bunyi yang sama. Tek, tek, tek."
+  },
+  "radioHostSesi1": "Jejak di bangku mengarah ke benda kaku tanpa bilah. Cari siapa yang melihat orang itu menawarkan bantuan.",
+  "sesi": [
+   {
+    "judul": "Orang yang menawarkan bantuan",
+    "objekTkp": "Cetakan benda di bantalan bangku. Ada lekukan tegas tanpa bekas sayatan.",
+    "saksi": [
+     {
+      "nama": "Wati",
+      "peran": "Penumpang",
+      "map": "stasiun",
+      "spriteNpc": "penumpang",
+      "dialog": "Saya duduk di seberang. Orang yang menawarkan bantuan itu mengetukkan benda keras ke bangku. Bentuknya kaku. Saya tak melihat bilah apa pun."
+     },
+     {
+      "nama": "Rara",
+      "peran": "Pemeriksa bukti",
+      "map": "polisi",
+      "spriteNpc": "petugas-polisi",
+      "dialog": "Bentuk jejak pada bantalan tetap sama dari ujung ke ujung saat bendanya digeser. Benda itu kaku dan tidak berbilah."
+     }
+    ],
+    "catatan": "Alat itu kaku dan tidak memiliki bilah pemotong.",
+    "pertanyaanDiskusi": "Singkirkan dulu barang lentur dan barang berbilah. Apa yang tersisa?"
+   },
+   {
+    "judul": "Roda yang macet",
+    "objekTkp": "Foto di ponsel Vincent. Di tepi bingkai terlihat dua rahang alat menjepit mur roda.",
+    "saksi": [
+     {
+      "nama": "Nala",
+      "peran": "Adik Vincent",
+      "map": "apartemen",
+      "spriteNpc": "penghuni-apartemen-2",
+      "dialog": "Kakak sempat mengirim foto jarak dekat rodanya. Ada dua bagian yang menjepit mur dari sisi berlawanan."
+     },
+     {
+      "nama": "Pak Rahmat",
+      "peran": "Tukang reparasi",
+      "map": "pertokoan",
+      "spriteNpc": "penjaga-toko",
+      "dialog": "Saya kenal roda itu. Orang yang membantunya memakai alat dengan dua rahang penjepit. Di foto kelihatan kedua rahangnya."
+     }
+    ],
+    "catatan": "Kepala alat mempunyai dua rahang penjepit.",
+    "pertanyaanDiskusi": "Dua benda mana yang sama-sama bisa menjepit mur itu?"
+   },
+   {
+    "judul": "Bunyi dari jalur keluar",
+    "objekTkp": "Sisi kepala alat di foto diperbesar. Tepat di bawah rahangnya ada roda kecil berulir.",
+    "saksi": [
+     {
+      "nama": "Yudi",
+      "peran": "Pengantar paket",
+      "map": "gang",
+      "spriteNpc": "pejalan-kaki",
+      "dialog": "Saya tunjukkan jalan pintas kepada orang yang menarik koper berisik. Sambil jalan, jempolnya memutar roda kecil sampai celah di ujung alat melebar."
+     },
+     {
+      "nama": "Siska",
+      "peran": "Petugas loket (sedang istirahat)",
+      "map": "kafe",
+      "spriteNpc": "pengunjung",
+      "dialog": "Sebelum ke peron dia membetulkan pegangan koper di depan loket. Saya lihat rahang alatnya bergeser saat roda kecilnya diputar."
+     }
+    ],
+    "catatan": "Lebar rahang diatur oleh roda berulir.",
+    "pertanyaanDiskusi": "Pemilik alat mana yang bisa mengubah jarak rahang tanpa merapatkan dua gagang?"
+   }
+  ],
+  "alat": "kunci-inggris",
+  "pesanImpostor": "Kamu menggunakan kunci inggris. Kamu menukar koper Vincent dengan koper kosong yang mirip.",
+  "kronologi": [
+   "20.32 Vincent menimbang koper asli. Impostor datang membawa koper kosong yang mirip dan menawarkan bantuan memperbaiki roda.",
+   "20.40 Vincent mengirim foto roda kepada Nala. Saat penumpang memperhatikan kereta, Impostor membunuh Vincent dan meninggalkan koper kosong.",
+   "20.46 Impostor menarik koper asli lewat gang, menyembunyikannya di tempat penitipan barang, lalu kembali ke tim dengan membawa alatnya."
+  ],
+  "pengecoh": "Tang juga punya dua rahang, tetapi membuka lewat poros, bukan roda ulir.",
+  "akhir": {
+   "investigatorMenang": "Impostor [nama] terungkap. Nala mendengar koper itu sebelum melihatnya. Tek, tek, tek. Kunci Vincent berputar sekali, dan semua berkas serta tabungannya masih ada.",
+   "impostorMenang": "Impostor [nama] lolos. Di peron dua, Nala menyeret koper kosong itu pulang. Ia berhenti setelah beberapa langkah. Keempat rodanya begitu senyap."
+  }
+ },
+ {
+  "id": "undangan-kematian",
+  "judul": "Undangan Kematian",
+  "judulInggris": "The Death Invitation",
+  "kesulitan": "sulit",
+  "tkp": {
+   "map": "taman",
+   "titik": "Sisi barat air mancur (titik TKP 'Dekat air mancur')"
+  },
+  "korban": {
+   "nama": "Evelyn",
+   "umur": 25,
+   "pekerjaan": "Fotografer lepas"
+  },
+  "kejahatan": [
+   "pembunuhan",
+   "pemerasan",
+   "pencurian kartu memori"
+  ],
+  "kisahKorban": "Evelyn sedang menyiapkan pameran foto pertamanya tentang kota di malam hari. Di sudut salah satu fotonya, tanpa sengaja ia memotret dua orang bertukar amplop di belakang kios bunga. Esok sorenya ada surat tanpa nama di antara cetakan fotonya: \"Saya tahu siapa orang kedua itu. Bawa kartu memorimu ke air mancur pukul sembilan. Cari mawar putih.\" Evelyn datang, tetapi ia sudah menyiapkan satu trik kamera. Kepada asistennya, Ayu, ia sempat menulis, \"Kamu pernah tanya cara memotret orang yang berdiri di belakang kita. Nanti malam aku tunjukkan.\"",
+  "narasiHost": "Evelyn, fotografer muda yang akan membuka pameran pertamanya minggu depan, ditemukan tewas di Taman Kota. Di tas kameranya ada undangan tanpa nama, dan di samping bangku ada satu kelopak mawar putih. Kartu memorinya hilang, tetapi satu foto terakhir tersimpan di memori kamera. Periksa apa yang tampak di permukaan air.",
+  "cutscene": {
+   "awal": "Dunia terlihat dari sudut pandang kamera Evelyn. Bangku, pepohonan, dan jam taman terbalik di dalam kolam.",
+   "kejadian": "Pompa air mancur berhenti. Bayangan seseorang mendekat dari belakang. Kamera bergeser. Layar menjadi hitam dan terdengar bunyi klik.",
+   "akhir": "Di layar kamera muncul hitungan mundur dari sepuluh. Ketika mencapai nol, rana berbunyi sekali lagi."
+  },
+  "radioHostSesi1": "Kami melihat gagang kaku berbentuk silinder di pantulan air. Tanyakan kepada penjaga kapan pompa berhenti.",
+  "sesi": [
+   {
+    "judul": "Permukaan yang tenang",
+    "objekTkp": "Foto pantulan diputar setengah lingkaran. Di sela jari sosok yang terpantul tampak pegangan kaku berbentuk silinder.",
+    "saksi": [
+     {
+      "nama": "Pak Samin",
+      "peran": "Penjaga taman",
+      "map": "taman",
+      "spriteNpc": "satpam",
+      "dialog": "Pompa berhenti pukul sembilan. Airnya setenang kaca. Dari dekat bangku saya sempat melihat pegangan bundar yang panjang dan lurus."
+     },
+     {
+      "nama": "Ayu",
+      "peran": "Asisten fotografer",
+      "map": "kantor",
+      "spriteNpc": "pejalan-kaki-2",
+      "dialog": "Waktu foto diputar, kelihatan lengkungan di bagian yang digenggam. Pegangannya berbentuk silinder kaku, tidak pipih."
+     }
+    ],
+    "catatan": "Bagian yang digenggam berbentuk silinder kaku.",
+    "pertanyaanDiskusi": "Bagaimana bentuk gagang itu jika dilihat dari ujungnya?"
+   },
+   {
+    "judul": "Bekas di cat bangku",
+    "objekTkp": "Lekukan pada sandaran bangku yang baru dicat. Ada serpihan logam dari gagang yang membentur bagian itu.",
+    "saksi": [
+     {
+      "nama": "Tari",
+      "peran": "Penghuni lantai dua",
+      "map": "apartemen",
+      "spriteNpc": "penghuni-apartemen",
+      "dialog": "Dari balkon, saya lihat gagang di tangannya memantulkan lampu toko sepanjang permukaannya. Waktu kena bangku, bunyinya berdenting."
+     },
+     {
+      "nama": "Niko",
+      "peran": "Pemeriksa bukti",
+      "map": "polisi",
+      "spriteNpc": "petugas-polisi",
+      "dialog": "Serpihan dari sandaran cocok dengan bagian yang digenggam. Gagang itu terbuat dari logam."
+     }
+    ],
+    "catatan": "Seluruh gagang silinder terbuat dari logam.",
+    "pertanyaanDiskusi": "Dua barang mana yang masih cocok setelah bahan gagangnya diketahui?"
+   },
+   {
+    "judul": "Lingkaran kedua",
+    "objekTkp": "Ujung benda pada pantulan diperbesar. Ada kaca bening yang tergores di dalam cincin logam.",
+    "saksi": [
+     {
+      "nama": "Bu Sinta",
+      "peran": "Penjual bunga",
+      "map": "pertokoan",
+      "spriteNpc": "pedagang-bunga",
+      "dialog": "Pembeli mawar putih meletakkan barang itu di meja. Di ujungnya ada kaca bundar. Dari atas saya bisa lihat goresan tipis di permukaannya."
+     },
+     {
+      "nama": "Reza",
+      "peran": "Pelayan",
+      "map": "kafe",
+      "spriteNpc": "pegawai-kafe",
+      "dialog": "Orang yang membawa mawar minta kain bersih. Ia mengelap kaca di salah satu ujung benda itu. Saya kira retak, ternyata hanya goresan."
+     }
+    ],
+    "catatan": "Satu ujungnya ditutup kaca bundar yang bening.",
+    "pertanyaanDiskusi": "Barang mana yang punya ujung berkaca? Apakah kedua ujung benda pembandingnya padat?"
+   }
+  ],
+  "alat": "senter-logam",
+  "pesanImpostor": "Kamu menggunakan senter logam. Kamu mengambil kartu memori Evelyn dan mengira semua fotonya sudah terbawa.",
+  "kronologi": [
+   "17.40 Impostor mengirim undangan dan membeli mawar putih. Evelyn mengatur kameranya agar mengambil satu foto cadangan sepuluh detik setelah kartu memori dilepas.",
+   "21.00–21.02 Pompa berhenti. Impostor mendekati Evelyn dari belakang dan membunuhnya, lalu mencabut kartu memori.",
+   "21.03 Saat Impostor berdiri memegang alat, kamera menyimpan pantulannya di memori internal. Wajahnya berada di luar bingkai."
+  ],
+  "pengecoh": "Tongkat besi juga silinder logam, tetapi kedua ujungnya padat, tanpa kaca.",
+  "akhir": {
+   "investigatorMenang": "Impostor [nama] terbongkar. Pada malam pembukaan pameran, Ayu menggantung foto air mancur secara terbalik. Di bawahnya tertulis, 'Cara Melihat ke Belakang'.",
+   "impostorMenang": "Impostor [nama] lolos. Di galeri, satu bingkai dibiarkan kosong. Menjelang tutup, Ayu menemukan sekuntum mawar putih di bawahnya."
+  }
+ },
+ {
+  "id": "berkas-hantu",
+  "judul": "Berkas yang Tidak Pernah Ada",
+  "judulInggris": "The Ghost File",
+  "kesulitan": "sangat sulit",
+  "tkp": {
+   "map": "kantor",
+   "titik": "Ruang arsip"
+  },
+  "korban": {
+   "nama": "Daniel",
+   "umur": 52,
+   "pekerjaan": "Kepala bagian arsip di Gedung Kantor"
+  },
+  "kejahatan": [
+   "pembunuhan",
+   "pencurian identitas",
+   "pencurian berkas"
+  ],
+  "kisahKorban": "Selama tiga tahun, Daniel membiarkan kursi di samping mejanya kosong. Pemiliknya, Galih, rekan kerjanya bernomor karyawan 041, hilang dalam kecelakaan banjir dan tidak pernah ditemukan. Daniel tetap menyimpan dua permen jahe kesukaan Galih di laci paling bawah. Malam ini seorang perawat menelepon: ada pasien yang mengaku bernama Galih. Pada menit yang sama, printer di samping Daniel mencetak daftar kunjungan. Nomor 041 baru saja masuk ke gedung dan sedang menuju ruang arsip. Seseorang sedang memakai nama Galih untuk mengambil berkas tunjangan dan rumah milik keluarganya.",
+  "narasiHost": "Daniel, kepala bagian arsip yang menunggu sahabatnya pulang selama tiga tahun, ditemukan tewas di ruang arsip. Berkas karyawan nomor 041 hilang. Nomor yang sama tercatat di Rumah Sakit dan di Gedung Kantor pada pukul 19.42. Kita perlu menjawab dua hal: siapa yang sebenarnya ada di rumah sakit, dan benda apa yang dibawa orang yang menemui Daniel. Mulailah dari lembar karbon yang tertinggal di meja.",
+  "cutscene": {
+   "awal": "Suara telepon bercampur bunyi printer. Saat perawat menyebut permen jahe, Daniel tersenyum. Senyumnya hilang saat nomor 041 tercetak.",
+   "kejadian": "Pintu terbuka. Pengunjung menarik kursi kosong itu. Dari seberang telepon, perawat memanggil nama Daniel dua kali. Tidak ada jawaban.",
+   "akhir": "Tampilan beralih ke printer. Salinan formulir jatuh ke lantai, lalu tangan bersarung mengambil lembar teratas. Bekas tekanannya tertinggal di lembar bawah."
+  },
+  "radioHostSesi1": "Kami menemukan bekas lambang sayap pada lembar karbon. Cocokkan dengan barang yang dibawa tamu Daniel.",
+  "sesi": [
+   {
+    "judul": "Dua orang bernomor 041",
+    "objekTkp": "Lembar karbon disorot dari samping. Di bawah kolom peminjaman ada cetakan logo berbentuk sayap.",
+    "saksi": [
+     {
+      "nama": "Laras",
+      "peran": "Resepsionis",
+      "map": "kantor",
+      "spriteNpc": "resepsionis",
+      "dialog": "Tamu bernomor 041 menaruh barangnya di atas formulir. Saya ingat lambang sayap di sisinya, sama seperti lencana tim yang datang malam ini."
+     },
+     {
+      "nama": "Dewi",
+      "peran": "Perawat",
+      "map": "rs",
+      "spriteNpc": "perawat",
+      "dialog": "Saya menemani pasien itu sepanjang telepon. Dari ujung lain, saya dengar Pak Daniel bertanya, 'Dari mana Anda dapat barang bercap sayap itu?'"
+     }
+    ],
+    "catatan": "Alat yang dibawa pengunjung memiliki cap sayap.",
+    "pertanyaanDiskusi": "Cap itu menunjukkan asal barang. Apakah cap tersebut juga membuktikan siapa pemiliknya?"
+   },
+   {
+    "judul": "Arsip yang robek",
+    "objekTkp": "Di lipatan map tersisa potongan foto barang. Bagian alat yang masih terlihat berupa bilah logam.",
+    "saksi": [
+     {
+      "nama": "Pak Bayu",
+      "peran": "Petugas arsip kepolisian",
+      "map": "polisi",
+      "spriteNpc": "petugas-polisi",
+      "dialog": "Sidik jari pasien cocok dengan Galih. Saya juga punya salinan foto yang sobek itu. Pada barang bercap sayap tadi terlihat sebuah bilah."
+     },
+     {
+      "nama": "Ika",
+      "peran": "Pegawai fotokopi",
+      "map": "pertokoan",
+      "spriteNpc": "penjaga-toko-buku",
+      "dialog": "Pelanggan yang menyalin formulir 041 mengeluarkan benda bercap sayap. Bilahnya menyentuh kaca mesin. Saya minta dia mengangkatnya."
+     }
+    ],
+    "catatan": "Benda bercap sayap itu memiliki bilah logam.",
+    "pertanyaanDiskusi": "Siapa yang bisa menguatkan keberadaan Galih? Dari barang bercap sayap, mana yang memiliki bilah?"
+   },
+   {
+    "judul": "Surat yang tak jadi dikirim",
+    "objekTkp": "Gambar alat pada rancangan surat. Ujung dan pegangan dibentuk dari satu keping utuh tanpa sambungan.",
+    "saksi": [
+     {
+      "nama": "Feri",
+      "peran": "Pelayan",
+      "map": "kafe",
+      "spriteNpc": "pegawai-kafe",
+      "dialog": "Tamu yang mengisi formulir 041 meninggalkan barang di atas bon. Saat saya kembalikan, badannya utuh dari ujung sampai gagang. Tak ada bagian yang terlipat."
+     },
+     {
+      "nama": "Mira",
+      "peran": "Penjaga kios",
+      "map": "taman",
+      "spriteNpc": "pejalan-kaki",
+      "dialog": "Orang dari kantor itu meminta kertas untuk membungkusnya. Benda itu satu keping logam panjang. Ujung dan pegangannya menyatu."
+     }
+    ],
+    "catatan": "Bilah dan pegangan menyatu tanpa engsel atau sambungan.",
+    "pertanyaanDiskusi": "Jika ada dua alat berbilah dengan cap yang sama, mana yang bisa dilipat dan mana yang utuh?"
+   }
+  ],
+  "alat": "pembuka-surat",
+  "pesanImpostor": "Kamu menggunakan pembuka surat. Kamu memakai nomor 041 milik Galih untuk mengambil berkasnya. Galih yang asli masih hidup.",
+  "kronologi": [
+   "19.10 Impostor menyiapkan formulir pengambilan berkas atas nama Galih dan membawa barang bercap sayap untuk meyakinkan Daniel.",
+   "19.42 Perawat menelepon dari sisi Galih yang asli. Pada menit yang sama, Impostor memakai nomor 041 di meja resepsionis.",
+   "19.45–19.55 Daniel mengirim peringatan. Impostor membunuh Daniel dan membawa berkas serta alatnya. Salinan karbon tertinggal."
+  ],
+  "pengecoh": "Pisau lipat juga bercap sayap dan berbilah, tetapi punya engsel.",
+  "akhir": {
+   "investigatorMenang": "Impostor [nama] tertangkap. Saat Galih kembali ke kursinya, ia membuka laci paling bawah. Satu permen ia ambil. Satu lagi ia letakkan di meja Daniel.",
+   "impostorMenang": "Impostor [nama] lolos. Printer mengeluarkan dua lembar baru. Berkas 041 dinyatakan sudah diambil pemiliknya. Nama Galih tetap tercantum di daftar orang hilang."
+  }
+ }
+]

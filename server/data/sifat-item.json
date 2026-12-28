@@ -1,0 +1,37 @@
+{
+  "catatan": "Sifat tiap item mencurigakan dan syarat catatan sesi tiap kasus. Dipakai untuk membagi tas, bot, dan tools/cek-kasus.js. Tidak dikirim ke pemain.",
+  "sifat": {
+    "gunting": ["berbilah", "berengsel", "dua-lubang-jari"],
+    "pisau-lipat": ["berbilah", "berengsel", "cap-sayap"],
+    "pisau-dapur": ["berbilah"],
+    "cutter": ["berbilah"],
+    "pembuka-surat": ["berbilah", "cap-sayap", "satu-keping"],
+    "gergaji-tangan": ["berbilah"],
+    "kabel-audio": ["lentur", "dua-konektor", "konektor-bulat"],
+    "kabel-usb": ["lentur", "dua-konektor"],
+    "tali-tambang": ["lentur"],
+    "sabuk-kulit": ["lentur"],
+    "tali-sepatu": ["lentur"],
+    "rantai-besi": ["lentur", "cap-sayap"],
+    "kunci-inggris": ["kaku-tanpa-bilah", "dua-rahang", "roda-ulir", "cap-sayap"],
+    "tang": ["kaku-tanpa-bilah", "dua-rahang"],
+    "palu-cakar": ["kaku-tanpa-bilah", "gagang-silinder", "cap-sayap"],
+    "palu-karet": ["kaku-tanpa-bilah", "gagang-silinder"],
+    "senter-logam": ["kaku-tanpa-bilah", "gagang-silinder", "gagang-logam", "ujung-kaca"],
+    "tongkat-besi": ["kaku-tanpa-bilah", "gagang-silinder", "gagang-logam", "cap-sayap"]
+  },
+  "syarat": {
+    "kopi-terakhir": ["berbilah", "berengsel", "dua-lubang-jari"],
+    "kamar-307": ["lentur", "dua-konektor", "konektor-bulat"],
+    "koper-kosong": ["kaku-tanpa-bilah", "dua-rahang", "roda-ulir"],
+    "undangan-kematian": ["gagang-silinder", "gagang-logam", "ujung-kaca"],
+    "berkas-hantu": ["cap-sayap", "berbilah", "satu-keping"]
+  },
+  "pengecoh": {
+    "kopi-terakhir": "pisau-lipat",
+    "kamar-307": "kabel-usb",
+    "koper-kosong": "tang",
+    "undangan-kematian": "tongkat-besi",
+    "berkas-hantu": "pisau-lipat"
+  }
+}
