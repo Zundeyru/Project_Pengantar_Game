@@ -3148,6 +3148,452 @@
    "byte": 30842,
    "lebar": 1080,
    "tinggi": 250
+  },
+  {
+   "file": "ui/peta-kota/siang.webp",
+   "byte": 289602,
+   "lebar": 1920,
+   "tinggi": 1080
+  },
+  {
+   "file": "ui/peta-kota/malam.webp",
+   "byte": 179074,
+   "lebar": 1920,
+   "tinggi": 1080
+  }
+ ],
+ "item": [
+  {
+   "file": "item/mencurigakan/gunting-256.webp",
+   "byte": 17382,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/mencurigakan/gunting-512.webp",
+   "byte": 36062,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/mencurigakan/pisau-lipat-256.webp",
+   "byte": 11022,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/mencurigakan/pisau-lipat-512.webp",
+   "byte": 22596,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/mencurigakan/pisau-dapur-256.webp",
+   "byte": 8054,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/mencurigakan/pisau-dapur-512.webp",
+   "byte": 15226,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/mencurigakan/cutter-256.webp",
+   "byte": 10318,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/mencurigakan/cutter-512.webp",
+   "byte": 21532,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/mencurigakan/pembuka-surat-256.webp",
+   "byte": 7754,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/mencurigakan/pembuka-surat-512.webp",
+   "byte": 15854,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/mencurigakan/gergaji-tangan-256.webp",
+   "byte": 10898,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/mencurigakan/gergaji-tangan-512.webp",
+   "byte": 22438,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/mencurigakan/kabel-audio-256.webp",
+   "byte": 15062,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/mencurigakan/kabel-audio-512.webp",
+   "byte": 30720,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/mencurigakan/kabel-usb-256.webp",
+   "byte": 14912,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/mencurigakan/kabel-usb-512.webp",
+   "byte": 30322,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/mencurigakan/tali-tambang-256.webp",
+   "byte": 16680,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/mencurigakan/tali-tambang-512.webp",
+   "byte": 36574,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/mencurigakan/sabuk-kulit-256.webp",
+   "byte": 10824,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/mencurigakan/sabuk-kulit-512.webp",
+   "byte": 22000,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/mencurigakan/tali-sepatu-256.webp",
+   "byte": 16142,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/mencurigakan/tali-sepatu-512.webp",
+   "byte": 33388,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/mencurigakan/rantai-besi-256.webp",
+   "byte": 12654,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/mencurigakan/rantai-besi-512.webp",
+   "byte": 25884,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/mencurigakan/kunci-inggris-256.webp",
+   "byte": 11376,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/mencurigakan/kunci-inggris-512.webp",
+   "byte": 23092,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/mencurigakan/tang-256.webp",
+   "byte": 14264,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/mencurigakan/tang-512.webp",
+   "byte": 28146,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/mencurigakan/palu-cakar-256.webp",
+   "byte": 13200,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/mencurigakan/palu-cakar-512.webp",
+   "byte": 27134,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/mencurigakan/palu-karet-256.webp",
+   "byte": 8034,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/mencurigakan/palu-karet-512.webp",
+   "byte": 15930,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/mencurigakan/senter-logam-256.webp",
+   "byte": 10846,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/mencurigakan/senter-logam-512.webp",
+   "byte": 21562,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/mencurigakan/tongkat-besi-256.webp",
+   "byte": 7738,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/mencurigakan/tongkat-besi-512.webp",
+   "byte": 15886,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/aman/dompet-256.webp",
+   "byte": 10924,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/aman/dompet-512.webp",
+   "byte": 22586,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/aman/buku-saku-256.webp",
+   "byte": 12458,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/aman/buku-saku-512.webp",
+   "byte": 24788,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/aman/tisu-256.webp",
+   "byte": 10376,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/aman/tisu-512.webp",
+   "byte": 20342,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/aman/kartu-pos-256.webp",
+   "byte": 14132,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/aman/kartu-pos-512.webp",
+   "byte": 28244,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/aman/topi-256.webp",
+   "byte": 7640,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/aman/topi-512.webp",
+   "byte": 15358,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/aman/kacamata-256.webp",
+   "byte": 9258,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/aman/kacamata-512.webp",
+   "byte": 18594,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/aman/tiket-kereta-256.webp",
+   "byte": 9846,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/aman/tiket-kereta-512.webp",
+   "byte": 21080,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/aman/koin-256.webp",
+   "byte": 17062,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/aman/koin-512.webp",
+   "byte": 36722,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/aman/kartu-anggota-256.webp",
+   "byte": 9552,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/aman/kartu-anggota-512.webp",
+   "byte": 20940,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/aman/masker-256.webp",
+   "byte": 12140,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/aman/masker-512.webp",
+   "byte": 24084,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/aman/peta-kota-256.webp",
+   "byte": 14862,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/aman/peta-kota-512.webp",
+   "byte": 29626,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/aman/foto-keluarga-256.webp",
+   "byte": 19320,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/aman/foto-keluarga-512.webp",
+   "byte": 40958,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/aman/nota-belanja-256.webp",
+   "byte": 11226,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/aman/nota-belanja-512.webp",
+   "byte": 22600,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/aman/sapu-tangan-256.webp",
+   "byte": 13492,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/aman/sapu-tangan-512.webp",
+   "byte": 29494,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/aman/karcis-bus-256.webp",
+   "byte": 8570,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/aman/karcis-bus-512.webp",
+   "byte": 16236,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/aman/penghapus-256.webp",
+   "byte": 10156,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/aman/penghapus-512.webp",
+   "byte": 19508,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/aman/stiker-256.webp",
+   "byte": 14188,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/aman/stiker-512.webp",
+   "byte": 29224,
+   "lebar": 512,
+   "tinggi": 512
+  },
+  {
+   "file": "item/aman/brosur-256.webp",
+   "byte": 16406,
+   "lebar": 256,
+   "tinggi": 256
+  },
+  {
+   "file": "item/aman/brosur-512.webp",
+   "byte": 33844,
+   "lebar": 512,
+   "tinggi": 512
   }
  ]
 }

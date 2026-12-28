@@ -1,0 +1,326 @@
+[
+ {
+  "id": "gunting",
+  "nama": "Gunting",
+  "kategori": "mencurigakan",
+  "ciri": "Dua bilah berengsel, dua lubang jari.",
+  "capSayap": false,
+  "ikon": "item/mencurigakan/gunting-256.webp",
+  "ikonBesar": "item/mencurigakan/gunting-512.webp"
+ },
+ {
+  "id": "pisau-lipat",
+  "nama": "Pisau lipat",
+  "kategori": "mencurigakan",
+  "ciri": "Bilah berengsel masuk ke satu gagang.",
+  "capSayap": true,
+  "ikon": "item/mencurigakan/pisau-lipat-256.webp",
+  "ikonBesar": "item/mencurigakan/pisau-lipat-512.webp"
+ },
+ {
+  "id": "pisau-dapur",
+  "nama": "Pisau dapur",
+  "kategori": "mencurigakan",
+  "ciri": "Bilah lebar dan tetap, gagang pipih.",
+  "capSayap": false,
+  "ikon": "item/mencurigakan/pisau-dapur-256.webp",
+  "ikonBesar": "item/mencurigakan/pisau-dapur-512.webp"
+ },
+ {
+  "id": "cutter",
+  "nama": "Cutter",
+  "kategori": "mencurigakan",
+  "ciri": "Bilah bersegmen pada rel geser.",
+  "capSayap": false,
+  "ikon": "item/mencurigakan/cutter-256.webp",
+  "ikonBesar": "item/mencurigakan/cutter-512.webp"
+ },
+ {
+  "id": "pembuka-surat",
+  "nama": "Pembuka surat",
+  "kategori": "mencurigakan",
+  "ciri": "Bilah dan gagang pipih menyatu dari kuningan.",
+  "capSayap": true,
+  "ikon": "item/mencurigakan/pembuka-surat-256.webp",
+  "ikonBesar": "item/mencurigakan/pembuka-surat-512.webp"
+ },
+ {
+  "id": "gergaji-tangan",
+  "nama": "Gergaji tangan",
+  "kategori": "mencurigakan",
+  "ciri": "Bilah bergigi dengan gagang berbentuk D.",
+  "capSayap": false,
+  "ikon": "item/mencurigakan/gergaji-tangan-256.webp",
+  "ikonBesar": "item/mencurigakan/gergaji-tangan-512.webp"
+ },
+ {
+  "id": "kabel-audio",
+  "nama": "Kabel audio",
+  "kategori": "mencurigakan",
+  "ciri": "Lentur. Dua konektor bulat identik dengan dua garis hitam.",
+  "capSayap": false,
+  "ikon": "item/mencurigakan/kabel-audio-256.webp",
+  "ikonBesar": "item/mencurigakan/kabel-audio-512.webp"
+ },
+ {
+  "id": "kabel-usb",
+  "nama": "Kabel USB",
+  "kategori": "mencurigakan",
+  "ciri": "Lentur. Dua konektor pipih berlainan ukuran.",
+  "capSayap": false,
+  "ikon": "item/mencurigakan/kabel-usb-256.webp",
+  "ikonBesar": "item/mencurigakan/kabel-usb-512.webp"
+ },
+ {
+  "id": "tali-tambang",
+  "nama": "Tali tambang",
+  "kategori": "mencurigakan",
+  "ciri": "Lentur. Pilinan serat kasar dengan ujung berjumbai.",
+  "capSayap": false,
+  "ikon": "item/mencurigakan/tali-tambang-256.webp",
+  "ikonBesar": "item/mencurigakan/tali-tambang-512.webp"
+ },
+ {
+  "id": "sabuk-kulit",
+  "nama": "Sabuk kulit",
+  "kategori": "mencurigakan",
+  "ciri": "Lentur. Pita lebar, gesper di satu ujung.",
+  "capSayap": false,
+  "ikon": "item/mencurigakan/sabuk-kulit-256.webp",
+  "ikonBesar": "item/mencurigakan/sabuk-kulit-512.webp"
+ },
+ {
+  "id": "tali-sepatu",
+  "nama": "Tali sepatu",
+  "kategori": "mencurigakan",
+  "ciri": "Lentur. Anyaman tipis, ujung plastik.",
+  "capSayap": false,
+  "ikon": "item/mencurigakan/tali-sepatu-256.webp",
+  "ikonBesar": "item/mencurigakan/tali-sepatu-512.webp"
+ },
+ {
+  "id": "rantai-besi",
+  "nama": "Rantai besi",
+  "kategori": "mencurigakan",
+  "ciri": "Lentur. Mata logam saling terkait.",
+  "capSayap": true,
+  "ikon": "item/mencurigakan/rantai-besi-256.webp",
+  "ikonBesar": "item/mencurigakan/rantai-besi-512.webp"
+ },
+ {
+  "id": "kunci-inggris",
+  "nama": "Kunci inggris",
+  "kategori": "mencurigakan",
+  "ciri": "Rahang geser, roda ulir, gagang pipih.",
+  "capSayap": true,
+  "ikon": "item/mencurigakan/kunci-inggris-256.webp",
+  "ikonBesar": "item/mencurigakan/kunci-inggris-512.webp"
+ },
+ {
+  "id": "tang",
+  "nama": "Tang",
+  "kategori": "mencurigakan",
+  "ciri": "Kaku. Rahang berporos, dua gagang pipih.",
+  "capSayap": false,
+  "ikon": "item/mencurigakan/tang-256.webp",
+  "ikonBesar": "item/mencurigakan/tang-512.webp"
+ },
+ {
+  "id": "palu-cakar",
+  "nama": "Palu cakar",
+  "kategori": "mencurigakan",
+  "ciri": "Gagang kayu bulat, kepala bercabang.",
+  "capSayap": true,
+  "ikon": "item/mencurigakan/palu-cakar-256.webp",
+  "ikonBesar": "item/mencurigakan/palu-cakar-512.webp"
+ },
+ {
+  "id": "palu-karet",
+  "nama": "Palu karet",
+  "kategori": "mencurigakan",
+  "ciri": "Gagang kayu bulat, kepala karet.",
+  "capSayap": false,
+  "ikon": "item/mencurigakan/palu-karet-256.webp",
+  "ikonBesar": "item/mencurigakan/palu-karet-512.webp"
+ },
+ {
+  "id": "senter-logam",
+  "nama": "Senter logam",
+  "kategori": "mencurigakan",
+  "ciri": "Tabung logam bulat, kaca bening di satu ujung.",
+  "capSayap": false,
+  "ikon": "item/mencurigakan/senter-logam-256.webp",
+  "ikonBesar": "item/mencurigakan/senter-logam-512.webp"
+ },
+ {
+  "id": "tongkat-besi",
+  "nama": "Tongkat besi",
+  "kategori": "mencurigakan",
+  "ciri": "Batang logam bulat, kedua ujung padat.",
+  "capSayap": true,
+  "ikon": "item/mencurigakan/tongkat-besi-256.webp",
+  "ikonBesar": "item/mencurigakan/tongkat-besi-512.webp"
+ },
+ {
+  "id": "dompet",
+  "nama": "Dompet",
+  "kategori": "aman",
+  "ciri": null,
+  "capSayap": false,
+  "ikon": "item/aman/dompet-256.webp",
+  "ikonBesar": "item/aman/dompet-512.webp"
+ },
+ {
+  "id": "buku-saku",
+  "nama": "Buku saku",
+  "kategori": "aman",
+  "ciri": null,
+  "capSayap": false,
+  "ikon": "item/aman/buku-saku-256.webp",
+  "ikonBesar": "item/aman/buku-saku-512.webp"
+ },
+ {
+  "id": "tisu",
+  "nama": "Tisu",
+  "kategori": "aman",
+  "ciri": null,
+  "capSayap": false,
+  "ikon": "item/aman/tisu-256.webp",
+  "ikonBesar": "item/aman/tisu-512.webp"
+ },
+ {
+  "id": "kartu-pos",
+  "nama": "Kartu pos",
+  "kategori": "aman",
+  "ciri": null,
+  "capSayap": false,
+  "ikon": "item/aman/kartu-pos-256.webp",
+  "ikonBesar": "item/aman/kartu-pos-512.webp"
+ },
+ {
+  "id": "topi",
+  "nama": "Topi",
+  "kategori": "aman",
+  "ciri": null,
+  "capSayap": false,
+  "ikon": "item/aman/topi-256.webp",
+  "ikonBesar": "item/aman/topi-512.webp"
+ },
+ {
+  "id": "kacamata",
+  "nama": "Kacamata",
+  "kategori": "aman",
+  "ciri": null,
+  "capSayap": false,
+  "ikon": "item/aman/kacamata-256.webp",
+  "ikonBesar": "item/aman/kacamata-512.webp"
+ },
+ {
+  "id": "tiket-kereta",
+  "nama": "Tiket kereta",
+  "kategori": "aman",
+  "ciri": null,
+  "capSayap": false,
+  "ikon": "item/aman/tiket-kereta-256.webp",
+  "ikonBesar": "item/aman/tiket-kereta-512.webp"
+ },
+ {
+  "id": "koin",
+  "nama": "Koin",
+  "kategori": "aman",
+  "ciri": null,
+  "capSayap": false,
+  "ikon": "item/aman/koin-256.webp",
+  "ikonBesar": "item/aman/koin-512.webp"
+ },
+ {
+  "id": "kartu-anggota",
+  "nama": "Kartu anggota",
+  "kategori": "aman",
+  "ciri": null,
+  "capSayap": false,
+  "ikon": "item/aman/kartu-anggota-256.webp",
+  "ikonBesar": "item/aman/kartu-anggota-512.webp"
+ },
+ {
+  "id": "masker",
+  "nama": "Masker",
+  "kategori": "aman",
+  "ciri": null,
+  "capSayap": false,
+  "ikon": "item/aman/masker-256.webp",
+  "ikonBesar": "item/aman/masker-512.webp"
+ },
+ {
+  "id": "peta-kota",
+  "nama": "Peta kota",
+  "kategori": "aman",
+  "ciri": null,
+  "capSayap": false,
+  "ikon": "item/aman/peta-kota-256.webp",
+  "ikonBesar": "item/aman/peta-kota-512.webp"
+ },
+ {
+  "id": "foto-keluarga",
+  "nama": "Foto keluarga",
+  "kategori": "aman",
+  "ciri": null,
+  "capSayap": false,
+  "ikon": "item/aman/foto-keluarga-256.webp",
+  "ikonBesar": "item/aman/foto-keluarga-512.webp"
+ },
+ {
+  "id": "nota-belanja",
+  "nama": "Nota belanja",
+  "kategori": "aman",
+  "ciri": null,
+  "capSayap": false,
+  "ikon": "item/aman/nota-belanja-256.webp",
+  "ikonBesar": "item/aman/nota-belanja-512.webp"
+ },
+ {
+  "id": "sapu-tangan",
+  "nama": "Sapu tangan",
+  "kategori": "aman",
+  "ciri": null,
+  "capSayap": false,
+  "ikon": "item/aman/sapu-tangan-256.webp",
+  "ikonBesar": "item/aman/sapu-tangan-512.webp"
+ },
+ {
+  "id": "karcis-bus",
+  "nama": "Karcis bus",
+  "kategori": "aman",
+  "ciri": null,
+  "capSayap": false,
+  "ikon": "item/aman/karcis-bus-256.webp",
+  "ikonBesar": "item/aman/karcis-bus-512.webp"
+ },
+ {
+  "id": "penghapus",
+  "nama": "Penghapus",
+  "kategori": "aman",
+  "ciri": null,
+  "capSayap": false,
+  "ikon": "item/aman/penghapus-256.webp",
+  "ikonBesar": "item/aman/penghapus-512.webp"
+ },
+ {
+  "id": "stiker",
+  "nama": "Stiker",
+  "kategori": "aman",
+  "ciri": null,
+  "capSayap": false,
+  "ikon": "item/aman/stiker-256.webp",
+  "ikonBesar": "item/aman/stiker-512.webp"
+ },
+ {
+  "id": "brosur",
+  "nama": "Brosur",
+  "kategori": "aman",
+  "ciri": null,
+  "capSayap": false,
+  "ikon": "item/aman/brosur-256.webp",
+  "ikonBesar": "item/aman/brosur-512.webp"
+ }
+]
