@@ -2,6 +2,7 @@ import { createCharacterSvg } from "../character.js";
 import { INTRO_SECONDS, SCREENS, createEndingStage, screenFor } from "../game/ending-stage.js";
 import { playSound } from "../audio.js";
 import { isMotionReduced } from "../motion.js";
+import { isUnlocked } from "../account.js";
 
 const PANEL_SLIDE = 0.7; // detik
 const COUNT_SECONDS = 1.4;
@@ -22,8 +23,8 @@ function makeButton(label, action, look = "") {
 
 // Layar akhir: animasi pembuka sekitar tiga detik, lalu panel ringkasan di sampingnya.
 // Hanya dipanggil setelah server mengirim state.ending (tahap "end").
-// total: jumlah poin pemain setelah ditambah; unlocked: nama aksesori yang baru terbuka.
-export function showEnding(container, { state, options, items, total, unlocked = [], onLobby, onMenu }) {
+// progress: progres pemain dari server, poinnya sudah termasuk hadiah pertandingan ini.
+export function showEnding(container, { state, options, items, progress, onLobby, onMenu }) {
   const { ending, me, players } = state;
   const name = screenFor(me.role, ending.winner);
   const screen = SCREENS[name];
@@ -71,8 +72,10 @@ export function showEnding(container, { state, options, items, total, unlocked =
     if (ending.points) {
       scroll.append(points);
     }
-    if (unlocked.length) {
-      scroll.append(make("p", "ending-unlocked", `Aksesori baru terbuka: ${unlocked.join(", ")}. Pasang lewat Kustomisasi.`));
+    const affordable = options.accessories
+      .filter((choice) => !isUnlocked(choice, progress) && choice.points <= progress.points);
+    if (ending.points && affordable.length) {
+      scroll.append(make("p", "ending-unlocked", `Poinmu cukup untuk membuka: ${affordable.map(({ label }) => label).join(", ")}. Buka lewat Kustomisasi.`));
     }
 
     const impostor = players.find((player) => player.id === ending.impostorId);
@@ -121,12 +124,12 @@ export function showEnding(container, { state, options, items, total, unlocked =
   }
 
   function showPoints(age) {
-    const progress = reduced ? 1 : Math.max(0, Math.min(1, (age - PANEL_SLIDE) / COUNT_SECONDS));
-    const count = Math.round(ending.points * (1 - (1 - progress) ** 2));
+    const share = reduced ? 1 : Math.max(0, Math.min(1, (age - PANEL_SLIDE) / COUNT_SECONDS));
+    const count = Math.round(ending.points * (1 - (1 - share) ** 2));
     const text = `+${count} poin`;
     if (points.dataset.text !== text) {
       points.dataset.text = text;
-      points.replaceChildren(make("strong", "", text), make("span", "", `Total: ${total - ending.points + count}`));
+      points.replaceChildren(make("strong", "", text), make("span", "", `Total: ${Math.max(0, progress.points - ending.points) + count}`));
     }
   }
 

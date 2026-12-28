@@ -6,15 +6,14 @@ const { cases, suspiciousIds, requirements } = require("./cases");
 const city = require("./city");
 const { planBots, updateBots } = require("./bots");
 const { buildTown, conversation, COORDINATOR } = require("./town");
+const { cleanText } = require("../text");
 
 const { match: rules } = config;
 const suspicious = new Set(suspiciousIds);
 const WALKING = new Set(["explore"]);
 const HALL_SPOTS = [-560, -390, -220, 220, 390, 560]; // jarak dari Koordinator, supaya tidak bertumpuk
 const SKIPPABLE = new Set(["role", "cutscene", "briefing"]);
-const clean = (text) => (typeof text === "string"
-  ? text.trim().replace(/\s+/g, " ").slice(0, rules.chatMaxLength)
-  : "");
+const clean = (text) => cleanText(text).slice(0, rules.chatMaxLength);
 
 // Penutup pengarahan, sama untuk semua kasus.
 const DUTIES = [
@@ -55,10 +54,11 @@ function splitStory(text) {
 // Satu pertandingan. Semua acak, waktu, dan hasil dihitung di sini; browser hanya menerima
 // snapshot() miliknya sendiri. emit(playerId, event, data) dan now() diberikan dari luar.
 class Match {
-  constructor({ code, players, settings, emit, onEnd = () => {}, onForfeit = () => {}, now = Date.now, pick = randomInt, test = {} }) {
+  constructor({ code, players, settings, emit, onResult = () => {}, onEnd = () => {}, onForfeit = () => {}, now = Date.now, pick = randomInt, test = {} }) {
     this.code = code;
     this.settings = settings;
     this.emit = emit;
+    this.onResult = onResult;
     this.onEnd = onEnd;
     this.onForfeit = onForfeit;
     this.now = now;
@@ -176,6 +176,8 @@ class Match {
 
   finish(winner, reason) {
     this.ending = { winner, reason };
+    // Sebelum layar akhir dikirim, supaya total poin di layar itu sudah yang terbaru.
+    this.onResult(this.all.filter((player) => player.role === winner && !player.isBot && !player.gone).map(({ id }) => id));
     this.enter("end", null);
     this.onEnd();
   }

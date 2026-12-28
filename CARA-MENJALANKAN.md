@@ -101,3 +101,37 @@ Di halaman itu enam klien terbuka sekaligus. Kasus, Impostor, dan kecepatannya b
 ```
 node --test
 ```
+
+## Progres pemain dan backup
+
+Poin dan aksesori disimpan di `data/progres.db`. File itu dibuat otomatis dan tidak ikut ke git. Salinannya dibuat saat server menyala dan setiap 6 jam di `data/backup/`.
+
+Untuk mengembalikan backup, **matikan servernya dulu**:
+
+```
+node tools/pulihkan-backup.js            # melihat daftar backup
+node tools/pulihkan-backup.js terbaru    # memulihkan yang paling baru
+```
+
+Database yang diganti tidak dihapus, hanya diberi nama `progres.db.sebelum-pulih-...`.
+
+## Menjalankan untuk umum (produksi)
+
+1. Salin `.env.example` menjadi `.env`, atau isi variabel yang sama di halaman pengaturan hosting.
+2. Isi `PUBLIC_ORIGIN` dengan alamat https game, dan `DB_PATH` serta `BACKUP_DIR` dengan folder di disk permanen. Tanpa disk permanen, semua progres hilang setiap kali deploy.
+3. Jalankan `node server/index.js` di belakang proxy HTTPS. Proxy itu harus meneruskan WebSocket dan mengirim header `X-Forwarded-Proto` dan `X-Forwarded-For`.
+4. Pakai **satu** proses server saja, karena room disimpan di memori.
+5. Alamat untuk pemeriksaan kesehatan: `/healthz`.
+
+Di mode ini rekan bot mati, jadi satu kasus butuh enam orang. Backup di disk yang sama tidak melindungi dari disk yang rusak, jadi unduh salinannya sesekali.
+
+### Daftar uji dengan enam orang
+
+Pakai minimal dua jaringan (misalnya Wi-Fi kampus dan data seluler) dan campuran laptop serta HP.
+
+- [ ] Keenam orang masuk room yang sama dan kasus dimulai.
+- [ ] Satu orang mematikan internet 10 detik, lalu kembali ke slot yang sama.
+- [ ] Satu orang berpindah dari Wi-Fi ke data seluler di tengah eksplorasi.
+- [ ] Satu orang mengunci layar HP lebih dari 30 detik, lalu dianggap tersingkir.
+- [ ] Satu orang memuat ulang halaman di layar akhir, dan poinnya tidak bertambah dua kali.
+- [ ] Kode pemulihan dari laptop dipakai di HP.

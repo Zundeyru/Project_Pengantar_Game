@@ -27,9 +27,39 @@ class Game {
         handlers.onEnd?.();
       }
     });
-    const timer = this.tickMs ? setInterval(() => match.tick(), this.tickMs) : null;
-    this.matches.set(room.code, { match, timer });
+    const entry = { match, handlers, timer: null };
+    this.matches.set(room.code, entry);
+    if (this.tickMs) {
+      entry.timer = setInterval(() => this.run(room.code, () => match.tick()), this.tickMs);
+    }
     return { match };
+  }
+
+  // Galat di satu pertandingan hanya menutup pertandingan itu. Room lain dan server tetap jalan.
+  run(roomCode, work) {
+    const entry = this.matches.get(roomCode);
+    if (!entry) {
+      return;
+    }
+    try {
+      work(entry.match);
+    } catch (error) {
+      console.error(`Pertandingan di room ${roomCode} dihentikan karena galat:`, error);
+      this.close(roomCode);
+      try {
+        entry.handlers.onCrash?.();
+      } catch (secondError) {
+        console.error(`Room ${roomCode} gagal dikembalikan ke lobi:`, secondError);
+      }
+    }
+  }
+
+  reconnect(roomCode, playerId) {
+    this.run(roomCode, (match) => match.reconnect(playerId));
+  }
+
+  disconnect(roomCode, playerId) {
+    this.run(roomCode, (match) => match.disconnect(playerId));
   }
 
   get(roomCode) {
@@ -38,6 +68,10 @@ class Game {
 
   stopTimer(roomCode) {
     clearInterval(this.matches.get(roomCode)?.timer);
+  }
+
+  closeAll() {
+    Array.from(this.matches.keys()).forEach((code) => this.close(code));
   }
 
   close(roomCode) {

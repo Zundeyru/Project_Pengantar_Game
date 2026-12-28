@@ -9,6 +9,8 @@ function makeSocket(id) {
   const handlers = new Map();
   return {
     id,
+    data: {},
+    disconnect() {},
     on: (event, handler) => handlers.set(event, handler),
     emit() {},
     join() {},
@@ -31,7 +33,7 @@ function openServer(serverConfig = config) {
     to: (target) => ({ emit: (event, payload) => sent.push({ target, event, payload }) })
   };
   const game = new Game({ tickMs: 0 });
-  registerRoomHandlers(io, serverConfig, rooms, game);
+  registerRoomHandlers(io, { serverConfig, gameManager: game });
   return { sent, game, connect: (id) => {
     const socket = makeSocket(id);
     onConnection(socket);
@@ -77,7 +79,7 @@ test("pilihan uji dari browser diabaikan kalau server tidak dalam mode uji", () 
   sockets.forEach((socket) => socket.trigger("room:leave"));
 });
 
-test("pemain yang tersambung ulang menerima lagi keadaannya, dan yang keluar dianggap tersingkir", () => {
+test("pemain yang tersambung ulang menerima lagi keadaannya, dan yang keluar dianggap tersingkir", async () => {
   const server = openServer({ ...config, testMode: true });
   const { sockets, code, token } = fillRoom(server, "back");
   sockets[0].trigger("room:start", { test: { impostorId: "back-1" } });
@@ -89,6 +91,7 @@ test("pemain yang tersambung ulang menerima lagi keadaannya, dan yang keluar dia
   server.sent.length = 0;
   const result = again.trigger("room:rejoin", { code, token });
   assert.equal(result.playerId, "back-0");
+  await null; // keadaan dikirim setelah jawaban rejoin
   assert.equal(match.players.get("back-0").connected, true);
   assert.ok(server.sent.some((entry) => entry.target === "back-0" && entry.event === "match:state"));
   assert.ok(again.trigger("match:act", { action: "ready" }).ok);

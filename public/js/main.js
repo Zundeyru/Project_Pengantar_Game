@@ -14,10 +14,10 @@ import "./motion.js";
 import { createMenuStage } from "./menu-stage.js";
 import { createRouter } from "./core/router.js";
 import { hush, playMusic, playSound } from "./audio.js";
-import { addPoints, isUnlocked, loadPoints } from "./points.js";
-import { loadCharacterProfile, saveCharacterProfile } from "./character-profile.js";
+import { TAB, dropToken, loadProgress, loadToken, saveProgress, saveToken } from "./account.js";
 
-const socket = window.io();
+// Token dikirim saat menyambung, bukan lewat alamat, supaya tidak tercatat di log mana pun.
+const socket = window.io({ transports: ["websocket"], auth: (send) => send({ token: loadToken() }) });
 const notice = document.querySelector("#notice");
 // Layar lain memakai menu-1. Musik pertandingan diatur screens/game.js menurut tahapnya.
 const SCREEN_MUSIC = {
@@ -42,14 +42,12 @@ const router = createRouter({
     playMusic(SCREEN_MUSIC[name] || "menu-1");
   }
 });
+const RECONNECTING = "Koneksi terputus. Menyambungkan lagi, slotmu disimpan 30 detik.";
 let currentRoom = null;
 let appConfig = null;
-let characterProfile = null;
-let profileAppliedRoom = null;
 // Kunci untuk masuk lagi kalau koneksi putus atau halaman dimuat ulang saat bermain.
 // Halaman uji membuka enam klien sekaligus, jadi tiap klien punya kunci sendiri.
-const query = new URLSearchParams(window.location.search);
-const SEAT_KEY = `murder-mystery.seat${query.get("klien") || ""}`;
+const SEAT_KEY = `murder-mystery.seat${TAB}`;
 let selfId = null;
 
 function showNotice(message = "") {
@@ -63,18 +61,22 @@ function showMenu() {
 
 function showStartPrompt() {
   forgetSeat();
-  profileAppliedRoom = null;
   showNotice("");
   router.show("start", { onStart: showMenu }, { reset: true });
 }
 
 function menuActions() {
   return {
-    points: loadPoints(),
+    get points() { return loadProgress().points; },
     onPlay: () => router.show("mode", modeActions()),
     onCustomize: () => router.show("customize", customizeContext()),
     onHelp: () => router.show("help", { onBack: () => router.back() }),
-    onSettings: () => router.show("settings", { onBack: () => router.back() }),
+    onSettings: () => router.show("settings", {
+      hasCode: loadProgress().hasRecoveryCode,
+      onCreateCode: () => ask("account:recovery-code"),
+      onRecover: recoverProgress,
+      onBack: () => router.back()
+    }),
     onCredits: () => router.show("credits", { onBack: () => router.back() })
   };
 }
@@ -82,7 +84,7 @@ function menuActions() {
 function modeActions() {
   return {
     onTutorial: () => enterWorld("tutorial"),
-    onTestMap: () => enterWorld("testmap"),
+    onTestMap: appConfig && !appConfig.allowBots ? null : () => enterWorld("testmap"),
     onMultiplayer: () => router.show("home", homeContext()),
     onBack: () => router.back()
   };
@@ -108,23 +110,38 @@ function enterWorld(screen) {
 
 function homeContext() {
   return {
-    character: characterProfile || appConfig?.defaultCharacter,
+    character: loadProgress().character || appConfig?.defaultCharacter,
     options: appConfig?.characterOptions
   };
 }
 
 function customizeContext() {
   return {
-    character: characterProfile || appConfig?.defaultCharacter,
+    character: loadProgress().character || appConfig?.defaultCharacter,
     options: appConfig?.characterOptions,
-    onChange: updateCharacterProfile,
+    progress: loadProgress(),
+    onChange: (character) => request("player:customize", { character }),
+    onBuy: async (character) => {
+      const { ok } = await request("account:buy", { id: character.accessory });
+      if (ok) {
+        await request("player:customize", { character });
+      }
+      if (router.current() === "customize") {
+        customizeScreen.render(customizeContext());
+      }
+    },
     onBack: () => router.back()
   };
 }
 
-function updateCharacterProfile(character) {
-  characterProfile = { ...character };
-  saveCharacterProfile(characterProfile, showNotice);
+// Menukar kode pemulihan dengan token baru, lalu menyambung ulang memakai akun itu.
+async function recoverProgress(code) {
+  const result = await ask("account:recover", { code });
+  if (result.ok) {
+    saveToken(result.token);
+    socket.disconnect().connect();
+  }
+  return result;
 }
 
 function showLobby(room) {
@@ -159,20 +176,10 @@ function showGame(state) {
       }
       socket.emit("match:act", { action, data }, resolve);
     }),
-    onPoints: earnPoints,
-    onNotice: showNotice,
+    onNotice: (text) => showNotice(text || (socket.connected ? "" : RECONNECTING)),
     onLeave: leaveToMenu,
     onLobby: () => (currentRoom ? showLobby(currentRoom) : showMenu())
   }, { reset: true });
-}
-
-// Mengembalikan nama aksesori yang baru terbuka karena poin ini.
-function earnPoints(amount) {
-  const before = loadPoints();
-  const total = addPoints(amount);
-  return appConfig.characterOptions.accessories
-    .filter((choice) => isUnlocked(choice, total) && !isUnlocked(choice, before))
-    .map((choice) => choice.label);
 }
 
 function saveSeat({ room, playerId, token }) {
@@ -223,24 +230,27 @@ async function copyRoomCode(code) {
 function leaveToMenu() {
   return request("room:leave").then((result) => {
     if (result.ok) {
-      profileAppliedRoom = null;
       showMenu();
     }
   });
 }
 
-function request(eventName, payload = {}) {
-  return new Promise((resolve) => {
-    socket.emit(eventName, payload, (response) => {
-      if (!response || !response.ok) {
-        showNotice(response?.error || "Server tidak memberikan jawaban yang valid.");
-        resolve({ ok: false });
-        return;
-      }
-      showNotice(response.message || "");
-      resolve(response);
-    });
-  });
+// Mengirim pesan dan menunggu jawabannya. Selalu selesai: { ok: true, ... } atau { ok: false, error }.
+async function ask(eventName, payload = {}) {
+  if (!socket.connected) {
+    return { ok: false, error: "Belum tersambung ke server. Tunggu sebentar lalu coba lagi." };
+  }
+  try {
+    return await socket.timeout(10_000).emitWithAck(eventName, payload);
+  } catch {
+    return { ok: false, error: "Server tidak menjawab. Coba lagi." };
+  }
+}
+
+async function request(eventName, payload) {
+  const response = await ask(eventName, payload);
+  showNotice(response.ok ? response.message || "" : response.error);
+  return response;
 }
 
 homeScreen.bindHome({
@@ -285,11 +295,6 @@ document.addEventListener("keydown", (event) => {
 
 socket.on("app:config", (config) => {
   appConfig = config;
-  characterProfile = loadCharacterProfile(
-    config.characterOptions,
-    config.defaultCharacter,
-    showNotice
-  );
   homeScreen.setCodeLength(config.roomCodeLength);
   document.querySelector("#player-name").maxLength = config.playerNameMaxLength;
   if (currentRoom && router.current() === "lobby") {
@@ -299,6 +304,35 @@ socket.on("app:config", (config) => {
   } else if (router.current() === "customize") {
     customizeScreen.render(customizeContext());
   }
+});
+
+// Progres milik akun ini. Total poin tiba sebelum layar akhir, jadi angkanya sudah termasuk hadiah.
+socket.on("account:state", (progress) => {
+  const before = loadProgress();
+  saveProgress(progress);
+  const nameInput = document.querySelector("#player-name");
+  nameInput.value ||= progress.name;
+  if (router.current() === "menu") {
+    menuScreen.showPoints(progress.points);
+  } else if (router.current() === "customize" && (!before.character ||
+    before.points !== progress.points || before.owned.length !== progress.owned.length)) {
+    customizeScreen.render(customizeContext());
+  } else if (router.current() === "home") {
+    homeScreen.show(homeContext());
+  }
+});
+socket.on("account:token", (token) => {
+  // Dua tab pertama bisa mendapat dua akun. Tab yang kalah cepat memakai akun yang sudah tersimpan.
+  if (!saveToken(token, { keepOther: true })) {
+    socket.disconnect().connect();
+  }
+});
+socket.on("account:error", showNotice);
+// Progres ini dipulihkan di browser lain, jadi token di sini sudah batal.
+let moved = false;
+socket.on("account:moved", () => {
+  moved = true;
+  dropToken();
 });
 
 socket.on("room:state", receiveRoom);
@@ -322,23 +356,6 @@ function receiveRoom(room) {
     return;
   }
   showNotice("");
-  const self = room.players.find((player) => player.id === selfId);
-  const profileKey = `${room.code}:${selfId}`;
-  if (
-    self &&
-    characterProfile &&
-    profileAppliedRoom !== profileKey &&
-    JSON.stringify(self.character) !== JSON.stringify(characterProfile)
-  ) {
-    profileAppliedRoom = profileKey;
-    request("player:customize", { character: characterProfile }).then((result) => {
-      if (!result.ok) {
-        profileAppliedRoom = null;
-      }
-    });
-  } else if (self && JSON.stringify(self.character) === JSON.stringify(characterProfile)) {
-    profileAppliedRoom = profileKey;
-  }
   showLobby(room);
 }
 
@@ -346,7 +363,6 @@ socket.on("room:closed", () => {
   if (!currentRoom) {
     return;
   }
-  profileAppliedRoom = null;
   showMenu();
   showNotice("Room ditutup karena semua pemain sudah keluar.");
 });
@@ -358,17 +374,25 @@ socket.on("match:state", (state) => {
     showGame(state);
   }
 });
+// Pertandingan ini berhenti karena galat di server. Room-nya tetap ada.
+socket.on("match:crashed", () => {
+  if (router.current() === "game" && currentRoom) {
+    showLobby(currentRoom);
+    showNotice("Pertandingan berhenti karena galat di server. Kalian dikembalikan ke room.");
+  }
+});
 socket.on("match:people", (data) => gameScreen.updatePeople(data));
 socket.on("match:chat", (message) => gameScreen.addChat(message));
 
 // Tersambung (lagi). Kalau pertandingan masih berjalan, kembali ke slot yang sama.
 socket.on("connect", async () => {
-  showNotice("");
+  showNotice(moved ? "Progres ini sudah dipulihkan di browser lain. Browser ini memakai akun tamu baru." : "");
+  moved = false;
   const seat = currentRoom?.started || router.current() === "game" ? loadSeat() : savedSeat;
   if (!seat || (selfId && !currentRoom?.started)) {
     return;
   }
-  const result = await new Promise((resolve) => socket.emit("room:rejoin", seat, resolve));
+  const result = await ask("room:rejoin", seat);
   if (result.ok) {
     saveSeat(result);
     currentRoom = result.room;
@@ -377,9 +401,13 @@ socket.on("connect", async () => {
     showNotice("Pertandingan sudah selesai atau waktumu untuk masuk lagi sudah habis.");
   }
 });
-socket.on("disconnect", () => {
+socket.on("disconnect", (reason) => {
+  // Diputus server: Socket.IO tidak menyambung ulang sendiri.
+  if (reason === "io server disconnect") {
+    setTimeout(() => socket.connect(), 1000);
+  }
   if (currentRoom?.started) {
-    showNotice("Koneksi terputus. Menyambungkan lagi, slotmu disimpan 30 detik.");
+    showNotice(RECONNECTING);
   } else if (currentRoom) {
     showMenu();
     showNotice("Koneksi terputus. Silakan sambungkan kembali dan gabung ke room.");

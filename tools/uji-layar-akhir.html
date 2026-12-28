@@ -87,7 +87,7 @@ function mulai() {
   el("acuan").src = `/docs/referensi/layar-akhir/${PNG[layar]}.png`;
   el("acuan").hidden = !el("lihat-acuan").checked;
   tampilan = showEnding(el("layar"), {
-    options: opsi, items, total: 300,
+    options: opsi, items, progress: { points: 300, owned: [] },
     state: {
       caseTitle: k.judul, players,
       me: { id: peran === "impostor" ? "p0" : "p1", role: peran },

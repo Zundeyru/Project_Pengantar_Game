@@ -1,5 +1,7 @@
 const { randomInt, randomUUID } = require("node:crypto");
 const config = require("../config");
+const { isValidCharacter } = require("../characters");
+const { cleanText } = require("../text");
 
 // Tanpa I, O, 0, dan 1 supaya kode tidak salah baca.
 const ROOM_CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -18,19 +20,11 @@ function createRoomCode() {
 }
 
 function normalizeName(name) {
-  if (typeof name !== "string") {
-    return null;
-  }
-
-  const cleaned = name.trim().replace(/\s+/g, " ");
+  const cleaned = cleanText(name);
   if (!cleaned || cleaned.length > config.playerNameMaxLength) {
     return null;
   }
   return cleaned;
-}
-
-function isCharacterChoice(value, options) {
-  return typeof value === "string" && options.some((option) => option.id === value);
 }
 
 function publicRoom(room) {
@@ -63,6 +57,15 @@ function getRoomForSocket(socketId) {
 
 function getSession(socketId) {
   return sessions.get(socketId) || null;
+}
+
+function isStarted(socketId) {
+  return Boolean(getRoomForSocket(socketId)?.started);
+}
+
+// Akun tiap pemain di room. Hanya untuk server: tidak pernah masuk publicRoom.
+function accountIds(code) {
+  return new Map(Array.from(rooms.get(code)?.players.values() || [], ({ id, accountId }) => [id, accountId]));
 }
 
 // Pemain yang mengirim aksi, dari koneksi yang sedang dipakainya.
@@ -118,12 +121,12 @@ function disconnect(socketId) {
   return { code: room.code, playerId, waiting: true };
 }
 
-function rejoin(socketId, code, token) {
+function rejoin(socketId, code, token, accountId) {
   const room = rooms.get(code);
   const player = room?.started && typeof token === "string"
     ? Array.from(room.players.values()).find((entry) => entry.token && entry.token === token)
     : null;
-  if (!player || sessions.has(socketId)) {
+  if (!player || player.accountId !== accountId || sessions.has(socketId)) {
     return { error: "Pertandingan itu sudah tidak bisa dimasuki lagi." };
   }
   sessions.delete(player.socketId);
@@ -148,11 +151,37 @@ function finish(code) {
   return { code, state: rooms.has(code) ? publicRoom(room) : null };
 }
 
-function makePlayer(id, name, ready) {
-  return { id, name, ready, token: randomUUID(), character: { ...config.defaultCharacter } };
+// Menghapus pemain yang koneksinya sudah tidak ada, dan room yang jadi kosong karenanya.
+// Pertandingan yang masih berjalan mengurus sendiri pemain yang terputus.
+function sweep(isOnline, hasMatch) {
+  const changes = [];
+  for (const [code, room] of Array.from(rooms)) {
+    if (room.started && hasMatch(code)) {
+      continue;
+    }
+    if (room.started) {
+      changes.push(finish(code));
+    }
+    for (const player of Array.from(room.players.values())) {
+      if (!player.isBot && !(sessions.has(player.socketId) && isOnline(player.socketId))) {
+        changes.push(removeById(code, player.id));
+      }
+    }
+  }
+  return changes.filter(Boolean);
 }
 
-function create(socketId, name) {
+// account: { id, character } milik pemain, atau kosong kalau progres tidak dipakai.
+function makePlayer(id, name, ready, account) {
+  return {
+    id, name, ready,
+    accountId: account?.id,
+    token: randomUUID(),
+    character: { ...(account?.character || config.defaultCharacter) }
+  };
+}
+
+function create(socketId, name, account) {
   const cleanedName = normalizeName(name);
   if (!cleanedName) {
     return { error: `Nama wajib diisi (maksimal ${config.playerNameMaxLength} karakter).` };
@@ -160,19 +189,22 @@ function create(socketId, name) {
   if (sessions.has(socketId)) {
     return { error: "Keluar dari room saat ini sebelum membuat room baru." };
   }
+  if (rooms.size >= config.limits.maxRooms) {
+    return { error: "Server sedang penuh. Coba lagi beberapa menit lagi." };
+  }
 
   const code = createRoomCode();
   const room = {
     code,
     hostId: socketId,
     settings: { ...config.defaultSettings },
-    players: new Map([[socketId, makePlayer(socketId, cleanedName, true)]])
+    players: new Map([[socketId, makePlayer(socketId, cleanedName, true, account)]])
   };
   rooms.set(code, room);
   return openSession(socketId, room, room.players.get(socketId));
 }
 
-function join(socketId, name, rawCode) {
+function join(socketId, name, rawCode, account) {
   const cleanedName = normalizeName(name);
   if (!cleanedName) {
     return { error: `Nama wajib diisi (maksimal ${config.playerNameMaxLength} karakter).` };
@@ -196,11 +228,14 @@ function join(socketId, name, rawCode) {
   if (room.started) {
     return { error: "Game di room ini sudah dimulai." };
   }
+  if (account && Array.from(room.players.values()).some((player) => player.accountId === account.id)) {
+    return { error: "Akunmu sudah ada di room ini. Satu akun hanya bisa mengisi satu slot." };
+  }
   if (room.players.size >= config.maxPlayers) {
     return { error: "Room sudah penuh." };
   }
 
-  room.players.set(socketId, makePlayer(socketId, cleanedName, false));
+  room.players.set(socketId, makePlayer(socketId, cleanedName, false, account));
   return openSession(socketId, room, room.players.get(socketId));
 }
 
@@ -228,21 +263,7 @@ function setCharacter(socketId, character) {
   if (room.started) {
     return { error: "Game di room ini sudah dimulai." };
   }
-  if (!character || typeof character !== "object" || Array.isArray(character)) {
-    return { error: "Pilihan karakter tidak valid." };
-  }
-
-  const { colors, eyes, accessories } = config.characterOptions;
-  const characterKeys = Object.keys(character);
-  if (
-    characterKeys.length !== 3 ||
-    !characterKeys.includes("color") ||
-    !characterKeys.includes("eyes") ||
-    !characterKeys.includes("accessory") ||
-    !isCharacterChoice(character.color, colors) ||
-    !isCharacterChoice(character.eyes, eyes) ||
-    !isCharacterChoice(character.accessory, accessories)
-  ) {
+  if (!isValidCharacter(character)) {
     return { error: "Pilihan karakter tidak valid." };
   }
 
@@ -363,6 +384,6 @@ function start(socketId) {
 }
 
 module.exports = {
-  create, join, rejoin, disconnect, finish, getSession, setReady, setCharacter, setSettings,
+  create, join, rejoin, disconnect, finish, sweep, getSession, isStarted, accountIds, setReady, setCharacter, setSettings,
   addBot, removeBot, start, removePlayer, removeById
 };

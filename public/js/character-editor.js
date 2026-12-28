@@ -1,10 +1,11 @@
 import { createAccessorySvg, createCharacterSvg } from "./character.js";
-import { isUnlocked, loadPoints } from "./points.js";
+import { isUnlocked } from "./account.js";
 
-export function renderCharacterEditor(container, character, options, onChange) {
+export function renderCharacterEditor(container, character, options, { progress, onChange, onBuy }) {
   const preview = container.querySelector(".character-preview");
-  const points = loadPoints();
+  const offer = container.querySelector(".accessory-buy");
   let selected = { ...character };
+  let wanted = null; // aksesori terkunci yang sedang dicoba
 
   const groups = [
     makeChoices(".face-options", options.eyes, "eyes", (button, choice) => {
@@ -23,8 +24,8 @@ export function renderCharacterEditor(container, character, options, onChange) {
         ? createCharacterSvg({ ...selected, accessory: "none" }, options)
         : createAccessorySvg(choice.id);
       showCard(button, picture, choice.label);
-      if (!isUnlocked(choice, points)) {
-        button.disabled = true;
+      if (!isUnlocked(choice, progress)) {
+        button.classList.add("is-locked");
         button.append(makeLock(choice.points));
       }
     })
@@ -37,6 +38,11 @@ export function renderCharacterEditor(container, character, options, onChange) {
       button.type = "button";
       button.dataset.choice = choice.id;
       button.addEventListener("click", () => {
+        wanted = key === "accessory" && !isUnlocked(choice, progress) ? choice : null;
+        if (wanted) {
+          refresh();
+          return;
+        }
         selected = { ...selected, [key]: choice.id };
         refresh();
         onChange(selected);
@@ -46,13 +52,42 @@ export function renderCharacterEditor(container, character, options, onChange) {
     container.querySelector(selector).replaceChildren(...buttons);
     return () => buttons.forEach((button, index) => {
       draw(button, choices[index]);
-      button.setAttribute("aria-pressed", String(selected[key] === choices[index].id));
+      button.setAttribute("aria-pressed", String((key === "accessory" && wanted ? wanted.id : selected[key]) === choices[index].id));
     });
   }
 
   function refresh() {
-    preview.replaceChildren(createCharacterSvg(selected, options));
+    const shown = wanted ? { ...selected, accessory: wanted.id } : selected;
+    preview.replaceChildren(createCharacterSvg(shown, options));
     groups.forEach((draw) => draw());
+    showOffer();
+  }
+
+  // Aksesori terkunci bisa dicoba dulu di pratinjau, tetapi baru terpasang setelah dibeli.
+  function showOffer() {
+    offer.hidden = !wanted;
+    if (!wanted) {
+      offer.replaceChildren();
+      return;
+    }
+    const choice = wanted;
+    const missing = choice.points - progress.points;
+    const text = document.createElement("span");
+    text.textContent = missing > 0
+      ? `${choice.label} seharga ${choice.points} poin. Kurang ${missing} poin lagi.`
+      : `Buka ${choice.label} seharga ${choice.points} poin?`;
+    offer.replaceChildren(text);
+    if (missing <= 0) {
+      const buy = document.createElement("button");
+      buy.type = "button";
+      buy.className = "button button-small";
+      buy.textContent = "Buka";
+      buy.addEventListener("click", () => {
+        buy.disabled = true;
+        onBuy({ ...selected, accessory: choice.id });
+      });
+      offer.append(buy);
+    }
   }
 
   refresh();

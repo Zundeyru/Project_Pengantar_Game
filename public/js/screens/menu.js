@@ -5,6 +5,11 @@ const menuActions = [
   ["settings", "onSettings"]
 ];
 
+export function showPoints(points) {
+  document.querySelector("#menu-points").hidden = !points;
+  document.querySelector("#menu-points span").textContent = `${points} poin`;
+}
+
 export function show(actions) {
   const screen = document.querySelector("#menu-screen");
   const menu = document.querySelector("#main-menu");
@@ -12,8 +17,7 @@ export function show(actions) {
   let selectedIndex = 0;
 
   screen.hidden = false;
-  document.querySelector("#menu-points").hidden = !actions.points;
-  document.querySelector("#menu-points span").textContent = `${actions.points} poin`;
+  showPoints(actions.points);
   updateSelection(true);
   document.querySelector("#menu-credits").onclick = actions.onCredits;
 

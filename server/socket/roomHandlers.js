@@ -1,7 +1,8 @@
+const { randomUUID } = require("node:crypto");
 const RoomManager = require("../rooms/RoomManager");
 const Game = require("../game/Game");
 const config = require("../config");
-const game = new Game();
+const { createListener } = require("./listener");
 
 function publishRoom(io, code, state) {
   if (state) {
@@ -15,14 +16,16 @@ function publishRoom(io, code, state) {
 // walaupun pemain itu tersambung ulang dengan koneksi baru.
 function joinSocketRoom(io, socket, result) {
   if (result.error) {
-    return result;
+    return { ok: false, error: result.error };
   }
   socket.join([result.room.code, result.playerId]);
   publishRoom(io, result.room.code, result.room);
   return { ok: true, ...result };
 }
 
-function registerRoomHandlers(io, serverConfig = config, roomManager = RoomManager, gameManager = game) {
+function registerRoomHandlers(io, {
+  serverConfig = config, roomManager = RoomManager, gameManager = new Game(), accounts = null
+} = {}) {
   function publishRemoval(result) {
     if (!result) {
       return;
@@ -34,16 +37,32 @@ function registerRoomHandlers(io, serverConfig = config, roomManager = RoomManag
   }
 
   function startMatch(room, test) {
+    const matchId = randomUUID();
+    const accountOf = roomManager.accountIds(room.code); // pemain -> akun saat kasus dimulai
     return gameManager.start(room, {
       emit: (playerId, event, data) => io.to(playerId).emit(event, data),
       onForfeit: (playerId) => publishRemoval(roomManager.removeById(room.code, playerId)),
-      onEnd: () => publishRemoval(roomManager.finish(room.code))
+      onResult: (winnerIds) => {
+        for (const id of winnerIds) {
+          if (accounts && accountOf.get(id)) {
+            accounts.award(accountOf.get(id), matchId, serverConfig.match.winPoints);
+          }
+        }
+      },
+      onEnd: () => publishRemoval(roomManager.finish(room.code)),
+      onCrash: () => {
+        publishRemoval(roomManager.finish(room.code));
+        io.to(room.code).emit("match:crashed");
+      }
     }, test);
   }
 
   io.on("connection", (socket) => {
+    socket.data ||= {};
+    const listen = createListener(socket, serverConfig.limits);
     socket.emit("app:config", {
       testMode: serverConfig.testMode,
+      allowBots: serverConfig.allowBots,
       minPlayers: serverConfig.minPlayers,
       maxPlayers: serverConfig.maxPlayers,
       roomCodeLength: serverConfig.roomCodeLength,
@@ -51,70 +70,94 @@ function registerRoomHandlers(io, serverConfig = config, roomManager = RoomManag
       characterOptions: serverConfig.characterOptions,
       defaultCharacter: serverConfig.defaultCharacter
     });
+    accounts?.connect(socket);
+    accounts?.register(socket, listen, () => Boolean(roomManager.getSession(socket.id)));
 
-    socket.on("room:create", (payload = {}, acknowledge = () => {}) => {
-      const result = roomManager.create(socket.id, payload?.name);
-      acknowledge(joinSocketRoom(io, socket, result));
-    });
-
-    socket.on("room:join", (payload = {}, acknowledge = () => {}) => {
-      const result = roomManager.join(socket.id, payload?.name, payload?.code);
-      acknowledge(joinSocketRoom(io, socket, result));
-    });
-
-    socket.on("room:rejoin", (payload = {}, acknowledge = () => {}) => {
-      const result = roomManager.rejoin(socket.id, payload?.code, payload?.token);
-      const joined = joinSocketRoom(io, socket, result);
-      acknowledge(joined);
+    const enter = (event, open) => listen(event, (payload) => {
+      const joined = joinSocketRoom(io, socket, open(payload));
       if (joined.ok) {
-        gameManager.get(result.room.code)?.reconnect(result.playerId);
+        const { name } = joined.room.players.find((player) => player.id === joined.playerId);
+        accounts?.rename(socket, name);
       }
+      return joined;
+    });
+    enter("room:create", ({ name }) => roomManager.create(socket.id, name, accounts?.seat(socket)));
+    enter("room:join", ({ name, code }) => roomManager.join(socket.id, name, code, accounts?.seat(socket)));
+
+    listen("room:rejoin", ({ code, token }) => {
+      const joined = joinSocketRoom(io, socket, roomManager.rejoin(socket.id, code, token, socket.data.accountId));
+      if (joined.ok) {
+        // Setelah jawaban rejoin, supaya browser sudah tahu ia berada di room mana.
+        queueMicrotask(() => gameManager.reconnect(code, joined.playerId));
+      }
+      return joined;
     });
 
     // Perubahan di lobi: kalau berhasil, keadaan room dikirim ulang ke semua pemain.
-    const handleLobby = (event, change) => {
-      socket.on(event, (payload = {}, acknowledge = () => {}) => {
-        const result = change(payload);
+    const listenLobby = (event, change) => listen(event, (payload) => {
+      const result = change(payload);
+      if (result.error) {
+        return { ok: false, error: result.error };
+      }
+      publishRoom(io, result.code, result.state);
+      return { ok: true };
+    });
+    const needBots = (change) => (serverConfig.allowBots ? change() : { error: "Rekan bot dimatikan di server ini." });
+    listenLobby("player:ready", ({ ready }) => roomManager.setReady(socket.id, ready));
+    listenLobby("room:settings", ({ settings }) => roomManager.setSettings(socket.id, settings));
+    listenLobby("room:add-bot", () => needBots(() => roomManager.addBot(socket.id)));
+    listenLobby("room:remove-bot", ({ id }) => needBots(() => roomManager.removeBot(socket.id, id)));
+
+    // Kostum disimpan di akun. Kalau pemain sedang di lobi, pemain lain langsung melihatnya.
+    listen("player:customize", ({ character }) => {
+      const inRoom = Boolean(roomManager.getSession(socket.id));
+      if (inRoom && roomManager.isStarted(socket.id)) {
+        return { ok: false, error: "Game di room ini sudah dimulai." };
+      }
+      if (accounts) {
+        const saved = accounts.change(socket, (id) => accounts.store.wear(id, character));
+        if (!saved.ok) {
+          return saved;
+        }
+      }
+      if (inRoom || !accounts) {
+        const result = roomManager.setCharacter(socket.id, character);
         if (result.error) {
-          acknowledge({ ok: false, error: result.error });
-          return;
+          return { ok: false, error: result.error };
         }
         publishRoom(io, result.code, result.state);
-        acknowledge({ ok: true });
-      });
-    };
-    handleLobby("player:ready", (payload) => roomManager.setReady(socket.id, payload?.ready));
-    handleLobby("player:customize", (payload) => roomManager.setCharacter(socket.id, payload?.character));
-    handleLobby("room:settings", (payload) => roomManager.setSettings(socket.id, payload?.settings));
-    handleLobby("room:add-bot", () => roomManager.addBot(socket.id));
-    handleLobby("room:remove-bot", (payload) => roomManager.removeBot(socket.id, payload?.id));
+      }
+      return { ok: true };
+    });
 
-    socket.on("room:start", (payload = {}, acknowledge = () => {}) => {
+    listen("room:start", ({ test }) => {
       const result = roomManager.start(socket.id);
       if (result.error) {
-        acknowledge({ ok: false, error: result.error });
-        return;
+        return { ok: false, error: result.error };
       }
-      const started = startMatch(result.room, serverConfig.testMode ? payload?.test || {} : {});
-      if (started.error) {
-        acknowledge({ ok: false, error: started.error });
-        return;
+      try {
+        const started = startMatch(result.room, serverConfig.testMode ? test || {} : {});
+        if (!started.error) {
+          return { ok: true };
+        }
+        publishRemoval(roomManager.finish(result.code));
+        return { ok: false, error: started.error };
+      } catch (error) {
+        gameManager.close(result.code);
+        publishRemoval(roomManager.finish(result.code));
+        throw error;
       }
-      acknowledge({ ok: true });
     });
 
-    socket.on("match:act", (payload = {}, acknowledge = () => {}) => {
+    listen("match:act", ({ action, data }) => {
       const session = roomManager.getSession(socket.id);
       const match = session && gameManager.get(session.code);
-      const result = match
-        ? match.act(session.playerId, payload?.action, payload?.data)
+      return match
+        ? match.act(session.playerId, action, data)
         : { error: "Tidak ada pertandingan yang berjalan." };
-      if (typeof acknowledge === "function") {
-        acknowledge(result);
-      }
     });
 
-    socket.on("room:leave", (_payload = {}, acknowledge = () => {}) => {
+    listen("room:leave", () => {
       const session = roomManager.getSession(socket.id);
       if (session) {
         socket.leave(session.code);
@@ -123,18 +166,25 @@ function registerRoomHandlers(io, serverConfig = config, roomManager = RoomManag
         gameManager.get(session.code)?.forfeit(session.playerId);
         publishRemoval(roomManager.removePlayer(socket.id));
       }
-      acknowledge({ ok: true });
+      return { ok: true };
     });
 
     socket.on("disconnect", () => {
       const result = roomManager.disconnect(socket.id);
       if (result?.waiting) {
-        gameManager.get(result.code)?.disconnect(result.playerId);
+        gameManager.disconnect(result.code, result.playerId);
       } else {
         publishRemoval(result);
       }
     });
   });
+
+  // Jaring pengaman: room yang tidak lagi berisi pemain tersambung dihapus dari memori.
+  return {
+    sweep: (isOnline) => roomManager
+      .sweep(isOnline, (code) => Boolean(gameManager.get(code)))
+      .forEach(publishRemoval)
+  };
 }
 
 module.exports = { registerRoomHandlers };

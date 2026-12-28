@@ -13,7 +13,9 @@ Game misteri pembunuhan untuk 6 pemain di browser. Satu Impostor membawa alat ke
 - `public/js/screens/game.js`: layar pertandingan. `public/js/game/` berisi penggambar map, peta kota, dan daftar item.
 - `public/js/core/router.js`: berpindah layar lewat pasangan fungsi `show(context)` dan `hide()`.
 - `public/js/character-editor.js`: editor karakter pada menu kustomisasi profil.
-- `public/js/character-profile.js`: membaca dan menyimpan profil karakter di `localStorage`.
+- `public/js/account.js`: token akun tamu dan salinan progres dari server.
+- `server/progress/`: poin, kosmetik, kode pemulihan, dan backup di SQLite.
+- `server/app.js`: server HTTP dan WebSocket beserta pengamanannya. `server/socket/messages.js` memuat bentuk semua pesan yang diterima.
 - `public/js/screens/`: modul layar start, menu, cara bermain, pengaturan, kredit, online, dan lobby.
 - `public/js/menu-stage.js` dan `public/css/menu.css`: animasi menu (hujan, kota, karakter).
 - `public/js/game/scene.js`: menggambar map berlapis, paralaks, dan orang di dalamnya.
@@ -25,19 +27,19 @@ Game misteri pembunuhan untuk 6 pemain di browser. Satu Impostor membawa alat ke
 
 Panduan lengkap ada di [CARA-MENJALANKAN.md](CARA-MENJALANKAN.md). Cara bermainnya ada di [CARA-BERMAIN.md](CARA-BERMAIN.md).
 
-1. Pasang [Node.js](https://nodejs.org/) versi LTS.
+1. Pasang [Node.js](https://nodejs.org/) versi LTS terbaru (minimal 22.13).
 2. Buka terminal di folder proyek.
 3. Jalankan `npm start`. Paketnya sudah ikut di folder `node_modules`, jadi `npm install` tidak perlu.
 4. Buka `http://localhost:3000` pada browser. Jika terminal menampilkan `EADDRINUSE`, port itu sedang dipakai server lain; jalankan dengan port alternatif, misalnya `$env:PORT = "3101"` lalu `npm start`, dan buka `http://localhost:3101` (bukan alamat port lama).
 
-Room disimpan di memori server, sehingga semua room akan hilang saat server dimulai ulang.
+Room disimpan di memori server, sehingga semua room akan hilang saat server dimulai ulang. Poin dan kosmetik disimpan di `data/progres.db`, jadi tetap ada.
 Start prompt tampil pada setiap pemuatan baru. Jika browser memulihkan halaman dari back-forward cache, aplikasi kembali ke start prompt dan menyambungkan ulang Socket.IO.
 
 ## Menguji dengan beberapa tab
 
 Cara tercepat adalah halaman uji enam klien, lihat [CARA-MENJALANKAN.md](CARA-MENJALANKAN.md). Untuk mencoba manual:
 
-1. Buka `http://localhost:3000` di beberapa tab.
+1. Jalankan server dengan `MODE_UJI=1`, lalu buka `http://localhost:3000/?klien=1`, `?klien=2`, dan seterusnya. Tiap nomor memakai akun berbeda; tanpa itu, semua tab memakai akun yang sama dan satu akun hanya bisa mengisi satu slot.
 2. Tekan tombol apa saja atau klik layar pembuka untuk masuk ke menu utama.
 3. Coba navigasi menu dengan panah atas/bawah dan Enter. Buka **Kustomisasi**, pilih warna, mata, dan aksesori; kembali ke menu lalu buka lagi untuk memastikan pilihan tersimpan.
 4. Pilih **Main**, lalu **Main multiplayer**. (**Mulai tutorial** membuka pelatihan sembilan tahap untuk satu pemain.) Tab pertama isi nama lalu pilih **Buat room**. Bagikan kode 5 karakter (huruf dan angka) yang muncul. Kalau kurang orang, host bisa menekan **Tambah rekan bot**.

@@ -1,3 +1,13 @@
 # node_modules sengaja ikut di-push supaya game bisa langsung jalan tanpa npm install.
 node_modules/.cache/
 npm-debug.log*
+
+# Progres pemain dan rahasia server
+/data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.env
+.env.*
+!.env.example

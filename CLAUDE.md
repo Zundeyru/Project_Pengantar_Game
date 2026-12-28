@@ -7,17 +7,19 @@ Sumber kebenaran:
 - `assets/` — semua aset yang dimuat game (lihat **Struktur aset**).
 - `referensi/` — mockup layar, konsep, dan sumber PNG satuan. **Jangan dimuat game.**
 - `docs/kasus-dan-item.json` — **acuan utama** cerita, 36 item, dan alur pertandingan. Kalau GDD bertentangan, ikuti JSON ini.
-- `CARA-MENJALANKAN.md` — panduan menjalankan game. `node_modules/` sengaja ikut di-push; setelah menambah paket, folder itu ikut di-commit.
+- `CARA-MENJALANKAN.md` — panduan menjalankan game di komputer sendiri dan di produksi. `node_modules/` sengaja ikut di-push; setelah menambah paket, folder itu ikut di-commit.
 - `CARA-BERMAIN.md` — panduan bermain sebagai Investigator dan Impostor. Perbarui kalau aturan atau angkanya berubah.
 - `docs/audit-aset.md`, `docs/layer-map.md` — catatan audit aset dan layer.
 - File ini — ringkasan keputusan desain. Kalau GDD dan UI bertentangan, lihat bagian **"Bentrok yang belum diputuskan"** di bawah dan tanyakan ke user sebelum memilih.
 
 ## Tim
-- Muhammad Iqbal Habibi (202410370110231)
-- Chraitong Pranadipa Mardjun (202410370110226)
-- Maulvinazir Achmad Indraraia (202410370110254)
-- Azril Maulana Azhar (202410370110264)
-- Vio Yuniar Nurdiansyah (202410370110224)
+- Muhammad Iqbal Habibi
+- Chraitong Pranadipa Mardjun
+- Maulvinazir Achmad Indraraia
+- Azril Maulana Azhar
+- Vio Yuniar Nurdiansyah
+
+Jangan menulis NIM di file mana pun. `docs/GDD.pdf` masih memuatnya.
 
 ## Struktur aset
 ```
@@ -37,10 +39,15 @@ referensi/
 tools/
   cek-path.js  cek-kasus.js  server-uji.js  uji-paralaks.html  uji-multiplayer.html  uji-layar-akhir.html  uji-sfx.html
   uji-keseimbangan.js (peluang menang tiap strategi)
+  pulihkan-backup.js (mengembalikan database progres dari backup)
   buat-sfx.py (pembuat 13 efek suara; butuh Python, numpy, scipy, ffmpeg)
-server/data/
-  kasus.json (jawaban kasus, rahasia)  sifat-item.json (sifat item dan syarat tiap sesi)
-  warga.json (nama, cerita hidup, dan kalimat penipu)
+server/
+  index.js (menyalakan server)  app.js (HTTP, HTTPS paksa, Origin)  config.js (semua angka)  env.js (.env)
+  data/  kasus.json (jawaban kasus, rahasia)  sifat-item.json (sifat item dan syarat tiap sesi)
+         warga.json (nama, cerita hidup, dan kalimat penipu)
+  progress/  ProgressStore.js (SQLite)  backup.js
+  socket/  listener.js + messages.js + limits.js (penjaga pesan)  roomHandlers.js  accountHandlers.js
+data/ (dibuat server, tidak ikut git)  progres.db  backup/
 ```
 - **Penamaan**: huruf kecil, kata dipisah tanda hubung, tanpa spasi atau tanda kurung.
 - Gambar game memakai **WebP**. Path di `assets/data/` relatif terhadap `assets/`.
@@ -85,7 +92,7 @@ Sumbernya bagian `aturan` di `docs/kasus-dan-item.json`. Angkanya di `server/con
 - Menang:
   - Investigator: Impostor tersingkir lewat voting, atau Impostor keluar.
   - Impostor: tinggal 1 Investigator, atau lolos dari voting sesi 6.
-- Pemenang mendapat 100 poin (disimpan di browser, `public/js/points.js`). Poin membuka aksesori dan tidak berkurang: telur 100, pita 200, kucing 300, bohlam 400, bebek 500 (`points` di `server/config.js`).
+- Pemenang mendapat 100 poin, disimpan di server (lihat **Akun dan progres**). Poin **terpotong** untuk membeli aksesori: telur 100, pita 200, kucing 300, bohlam 400, bebek 500 (`points` di `server/config.js`).
 - Pemain tersingkir → **penonton**: tak terlihat orang lain, bisa berkeliling, tidak bisa memeriksa/memilih, obrolannya terpisah.
 - Koneksi putus: slot disimpan 30 detik. Lewat itu dianggap tersingkir.
 
@@ -116,9 +123,28 @@ Sumbernya bagian `aturan` di `docs/kasus-dan-item.json`. Angkanya di `server/con
 - Event: `match:state` (keadaan lengkap per pemain), `match:people` (posisi orang di map yang sama, 10×/dtk), `match:chat`, dan `match:act` untuk semua aksi.
 - Layar pertandingan: `public/js/screens/game.js` + `public/css/game.css`.
 - **Mode uji**: jalankan server dengan `MODE_UJI=1`, buka `/uji` (6 klien sekaligus atau 1 klien + 5 bot, pilih kasus, Impostor, dan kecepatan).
+  Di mode uji, `/?klien=1` sampai `/?klien=6` memakai akun yang berbeda di satu browser.
 - **Adegan pembuka**: `public/js/game/cutscenes.js`. Tiap kasus punya tiga bagian 10 detik (awal, kejadian, akhir) yang digambar di map TKP: letak pelaku, kamera, balon, dan benda ditulis sebagai fungsi waktu. Teks bawahnya dari `cutscene` di data kasus. Kasus baru perlu adegan di sana.
 - **Bot** (`server/game/bots.js`) berjalan lewat pintu dan tepi map seperti pemain, menanyai warga, dan bisa ikut tertipu. Di browser, orang lain digerakkan halus di antara dua kiriman posisi (`PEOPLE_TIME` di `game.js`).
 - Kosmetik murni kosmetik (tidak membocorkan peran). **Poin** (Reputation Points) dari kemenangan untuk membuka kosmetik terkunci.
+
+## Akun dan progres
+- Akun tamu dibuat otomatis. Browser menyimpan token (`public/js/account.js`), server hanya menyimpan hash-nya di SQLite (`node:sqlite`, butuh Node 22.13+). Nama bukan identitas dan boleh sama.
+- Tabel `pemain`, `kosmetik_pemain`, dan `riwayat_poin` dibuat di `server/progress/ProgressStore.js`. Lokasi file: `DB_PATH`, bawaannya `data/progres.db`.
+- Hanya server yang menambah poin, dari `onResult` di `Match.finish`. `riwayat_poin` menjaga satu pertandingan hanya memberi poin sekali.
+- Token, kode pemulihan, id akun, dan poin hanya dikirim ke pemiliknya: `account:token`, `account:state`, `account:error`, `account:moved`. Jangan masukkan ke `publicRoom` atau `snapshot`, dan jangan mencatat isi pesan ke log.
+- Satu akun satu slot per room. Kursi yang terputus hanya bisa diambil lagi oleh akun yang sama.
+- Kode pemulihan (Pengaturan): 20 huruf, tampil sekali, sekali pakai. Memakainya membuat token baru, membatalkan token lama, dan memutus browser lama. Percobaan dibatasi 10 kali per 15 menit per IP.
+- Galat database tidak menghentikan permainan; pemain hanya diberi tahu progresnya tidak tersimpan.
+
+## Produksi dan keamanan
+- `NODE_ENV=production` mematikan mode uji, rekan bot, tes map, dan akun per tab, serta memaksa HTTPS/WSS. Butuh `PUBLIC_ORIGIN`. Semua isian ada di `.env.example`.
+- Server berjalan di belakang proxy HTTPS milik hosting (`TRUST_PROXY` = jumlah proxy). WebSocket saja, tanpa polling; Origin lain ditolak.
+- Hanya `public/` dan `assets/` yang disajikan. Jangan menaruh jawaban kasus di keduanya (dijaga `tests/security.test.js`).
+- Pesan baru dari browser wajib didaftarkan bentuknya di `server/socket/messages.js`; tanpa itu selalu ditolak. Batas ukuran dan frekuensi ada di `limits` di `server/config.js`.
+- Teks pemain ditampilkan lewat `textContent`. Jangan memakai `innerHTML`.
+- Galat di satu pertandingan hanya menutup pertandingan itu (`Game.run`), lalu room kembali ke lobi (`match:crashed`). Room kosong dihapus saat ditinggal dan disapu tiap menit.
+- Backup SQLite otomatis saat server menyala dan tiap 6 jam, 28 terakhir disimpan. Memulihkan: `node tools/pulihkan-backup.js`.
 
 ## UI (folder `assets/ui/`)
 - Resolusi desain **1920 × 1080**. Semua elemen WebP transparan di ukuran aslinya.
@@ -143,7 +169,7 @@ Sumbernya bagian `aturan` di `docs/kasus-dan-item.json`. Angkanya di `server/con
 | 11 | Keluar room | Konfirmasi. Kalau host keluar, host **pindah** ke pemain yang paling dulu masuk, dan seterusnya. Room ditutup kalau tidak ada manusia tersisa |
 | 12 | **Kustomisasi** | Dua tab: **Badan** (ekspresi, warna) dan **Aksesori** (kartu bergambar: tanpa aksesori + 5 gambar di `assets/karakter/aksesori/`). Belum ada: tampak samping/belakang, baju, kacamata |
 | 13 | Ganti warna | Masuk ke tab Badan di layar 12 |
-| 14 | Pengaturan | Volume utama, musik, efek suara (juga muncul di jendela keluar saat bermain), dan saklar **Kurangi gerakan**. Belum ada: mode buta warna, layar penuh |
+| 14 | Pengaturan | Volume utama, musik, efek suara (juga muncul di jendela keluar saat bermain), saklar **Kurangi gerakan**, dan **kode pemulihan** progres. Belum ada: mode buta warna, layar penuh |
 | 15 | Cara bermain | Penjelasan peran, jalannya permainan (5 langkah), daftar kontrol |
 
 | 16 | **Pertandingan** | Peran + isi tas, HUD (sesi, tahap, waktu, daftar petunjuk, 6 barang), buku catatan (Tab), periksa barang, dialog saksi dan Koordinator, peta kota, buka tas, diskusi, voting, hasil, penonton, akhir kasus |

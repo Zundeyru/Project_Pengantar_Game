@@ -69,7 +69,7 @@ function renderLobby(room, selfId, config, actions) {
   document.querySelector("#room-code-display").textContent = room.code;
   document.querySelector("#player-count").textContent = `${room.players.length} dari ${maxPlayers}`;
   document.querySelector("#lobby-help").textContent = isHost
-    ? "Kamu host. Kasus dimulai dengan tepat 6 pemain. Bagikan kode room, atau tambah rekan bot."
+    ? `Kamu host. Kasus dimulai dengan tepat 6 pemain. Bagikan kode room${config?.allowBots ? ", atau tambah rekan bot" : ""}.`
     : "Tekan Saya Ready kalau sudah siap. Host yang memulai kasus.";
   document.querySelector("#rules-button").onclick = () => openRules(room, isHost, actions.onSaveRules);
 
@@ -113,7 +113,7 @@ function renderLobby(room, selfId, config, actions) {
   }
 
   const addBotButton = document.querySelector("#add-bot-button");
-  addBotButton.hidden = !isHost || room.players.length >= maxPlayers;
+  addBotButton.hidden = !config?.allowBots || !isHost || room.players.length >= maxPlayers;
   addBotButton.onclick = actions.onAddBot;
 
   readyButton.textContent = self?.ready ? "Batal Ready" : "Saya Ready";

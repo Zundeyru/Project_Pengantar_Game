@@ -633,8 +633,20 @@ kbd + kbd {
   content: "";
 }
 
-.choice-card:disabled { background: #cfcade; }
-.choice-card:disabled .character-svg { opacity: 0.35; }
+.choice-card.is-locked:not([aria-pressed="true"]) { background: #cfcade; }
+.choice-card.is-locked .character-svg { opacity: 0.35; }
+.choice-card.is-locked[aria-pressed="true"]::after { content: none; }
+
+.accessory-buy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  margin-top: 1.4rem;
+  font-weight: 700;
+}
+
+.accessory-buy[hidden] { display: none; }
 
 .choice-lock {
   width: max-content;
@@ -1103,6 +1115,60 @@ kbd + kbd {
 }
 
 .switch input:checked { background-image: url("/assets/ui/kendali/saklar-nyala.webp"); }
+
+/* Kode pemulihan */
+.progress-panel {
+  display: grid;
+  width: 100%;
+  justify-items: center;
+  gap: 1rem;
+  font-size: 1.5rem;
+}
+
+.progress-panel h2 { font-size: 2.4rem; }
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.recovery-code,
+.recovery-form {
+  display: grid;
+  width: 100%;
+  justify-items: center;
+  gap: 0.8rem;
+  padding: 1.2rem;
+  border: 0.35rem solid var(--line);
+  border-radius: 1.4rem;
+}
+
+.recovery-code[hidden],
+.recovery-form[hidden] { display: none; }
+
+.recovery-code output {
+  font-size: 2.2rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  user-select: all;
+}
+
+.recovery-form input {
+  width: 100%;
+  min-height: 4.4rem;
+  padding: 0 1rem;
+  border: 0.35rem solid var(--line);
+  border-radius: 1rem;
+  background: #fff;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+#progress-message:empty { display: none; }
 
 /* Kredit */
 #menu-credits {

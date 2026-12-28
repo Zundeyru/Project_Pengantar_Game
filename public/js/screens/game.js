@@ -9,7 +9,7 @@ import { loadItems, makeItemButton } from "../game/items.js";
 import { LEAD_SECONDS, PART_SECONDS, loadCutscene } from "../game/cutscenes.js";
 import { hush, playMusic, playSound, preloadSounds, speak } from "../audio.js";
 import { renderVolume } from "../volume-panel.js";
-import { loadPoints } from "../points.js";
+import { loadProgress } from "../account.js";
 import { showEnding } from "./ending.js";
 
 // Layar pertandingan. Server menentukan tahap, waktu, dan hasil lewat "match:state";
@@ -67,7 +67,7 @@ function make(tag, className = "", text = "") {
   return node;
 }
 
-function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
+function startSession({ options, act, onNotice, onLeave, onLobby }) {
   const listeners = new AbortController();
   const { signal } = listeners;
   const scene = createScene(element("canvas"));
@@ -86,7 +86,6 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
   let warning = null; // detak jam yang sedang berbunyi di tahap ini
   let musicTimer = 0;
   let endingView = null;
-  let unlocked = []; // aksesori yang baru terbuka karena poin pertandingan ini
   let pages = []; // sisa halaman obrolan
   let pageEnd = ""; // tulisan tombol di halaman terakhir
   let listener = null; // warga yang sedang diajak bicara
@@ -252,9 +251,6 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
       tell("Kamu tersingkir. Sekarang kamu menjadi penonton: tidak terlihat dan hanya bisa mengobrol dengan penonton lain.");
     } else if (out.length && state.phase !== "voteResult" && state.phase !== "end") {
       tell(out.map((entry) => `${entry.name} ${entry.opened ? "tersingkir. Isi tasnya ada di buku catatan." : "ditemukan tewas. Pelakunya masih di antara kalian."}`).join(" "));
-    }
-    if (state.phase === "end" && previous.phase !== "end" && state.ending.points) {
-      unlocked = onPoints(state.ending.points);
     }
   }
 
@@ -568,7 +564,7 @@ function startSession({ options, act, onPoints, onNotice, onLeave, onLobby }) {
   // Dibuat sekali. Kiriman keadaan berikutnya tidak mengulang animasinya.
   function renderEnding() {
     endingView ||= showEnding(element("ending"), {
-      state, options, items, unlocked, total: loadPoints(), onLobby, onMenu: onLeave
+      state, options, items, progress: loadProgress(), onLobby, onMenu: onLeave
     });
   }
 

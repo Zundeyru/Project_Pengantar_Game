@@ -89,6 +89,26 @@
             <span>Kurangi gerakan<small>Mematikan konfeti, guncangan, dan animasi latar.</small></span>
             <input id="settings-motion" type="checkbox" role="switch">
           </label>
+          <section class="progress-panel" aria-labelledby="progress-title">
+            <h2 id="progress-title">Progres</h2>
+            <p id="progress-help">Poin dan aksesorimu tersimpan di akun tamu browser ini. Buat kode pemulihan supaya bisa dibuka dari perangkat lain.</p>
+            <div class="button-row">
+              <button id="recovery-create" class="button button-small" type="button">Buat kode pemulihan</button>
+              <button id="recovery-open" class="button button-white button-small" type="button" aria-expanded="false" aria-controls="recovery-form">Pulihkan progres</button>
+            </div>
+            <div id="recovery-code" class="recovery-code" hidden>
+              <output id="recovery-value"></output>
+              <button id="recovery-copy" class="button button-white button-small" type="button">Salin</button>
+              <p>Catat sekarang. Kode ini hanya ditampilkan sekali, hanya bisa dipakai sekali, dan membatalkan kode sebelumnya.</p>
+            </div>
+            <form id="recovery-form" class="recovery-form" hidden>
+              <label for="recovery-input">Kode pemulihan</label>
+              <input id="recovery-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" required>
+              <p>Progres di browser ini akan diganti dengan progres dari kode itu.</p>
+              <button class="button button-small" type="submit">Pulihkan</button>
+            </form>
+            <p id="progress-message" role="status"></p>
+          </section>
           <button id="settings-back" class="button" type="button">Kembali</button>
         </div>
       </section>
@@ -138,6 +158,7 @@
               </div>
               <div id="panel-accessory" role="tabpanel" aria-labelledby="tab-accessory" hidden>
                 <div class="accessory-options" role="group" aria-label="Aksesori"></div>
+                <div class="accessory-buy" role="status" hidden></div>
               </div>
               <p id="customize-help">Memuat pilihan karakter...</p>
             </div>

@@ -1,6 +1,35 @@
-// Angka aturan room dan lobby dikumpulkan di satu tempat.
+const path = require("node:path");
+
+const root = path.join(__dirname, "..");
+const { env } = process;
+const production = env.NODE_ENV === "production";
+const dbPath = path.resolve(root, env.DB_PATH || "data/progres.db");
+
+// Angka aturan room dan lobby dikumpulkan di satu tempat. Isian environment dijelaskan di .env.example.
 module.exports = Object.freeze({
-  testMode: process.env.MODE_UJI === "1",
+  production,
+  // Mode uji, akun per tab, dan rekan bot tidak pernah aktif di produksi.
+  testMode: !production && env.MODE_UJI === "1",
+  allowBots: !production,
+  port: Number(env.PORT) || 3000,
+  publicOrigin: (env.PUBLIC_ORIGIN || "").replace(/\/+$/, ""),
+  trustProxy: Number(env.TRUST_PROXY ?? (production ? 1 : 0)), // jumlah proxy di depan server
+  dbPath,
+  backup: Object.freeze({
+    folder: path.resolve(root, env.BACKUP_DIR || path.join(path.dirname(dbPath), "backup")),
+    hours: Number(env.BACKUP_HOURS) || 6,
+    keep: Number(env.BACKUP_KEEP) || 28
+  }),
+  limits: Object.freeze({
+    messageBytes: 4096,
+    moves: Object.freeze({ rate: 25, burst: 60 }), // browser mengirim sekitar 10 kali per detik
+    messages: Object.freeze({ rate: 10, burst: 30 }),
+    maxDropped: 300, // pesan berlebih sebelum koneksinya diputus
+    connectionsPerIp: 60, // satu kelas bisa memakai satu alamat IP
+    maxRooms: 200,
+    newAccounts: Object.freeze({ max: 120, minutes: 60 }),
+    recoveries: Object.freeze({ max: 10, minutes: 15 })
+  }),
   minPlayers: 6,
   maxPlayers: 6,
   roomCodeLength: 5,
@@ -30,7 +59,7 @@ module.exports = Object.freeze({
       Object.freeze({ id: "angry", label: "Marah" }),
       Object.freeze({ id: "surprised", label: "Kaget" })
     ]),
-    // points: jumlah poin yang harus dikumpulkan untuk membuka aksesori. Poin tidak berkurang.
+    // points: harga aksesori. Poinnya terpotong saat dibeli.
     accessories: Object.freeze([
       Object.freeze({ id: "none", label: "Tanpa aksesori" }),
       Object.freeze({ id: "egg", label: "Telur ceplok", points: 100 }),
