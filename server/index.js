@@ -3,6 +3,7 @@ const express = require("express");
 const compression = require("compression");
 const http = require("node:http");
 const { Server } = require("socket.io");
+const config = require("./config");
 const { registerRoomHandlers } = require("./socket/roomHandlers");
 
 const app = express();
@@ -22,6 +23,12 @@ function cacheMedia(response, filePath) {
 app.use(compression());
 app.use(express.static(path.join(__dirname, "..", "public")));
 app.use("/assets", express.static(path.join(__dirname, "..", "assets"), { setHeaders: cacheMedia }));
+
+// Halaman uji enam klien. Hanya ada kalau server dijalankan dengan MODE_UJI=1.
+if (config.testMode) {
+  app.get("/uji", (_request, response) =>
+    response.sendFile(path.join(__dirname, "..", "tools", "uji-multiplayer.html")));
+}
 
 registerRoomHandlers(io);
 

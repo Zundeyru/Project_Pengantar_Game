@@ -1,56 +1,48 @@
 const config = require("../config");
-const { assignRoles } = require("./roles");
-const { assignItems } = require("./items");
+const Match = require("./Match");
 
+const TICK_MS = 100;
+
+// Daftar pertandingan yang sedang berjalan, satu per room.
 class Game {
   constructor(options = {}) {
-    this.games = new Map();
-    this.assignRoles = options.assignRoles || assignRoles;
-    this.assignItems = options.assignItems || assignItems;
+    this.matches = new Map();
+    this.createMatch = options.createMatch || ((setup) => new Match(setup));
+    this.tickMs = options.tickMs ?? TICK_MS;
   }
 
-  start(roomCode, players) {
-    if (this.games.has(roomCode)) {
-      return { error: "Game di room ini sudah dimulai." };
+  start(room, handlers, test) {
+    if (room.players.length !== config.maxPlayers) {
+      return { error: `Pertandingan membutuhkan tepat ${config.maxPlayers} pemain.` };
     }
-    if (
-      !Array.isArray(players) ||
-      players.length < config.minPlayers ||
-      players.length > config.maxPlayers
-    ) {
-      return { error: `Jumlah pemain harus ${config.minPlayers}-${config.maxPlayers}.` };
-    }
-
-    const roles = this.assignRoles(players);
-    const impostorId = players.find((player) => roles.get(player.id) === "impostor")?.id;
-    if (!impostorId) {
-      return { error: "Peran impostor tidak berhasil dipilih." };
-    }
-
-    const items = this.assignItems(players, impostorId);
-    const secrets = new Map(players.map((player) => {
-      const item = items.get(player.id);
-      if (!item) {
-        throw new Error(`Barang rahasia pemain ${player.id} belum dibagikan.`);
+    this.close(room.code);
+    const match = this.createMatch({
+      code: room.code,
+      players: room.players,
+      settings: room.settings,
+      test,
+      ...handlers,
+      onEnd: () => {
+        this.stopTimer(room.code);
+        handlers.onEnd?.();
       }
-      return [player.id, { role: roles.get(player.id), item: item.name }];
-    }));
-    const state = {
-      roomCode,
-      characterOptions: config.characterOptions,
-      players: players.map((player) => ({
-        id: player.id,
-        name: player.name,
-        character: { ...player.character }
-      }))
-    };
+    });
+    const timer = this.tickMs ? setInterval(() => match.tick(), this.tickMs) : null;
+    this.matches.set(room.code, { match, timer });
+    return { match };
+  }
 
-    this.games.set(roomCode, { state, secrets });
-    return { state, secrets: new Map(secrets) };
+  get(roomCode) {
+    return this.matches.get(roomCode)?.match || null;
+  }
+
+  stopTimer(roomCode) {
+    clearInterval(this.matches.get(roomCode)?.timer);
   }
 
   close(roomCode) {
-    this.games.delete(roomCode);
+    this.stopTimer(roomCode);
+    this.matches.delete(roomCode);
   }
 }
 

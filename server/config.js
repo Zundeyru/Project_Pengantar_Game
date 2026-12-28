@@ -1,12 +1,18 @@
 // Angka aturan room dan lobby dikumpulkan di satu tempat.
 module.exports = Object.freeze({
-  minPlayers: 3,
+  testMode: process.env.MODE_UJI === "1",
+  minPlayers: 6,
   maxPlayers: 6,
   roomCodeLength: 5,
   playerNameMaxLength: 20,
   botNames: Object.freeze([
     "Bot Kiko", "Bot Momo", "Bot Pipin", "Bot Bobi", "Bot Lulu", "Bot Tito"
   ]),
+  roomSettings: Object.freeze({
+    exploration: Object.freeze([45, 60, 90]),
+    discussion: Object.freeze([50, 60, 90])
+  }),
+  defaultSettings: Object.freeze({ exploration: 60, discussion: 50, secretVoting: false }),
   characterOptions: Object.freeze({
     colors: Object.freeze([
       Object.freeze({ id: "plum", label: "Ungu", value: "#a879d5" }),
@@ -37,5 +43,34 @@ module.exports = Object.freeze({
     color: "plum",
     eyes: "round",
     accessory: "none"
+  }),
+  // Aturan pertandingan. Jarak memakai satuan peta: 1,2 m = 200 satuan, 5 m = 830 satuan.
+  match: Object.freeze({
+    sessions: 3,
+    graceSeconds: 30,
+    winPoints: 100,
+    walkSpeed: 420,
+    speedTolerance: 1.4,
+    speedSlack: 90,
+    maxMoveGap: 1.5,
+    reach: 230,
+    edgeReach: 60,
+    hallRadius: 450,
+    chatRadius: 830,
+    chatMaxLength: 120,
+    chatGapMs: 500,
+    killRadius: 200,
+    sightRadius: 1280,
+    freezeSeconds: 1.5,
+    seconds: Object.freeze({
+      role: 20,
+      gather: 60,
+      cutscene: 27,
+      briefing: 30,
+      bag: 15,
+      bagResult: 7,
+      vote: 25,
+      voteResult: 9
+    })
   })
 });

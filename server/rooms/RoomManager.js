@@ -4,7 +4,8 @@ const config = require("../config");
 // Tanpa I, O, 0, dan 1 supaya kode tidak salah baca.
 const ROOM_CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const rooms = new Map();
-const socketRooms = new Map();
+// Id pemain tetap sama walaupun koneksinya berganti: socketId -> { code, playerId }.
+const sessions = new Map();
 
 function createRoomCode() {
   let code;
@@ -36,6 +37,9 @@ function publicRoom(room) {
   return {
     code: room.code,
     hostId: room.hostId,
+    started: Boolean(room.started),
+    settings: { ...room.settings },
+    settingChoices: config.roomSettings,
     players: Array.from(room.players.values(), (player) => ({
       id: player.id,
       name: player.name,
@@ -53,18 +57,39 @@ function publicRoom(room) {
 }
 
 function getRoomForSocket(socketId) {
-  const code = socketRooms.get(socketId);
-  return code ? rooms.get(code) : null;
+  const session = sessions.get(socketId);
+  return session ? rooms.get(session.code) || null : null;
+}
+
+function getSession(socketId) {
+  return sessions.get(socketId) || null;
+}
+
+// Pemain yang mengirim aksi, dari koneksi yang sedang dipakainya.
+function getSelf(socketId, room) {
+  return room.players.get(sessions.get(socketId).playerId);
+}
+
+function openSession(socketId, room, player) {
+  sessions.set(socketId, { code: room.code, playerId: player.id });
+  player.socketId = socketId;
+  return { room: publicRoom(room), playerId: player.id, token: player.token };
 }
 
 function removePlayer(socketId) {
-  const room = getRoomForSocket(socketId);
-  if (!room) {
+  const session = sessions.get(socketId);
+  return session ? removeById(session.code, session.playerId) : null;
+}
+
+function removeById(code, playerId) {
+  const room = rooms.get(code);
+  const player = room?.players.get(playerId);
+  if (!player) {
     return null;
   }
 
-  room.players.delete(socketId);
-  socketRooms.delete(socketId);
+  room.players.delete(playerId);
+  sessions.delete(player.socketId);
 
   // Bot tidak bisa menjadi host, jadi room tanpa pemain manusia ditutup.
   const nextHost = Array.from(room.players.values()).find((player) => !player.isBot);
@@ -74,7 +99,7 @@ function removePlayer(socketId) {
   }
 
   // Jika host keluar, pemain yang paling lama berada di room menjadi host.
-  if (room.hostId === socketId) {
+  if (room.hostId === playerId) {
     room.hostId = nextHost.id;
     nextHost.ready = true;
   }
@@ -82,12 +107,57 @@ function removePlayer(socketId) {
   return { code: room.code, state: publicRoom(room) };
 }
 
+// Koneksi putus. Di lobi pemain langsung keluar; saat bermain slotnya disimpan dulu.
+function disconnect(socketId) {
+  const room = getRoomForSocket(socketId);
+  if (!room?.started) {
+    return removePlayer(socketId);
+  }
+  const { playerId } = sessions.get(socketId);
+  sessions.delete(socketId);
+  return { code: room.code, playerId, waiting: true };
+}
+
+function rejoin(socketId, code, token) {
+  const room = rooms.get(code);
+  const player = room?.started && typeof token === "string"
+    ? Array.from(room.players.values()).find((entry) => entry.token && entry.token === token)
+    : null;
+  if (!player || sessions.has(socketId)) {
+    return { error: "Pertandingan itu sudah tidak bisa dimasuki lagi." };
+  }
+  sessions.delete(player.socketId);
+  return openSession(socketId, room, player);
+}
+
+// Pertandingan selesai: room kembali menjadi ruang tunggu untuk kasus berikutnya.
+function finish(code) {
+  const room = rooms.get(code);
+  if (!room) {
+    return null;
+  }
+  room.started = false;
+  for (const player of room.players.values()) {
+    player.ready = Boolean(player.isBot);
+  }
+  for (const player of Array.from(room.players.values())) {
+    if (!player.isBot && !sessions.has(player.socketId)) {
+      removeById(code, player.id);
+    }
+  }
+  return { code, state: rooms.has(code) ? publicRoom(room) : null };
+}
+
+function makePlayer(id, name, ready) {
+  return { id, name, ready, token: randomUUID(), character: { ...config.defaultCharacter } };
+}
+
 function create(socketId, name) {
   const cleanedName = normalizeName(name);
   if (!cleanedName) {
     return { error: `Nama wajib diisi (maksimal ${config.playerNameMaxLength} karakter).` };
   }
-  if (socketRooms.has(socketId)) {
+  if (sessions.has(socketId)) {
     return { error: "Keluar dari room saat ini sebelum membuat room baru." };
   }
 
@@ -95,14 +165,11 @@ function create(socketId, name) {
   const room = {
     code,
     hostId: socketId,
-    players: new Map([[
-      socketId,
-      { id: socketId, name: cleanedName, ready: true, character: { ...config.defaultCharacter } }
-    ]])
+    settings: { ...config.defaultSettings },
+    players: new Map([[socketId, makePlayer(socketId, cleanedName, true)]])
   };
   rooms.set(code, room);
-  socketRooms.set(socketId, code);
-  return { room: publicRoom(room) };
+  return openSession(socketId, room, room.players.get(socketId));
 }
 
 function join(socketId, name, rawCode) {
@@ -110,7 +177,7 @@ function join(socketId, name, rawCode) {
   if (!cleanedName) {
     return { error: `Nama wajib diisi (maksimal ${config.playerNameMaxLength} karakter).` };
   }
-  if (socketRooms.has(socketId)) {
+  if (sessions.has(socketId)) {
     return { error: "Keluar dari room saat ini sebelum bergabung ke room lain." };
   }
   if (typeof rawCode !== "string") {
@@ -133,14 +200,8 @@ function join(socketId, name, rawCode) {
     return { error: "Room sudah penuh." };
   }
 
-  room.players.set(socketId, {
-    id: socketId,
-    name: cleanedName,
-    ready: false,
-    character: { ...config.defaultCharacter }
-  });
-  socketRooms.set(socketId, code);
-  return { room: publicRoom(room) };
+  room.players.set(socketId, makePlayer(socketId, cleanedName, false));
+  return openSession(socketId, room, room.players.get(socketId));
 }
 
 function setReady(socketId, ready) {
@@ -155,7 +216,7 @@ function setReady(socketId, ready) {
     return { error: "Status Ready tidak valid." };
   }
 
-  room.players.get(socketId).ready = ready;
+  getSelf(socketId, room).ready = ready;
   return { code: room.code, state: publicRoom(room) };
 }
 
@@ -185,7 +246,7 @@ function setCharacter(socketId, character) {
     return { error: "Pilihan karakter tidak valid." };
   }
 
-  room.players.get(socketId).character = {
+  getSelf(socketId, room).character = {
     color: character.color,
     eyes: character.eyes,
     accessory: character.accessory
@@ -193,13 +254,13 @@ function setCharacter(socketId, character) {
   return { code: room.code, state: publicRoom(room) };
 }
 
-function getLobbyForHost(socketId) {
+function getLobbyForHost(socketId, message) {
   const room = getRoomForSocket(socketId);
   if (!room) {
     return { error: "Kamu belum berada di room." };
   }
-  if (room.hostId !== socketId) {
-    return { error: "Hanya host yang dapat mengatur rekan bot." };
+  if (room.hostId !== getSelf(socketId, room).id) {
+    return { error: message };
   }
   if (room.started) {
     return { error: "Game di room ini sudah dimulai." };
@@ -207,8 +268,31 @@ function getLobbyForHost(socketId) {
   return { room };
 }
 
+const BOT_HOST_ONLY = "Hanya host yang dapat mengatur rekan bot.";
+
+function setSettings(socketId, settings) {
+  const { room, error } = getLobbyForHost(socketId, "Hanya host yang dapat mengubah aturan room.");
+  if (error) {
+    return { error };
+  }
+  const { exploration, discussion } = config.roomSettings;
+  if (
+    !exploration.includes(settings?.exploration) ||
+    !discussion.includes(settings?.discussion) ||
+    typeof settings?.secretVoting !== "boolean"
+  ) {
+    return { error: "Aturan room tidak valid." };
+  }
+  room.settings = {
+    exploration: settings.exploration,
+    discussion: settings.discussion,
+    secretVoting: settings.secretVoting
+  };
+  return { code: room.code, state: publicRoom(room) };
+}
+
 function addBot(socketId) {
-  const { room, error } = getLobbyForHost(socketId);
+  const { room, error } = getLobbyForHost(socketId, BOT_HOST_ONLY);
   if (error) {
     return { error };
   }
@@ -240,7 +324,7 @@ function addBot(socketId) {
 }
 
 function removeBot(socketId, botId) {
-  const { room, error } = getLobbyForHost(socketId);
+  const { room, error } = getLobbyForHost(socketId, BOT_HOST_ONLY);
   if (error) {
     return { error };
   }
@@ -257,14 +341,14 @@ function start(socketId) {
   if (!room) {
     return { error: "Kamu belum berada di room." };
   }
-  if (room.hostId !== socketId) {
+  if (room.hostId !== getSelf(socketId, room).id) {
     return { error: "Hanya host yang dapat memulai." };
   }
   if (room.started) {
     return { error: "Game di room ini sudah dimulai." };
   }
   if (room.players.size < config.minPlayers) {
-    return { error: `Dibutuhkan minimal ${config.minPlayers} pemain.` };
+    return { error: `Dibutuhkan ${config.minPlayers} pemain untuk memulai.` };
   }
   if (Array.from(room.players.values()).some((player) => !player.ready)) {
     return { error: "Semua pemain harus Ready sebelum mulai." };
@@ -279,5 +363,6 @@ function start(socketId) {
 }
 
 module.exports = {
-  create, join, setReady, setCharacter, addBot, removeBot, start, removePlayer
+  create, join, rejoin, disconnect, finish, getSession, setReady, setCharacter, setSettings,
+  addBot, removeBot, start, removePlayer, removeById
 };

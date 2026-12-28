@@ -23,9 +23,9 @@ test("room baru punya host dan kode dengan panjang yang dikonfigurasi", () => {
 
 test("host bisa mengubah Ready dan hanya bisa memulai saat semua pemain Ready", () => {
   const room = createPlayer("host-start-test", "Host");
-  const guestIds = ["guest-start-one", "guest-start-two"];
+  const guestIds = ["one", "two", "three", "four", "five"].map((name) => `guest-start-${name}`);
 
-  assert.match(rooms.start("host-start-test").error, /minimal/);
+  assert.match(rooms.start("host-start-test").error, /Dibutuhkan 6 pemain/);
   assert.equal(rooms.setReady("host-start-test", false).state.players[0].ready, false);
   for (const [index, id] of guestIds.entries()) {
     assert.ok(rooms.join(id, `Pemain ${index}`, room.code).room);
@@ -100,11 +100,47 @@ test("hanya host yang mengatur bot, bot memenuhi syarat mulai, dan tidak pernah 
   assert.equal(rooms.removeBot("bot-host", bots[0].id).state.players.length, config.maxPlayers - 1);
 
   rooms.setReady("bot-guest", true);
+  assert.match(rooms.start("bot-host").error, /Dibutuhkan 6 pemain/);
+  rooms.addBot("bot-host");
   assert.ok(rooms.start("bot-host").room);
   assert.match(rooms.addBot("bot-host").error, /sudah dimulai/);
   assert.equal(rooms.removePlayer("bot-host").state.hostId, "bot-guest");
   assert.equal(rooms.removePlayer("bot-guest").state, null);
   assert.match(rooms.join("bot-late", "Telat", room.code).error, /tidak ditemukan/);
+});
+
+test("hanya host yang mengubah aturan room, dan hanya ke pilihan yang tersedia", () => {
+  const room = createPlayer("settings-host", "Host");
+  assert.ok(rooms.join("settings-guest", "Tamu", room.code).room);
+  const settings = { exploration: 90, discussion: 50, secretVoting: true };
+
+  assert.deepEqual(rooms.setSettings("settings-host", settings).state.settings, settings);
+  assert.match(rooms.setSettings("settings-guest", settings).error, /Hanya host/);
+  for (const wrong of [null, {}, { ...settings, exploration: 5 }, { ...settings, secretVoting: "ya" }]) {
+    assert.match(rooms.setSettings("settings-host", wrong).error, /tidak valid/);
+  }
+  rooms.removePlayer("settings-guest");
+  rooms.removePlayer("settings-host");
+});
+
+test("pemain yang putus saat bermain bisa masuk lagi ke slotnya dengan token", () => {
+  const { room, playerId, token } = rooms.create("rejoin-host", "Host");
+  for (let count = 1; count < config.maxPlayers; count += 1) {
+    rooms.addBot("rejoin-host");
+  }
+  assert.ok(rooms.start("rejoin-host").room);
+  assert.equal(JSON.stringify(room).includes(token), false);
+
+  assert.deepEqual(rooms.disconnect("rejoin-host"), { code: room.code, playerId, waiting: true });
+  assert.match(rooms.rejoin("rejoin-new", room.code, "salah").error, /tidak bisa/);
+  assert.match(rooms.rejoin("rejoin-new", room.code, undefined).error, /tidak bisa/);
+  assert.equal(rooms.rejoin("rejoin-new", room.code, token).playerId, playerId);
+
+  const after = rooms.finish(room.code).state;
+  assert.equal(after.started, false);
+  assert.equal(after.players.length, config.maxPlayers);
+  rooms.disconnect("rejoin-new");
+  assert.match(rooms.join("rejoin-late", "Telat", room.code).error, /tidak ditemukan/);
 });
 
 test("menolak nama kosong dan kode room tidak valid", () => {
