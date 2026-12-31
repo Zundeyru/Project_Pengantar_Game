@@ -42,10 +42,11 @@ function createApp({ config = defaultConfig, store }) {
 
   function isAllowed(request) {
     const { origin } = request.headers;
+    const listed = config.allowedOrigins.includes(origin);
     if (config.production) {
-      return origin === config.publicOrigin && isSecure(request);
+      return (listed || origin === config.publicOrigin) && isSecure(request);
     }
-    return Boolean(origin) && URL.canParse(origin) && new URL(origin).host === request.headers.host;
+    return listed || Boolean(origin) && URL.canParse(origin) && new URL(origin).host === request.headers.host;
   }
 
   const io = new Server(server, {

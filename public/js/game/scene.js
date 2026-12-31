@@ -1,5 +1,6 @@
 // Menggambar satu map berlapis dengan paralaks. Ukuran dan urutan layer dari assets/data/layer-map.json.
-const ASSETS = "/assets/";
+import { ASSETS } from "../paths.js";
+
 const FRAME_COUNT = 8;
 const NPC_FRAME = 512;
 const PLAYER_FRAME = 440;

@@ -5,14 +5,16 @@ export function show(context) {
   render(context);
 }
 
-export function render({ character, options, progress, onChange, onBuy, onBack }) {
+export function render({ character, options, progress, offline, onChange, onBuy, onBack }) {
   const screen = document.querySelector("#customize-screen");
   if (!options) {
     screen.querySelector("#customize-help").textContent = "Memuat pilihan karakter...";
     return;
   }
 
-  screen.querySelector("#customize-help").textContent = `Pilihanmu langsung tersimpan. Poinmu: ${progress.points}. Menangkan kasus untuk mendapat poin.`;
+  screen.querySelector("#customize-help").textContent = offline
+    ? "Belum tersambung ke server, jadi pilihanmu berlaku sampai halaman ditutup."
+    : `Pilihanmu langsung tersimpan. Poinmu: ${progress.points}. Menangkan kasus untuk mendapat poin.`;
   bindTabs(screen);
   renderCharacterEditor(
     screen.querySelector("#profile-customizer"),

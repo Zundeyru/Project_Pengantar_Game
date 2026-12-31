@@ -1,5 +1,6 @@
 import { createAccessorySvg, createCharacterSvg } from "./character.js";
 import { isUnlocked } from "./account.js";
+import { ASSETS } from "./paths.js";
 
 export function renderCharacterEditor(container, character, options, { progress, onChange, onBuy }) {
   const preview = container.querySelector(".character-preview");
@@ -97,7 +98,7 @@ function makeLock(needed) {
   const lock = document.createElement("span");
   lock.className = "choice-lock";
   const icon = document.createElement("img");
-  icon.src = "/assets/ui/ikon-putih/gembok.webp";
+  icon.src = `${ASSETS}ui/ikon-putih/gembok.webp`;
   icon.alt = "Terkunci";
   lock.append(icon, `${needed} poin`);
   return lock;

@@ -3,6 +3,7 @@ const RoomManager = require("../rooms/RoomManager");
 const Game = require("../game/Game");
 const config = require("../config");
 const { createListener } = require("./listener");
+const { publicConfig } = require("../public-config");
 
 function publishRoom(io, code, state) {
   if (state) {
@@ -60,16 +61,7 @@ function registerRoomHandlers(io, {
   io.on("connection", (socket) => {
     socket.data ||= {};
     const listen = createListener(socket, serverConfig.limits);
-    socket.emit("app:config", {
-      testMode: serverConfig.testMode,
-      allowBots: serverConfig.allowBots,
-      minPlayers: serverConfig.minPlayers,
-      maxPlayers: serverConfig.maxPlayers,
-      roomCodeLength: serverConfig.roomCodeLength,
-      playerNameMaxLength: serverConfig.playerNameMaxLength,
-      characterOptions: serverConfig.characterOptions,
-      defaultCharacter: serverConfig.defaultCharacter
-    });
+    socket.emit("app:config", publicConfig(serverConfig));
     accounts?.connect(socket);
     accounts?.register(socket, listen, () => Boolean(roomManager.getSession(socket.id)));
 

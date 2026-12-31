@@ -4,7 +4,10 @@
 //   speak("host") / hush()  suara bicara, berulang sampai hush(); musik mengecil selama itu
 //   setVolume("musik", 0.5)  kanal: utama, musik, efek
 // Musik dimuat saat pertama kali dipakai, efek pertandingan lewat preloadSounds(). Suara menyala setelah klik atau tombol pertama.
-const FOLDER = "/assets/audio/";
+import { BUILD } from "./build-info.js";
+import { ASSETS } from "./paths.js";
+
+const FOLDER = `${ASSETS}audio/`;
 const STORAGE_KEY = "murder-mystery.volume";
 const FADE = 1; // detik
 const DUCKED = 0.3;
@@ -38,8 +41,10 @@ export const SOUNDS = {
 };
 
 const query = new URLSearchParams(window.location.search);
-// ?audio=mp3 memaksa versi cadangan, untuk menguji.
-const extension = query.get("audio") !== "mp3" && new Audio().canPlayType('audio/ogg; codecs="opus"') ? ".ogg" : ".mp3";
+// ?audio=mp3 memaksa versi cadangan, untuk menguji. Build web statis tidak membawa MP3,
+// jadi browser tanpa Opus bermain tanpa suara (extension null).
+const fallback = BUILD.web ? null : ".mp3";
+const extension = query.get("audio") !== "mp3" && new Audio().canPlayType('audio/ogg; codecs="opus"') ? ".ogg" : fallback;
 // Halaman uji membuka enam klien sekaligus. Hanya klien pertama yang bersuara.
 const muted = Number(query.get("klien")) > 1;
 const volume = loadVolume();
@@ -94,6 +99,9 @@ function ramp(param, value, seconds) {
 
 // Browser baru mengizinkan suara setelah pemain menekan sesuatu.
 function unlock() {
+  if (!extension) {
+    return;
+  }
   if (!context) {
     context = new AudioContext();
     context.onstatechange = startMusic;
@@ -165,7 +173,7 @@ function loadFile(file) {
   if (!buffers.has(file)) {
     buffers.set(file, fetchSound(file + extension)
       // Browser yang salah mengaku bisa memutar Opus tetap mendapat MP3.
-      .catch((error) => (extension === ".mp3" ? Promise.reject(error) : fetchSound(`${file}.mp3`)))
+      .catch((error) => (!fallback || extension === fallback ? Promise.reject(error) : fetchSound(file + fallback)))
       .catch((error) => {
         console.error(`Suara ${file} tidak bisa dimuat.`, error);
         return null;

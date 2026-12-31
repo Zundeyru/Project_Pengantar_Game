@@ -10,7 +10,7 @@
   left: 50%;
   width: max(100vw, 177.78vh);
   aspect-ratio: 16 / 9;
-  background: url("/assets/ui/latar/latar-pilih-mode.webp") center / 100% 100%;
+  background: url("../assets/ui/latar/latar-pilih-mode.webp") center / 100% 100%;
   container-type: inline-size;
   transform: translate(-50%, -50%);
 }
@@ -398,7 +398,7 @@
     border: 0.4rem solid var(--line);
     border-radius: 1rem;
     aspect-ratio: 676 / 250;
-    background: url("/assets/ui/latar/latar-pilih-mode.webp") 13.7% 52.4% / 284%;
+    background: url("../assets/ui/latar/latar-pilih-mode.webp") 13.7% 52.4% / 284%;
   }
 
   .is-multiplayer .mode-art { background-position-x: 86.8%; }
@@ -457,7 +457,7 @@
 }
 
 .testmap-screen [aria-pressed="true"] {
-  border-image-source: url("/assets/ui/tombol/kosong-toska.webp");
+  border-image-source: url("../assets/ui/tombol/kosong-toska.webp");
 }
 
 #testmap-position {

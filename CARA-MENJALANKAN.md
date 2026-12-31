@@ -135,3 +135,24 @@ Pakai minimal dua jaringan (misalnya Wi-Fi kampus dan data seluler) dan campuran
 - [ ] Satu orang mengunci layar HP lebih dari 30 detik, lalu dianggap tersingkir.
 - [ ] Satu orang memuat ulang halaman di layar akhir, dan poinnya tidak bertambah dua kali.
 - [ ] Kode pemulihan dari laptop dipakai di HP.
+
+## Membuat zip web statis
+
+Untuk form pengumpulan karya atau hosting statis (tanpa server):
+
+```
+npm run build:web
+```
+
+Hasilnya `one-of-us-web.zip` dengan `index.html` di akarnya. Tutorial bisa dimainkan tanpa server. Supaya multiplayer ikut jalan, isi alamat servernya saat build (PowerShell):
+
+```
+$env:SERVER_URL = "https://alamat-server-game"
+npm run build:web
+```
+
+Lalu daftarkan alamat tempat zip itu dibuka di variabel `ALLOWED_ORIGINS` pada server, misalnya `ALLOWED_ORIGINS=https://situs-karya.com`. Kalau game dibuka di dalam iframe, yang didaftarkan adalah alamat iframe-nya. Alamatnya terlihat di alat pengembang browser (F12): ketik `origin` di Console dengan memilih konteks iframe itu.
+
+Musik diperkecil dengan [ffmpeg](https://ffmpeg.org/). Hasilnya disimpan di komputer, jadi ffmpeg hanya dibutuhkan saat pertama kali atau setelah musiknya berubah. Tanpa ffmpeg, build tetap jalan dengan musik asli dan zip-nya sekitar 6 MB lebih besar.
+
+Jangan membuka `index.html` dengan klik dua kali, karena browser memblokir modul JavaScript dari file lokal. Buka lewat server web.

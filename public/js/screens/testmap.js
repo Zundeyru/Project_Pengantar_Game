@@ -1,5 +1,6 @@
 import { characterTop, createCharacterMarkup, embedAccessory } from "../character.js";
 import { ACTOR_SIZE, createActorSheets, createScene, loadMapList } from "../game/scene.js";
+import { ASSETS } from "../paths.js";
 
 // Mode uji: menjelajahi semua map dan melihat tata letaknya. Berjalan di browser tanpa room.
 const REACH = 170;
@@ -168,7 +169,7 @@ function startSession({ character, options, onExit, onError }) {
     button.className = "map-card";
     button.dataset.map = map.id;
     const picture = document.createElement("img");
-    picture.src = `/assets/ui/pratinjau-map/${map.id}.webp`;
+    picture.src = `${ASSETS}ui/pratinjau-map/${map.id}.webp`;
     picture.alt = "";
     picture.loading = "lazy";
     const name = document.createElement("strong");

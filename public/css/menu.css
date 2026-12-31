@@ -6,7 +6,7 @@
   width: max(100vw, 177.78vh);
   overflow: hidden;
   aspect-ratio: 16 / 9;
-  background: url("/assets/ui/latar/latar-menu-tanpa-karakter.webp") center / 100% 100%;
+  background: url("../assets/ui/latar/latar-menu-tanpa-karakter.webp") center / 100% 100%;
   container-type: inline-size;
   transform: translate(-50%, -50%);
 }
@@ -30,7 +30,7 @@ body:not(:has(.scene-menu:not([hidden]))) .menu-stage {
 .menu-option {
   --glow: #f7cb45;
   --press: #f0a53a;
-  --sign: url("/assets/ui/papan-menu/kosong-kiri.webp");
+  --sign: url("../assets/ui/papan-menu/kosong-kiri.webp");
 
   position: relative;
   isolation: isolate;
@@ -39,19 +39,19 @@ body:not(:has(.scene-menu:not([hidden]))) .menu-stage {
 .menu-option[data-menu-action="play"] {
   --glow: #ff8f7d;
   --press: #e8604a;
-  --sign: url("/assets/ui/papan-menu/main.webp");
+  --sign: url("../assets/ui/papan-menu/main.webp");
 }
 
 .menu-option[data-menu-action="help"] {
   --glow: #7fe0d2;
   --press: #3fb3a6;
-  --sign: url("/assets/ui/papan-menu/cara-bermain.webp");
+  --sign: url("../assets/ui/papan-menu/cara-bermain.webp");
 }
 
 .menu-option[data-menu-action="settings"] {
   --glow: #c9b2f2;
   --press: #a88be0;
-  --sign: url("/assets/ui/papan-menu/pengaturan.webp");
+  --sign: url("../assets/ui/papan-menu/pengaturan.webp");
 }
 
 .menu-option::after {
@@ -213,7 +213,7 @@ body:not(:has(.scene-menu:not([hidden]))) .menu-stage {
 
 .chibi-body {
   inset: 0;
-  background: url("/assets/ui/latar/karakter-menu.webp") 0 0 / 600% 100%;
+  background: url("../assets/ui/latar/karakter-menu.webp") 0 0 / 600% 100%;
   transform-origin: 50% 97%;
   animation: chibi-breathe 1.5s var(--delay) ease-in-out infinite alternate;
 }

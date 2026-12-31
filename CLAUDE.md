@@ -39,6 +39,7 @@ referensi/
 tools/
   cek-path.js  cek-kasus.js  server-uji.js  uji-paralaks.html  uji-multiplayer.html  uji-layar-akhir.html  uji-sfx.html
   uji-keseimbangan.js (peluang menang tiap strategi)
+  build-web.js + zip.js (zip web statis, lihat **Build web statis**)
   pulihkan-backup.js (mengembalikan database progres dari backup)
   buat-sfx.py (pembuat 13 efek suara; butuh Python, numpy, scipy, ffmpeg)
 server/
@@ -139,12 +140,19 @@ Sumbernya bagian `aturan` di `docs/kasus-dan-item.json`. Angkanya di `server/con
 
 ## Produksi dan keamanan
 - `NODE_ENV=production` mematikan mode uji, rekan bot, tes map, dan akun per tab, serta memaksa HTTPS/WSS. Butuh `PUBLIC_ORIGIN`. Semua isian ada di `.env.example`.
-- Server berjalan di belakang proxy HTTPS milik hosting (`TRUST_PROXY` = jumlah proxy). WebSocket saja, tanpa polling; Origin lain ditolak.
+- Server berjalan di belakang proxy HTTPS milik hosting (`TRUST_PROXY` = jumlah proxy). WebSocket saja, tanpa polling. Origin selain `PUBLIC_ORIGIN` ditolak, kecuali yang didaftarkan di `ALLOWED_ORIGINS` (alamat lengkap, dipisah koma; `*` ditolak).
 - Hanya `public/` dan `assets/` yang disajikan. Jangan menaruh jawaban kasus di keduanya (dijaga `tests/security.test.js`).
 - Pesan baru dari browser wajib didaftarkan bentuknya di `server/socket/messages.js`; tanpa itu selalu ditolak. Batas ukuran dan frekuensi ada di `limits` di `server/config.js`.
 - Teks pemain ditampilkan lewat `textContent`. Jangan memakai `innerHTML`.
 - Galat di satu pertandingan hanya menutup pertandingan itu (`Game.run`), lalu room kembali ke lobi (`match:crashed`). Room kosong dihapus saat ditinggal dan disapu tiap menit.
 - Backup SQLite otomatis saat server menyala dan tiap 6 jam, 28 terakhir disimpan. Memulihkan: `node tools/pulihkan-backup.js`.
+
+## Build web statis
+- `npm run build:web` membuat `dist/` dan `one-of-us-web.zip` (keduanya tidak ikut git) untuk diunggah ke hosting statis atau form karya. `SERVER_URL` mengisi alamat server multiplayer; kosong berarti hanya tutorial. Alamat hosting statisnya harus didaftarkan di `ALLOWED_ORIGINS` milik server.
+- **Semua path relatif**: di JS pakai `ASSETS` dari `public/js/paths.js`, di CSS `../assets/`, di HTML `assets/`. Jangan menulis path berawalan `/` (dijaga `tests/build-web.test.js`).
+- `public/js/build-info.js` diganti saat build. `BUILD.web` menandai versi statis: tanpa Tes map, tanpa MP3 (browser tanpa Opus bermain tanpa suara), dan pilihan karakter dibawa dari `server/config.js`.
+- Hanya aset yang dirujuk yang ikut, lihat `usedAssets()` di `tools/build-web.js`. Path utuh ditemukan sendiri; path yang disusun lewat kode, dan map dengan suasana baru, harus ditambahkan di sana.
+- Musik diperkecil ke Opus 64 kbps dengan ffmpeg dan disimpan di `node_modules/.cache/`. File asli tidak diubah.
 
 ## UI (folder `assets/ui/`)
 - Resolusi desain **1920 × 1080**. Semua elemen WebP transparan di ukuran aslinya.

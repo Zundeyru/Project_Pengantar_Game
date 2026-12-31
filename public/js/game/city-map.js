@@ -1,4 +1,6 @@
 // Menu teleport: label area di gambar peta kota menjadi tombol. Letaknya persen dari gambar.
+import { ASSETS } from "../paths.js";
+
 const AREAS = [
   { map: "gang", name: "Gang Belakang", x: 36.7, y: 16.3, width: 12.6 },
   { map: "kafe-depan", name: "Kafe", x: 46.3, y: 17.8, width: 6.8 },
@@ -16,7 +18,7 @@ export const areaName = (mapId) => AREAS.find((area) => areaOf(area.map) === are
 
 export function renderCityMap(container, { mood, here, onChoose }) {
   const picture = document.createElement("img");
-  picture.src = `/assets/ui/peta-kota/${mood}.webp`;
+  picture.src = `${ASSETS}ui/peta-kota/${mood}.webp`;
   picture.alt = "";
   picture.width = 1920;
   picture.height = 1080;

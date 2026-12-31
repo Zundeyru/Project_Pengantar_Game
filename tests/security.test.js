@@ -94,6 +94,18 @@ test("koneksi WebSocket dari situs lain, tanpa Origin, atau tanpa HTTPS ditolak"
   assert.ok(await live.connect(null, { origin: "https://game.test", ...HTTPS }));
 });
 
+test("situs di daftar ALLOWED_ORIGINS boleh menyambung, situs lain tetap ditolak", async (t) => {
+  const allowedOrigins = ["https://karya.test"];
+  const local = await startServer(t, { allowedOrigins });
+  assert.ok(await local.connect(null, { origin: "https://karya.test" }));
+  await assert.rejects(local.connect(null, { origin: "https://karya.test.jahat.test" }));
+  const live = await startServer(t, { ...production, allowedOrigins });
+  assert.ok(await live.connect(null, { origin: "https://karya.test", ...HTTPS }));
+  await assert.rejects(live.connect(null, { origin: "https://karya.test" })); // tanpa HTTPS
+  await assert.rejects(live.connect(null, { origin: "https://lain.test", ...HTTPS }));
+  await assert.rejects(live.connect(null, { origin: "null", ...HTTPS }));
+});
+
 test("jumlah koneksi per jaringan dibatasi dan dihitung ulang setelah ada yang keluar", async (t) => {
   const { connect } = await startServer(t, { limits: { ...config.limits, connectionsPerIp: 2 } });
   const first = await connect();

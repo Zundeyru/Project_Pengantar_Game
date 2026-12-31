@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#2a2548">
     <title>One Of Us</title>
-    <link rel="icon" href="/assets/ui/ikon/mahkota.webp" type="image/webp">
-    <link rel="preload" href="/assets/ui/font/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/menu.css">
-    <link rel="stylesheet" href="/css/tutorial.css">
-    <link rel="stylesheet" href="/css/game.css">
-    <link rel="stylesheet" href="/css/ending.css">
+    <link rel="icon" href="assets/ui/ikon/mahkota.webp" type="image/webp">
+    <link rel="preload" href="assets/ui/font/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/tutorial.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/ending.css">
   </head>
   <body>
     <p id="notice" class="notice" role="status" aria-live="polite"></p>
@@ -20,28 +20,28 @@
 
     <main>
       <section id="start-screen" class="screen scene-menu start-screen" aria-labelledby="start-title">
-        <h1 id="start-title"><img src="/assets/ui/logo/logo-one-of-us.webp" alt="One Of Us" width="668" height="408"></h1>
+        <h1 id="start-title"><img src="assets/ui/logo/logo-one-of-us.webp" alt="One Of Us" width="668" height="408"></h1>
         <p class="start-prompt" aria-hidden="true">Tekan tombol apa saja</p>
         <span class="sr-only">Tekan tombol apa saja atau sentuh layar untuk mulai.</span>
       </section>
 
       <section id="menu-screen" class="screen scene-menu menu-screen" aria-labelledby="menu-title" hidden>
         <p id="menu-points" class="count-chip menu-points" title="Poin dari kemenangan">
-          <img src="/assets/ui/ikon/bintang.webp" alt="Poin"><span></span>
+          <img src="assets/ui/ikon/bintang.webp" alt="Poin"><span></span>
         </p>
-        <h1 id="menu-title"><img src="/assets/ui/logo/logo-one-of-us.webp" alt="One Of Us" width="668" height="408"></h1>
+        <h1 id="menu-title"><img src="assets/ui/logo/logo-one-of-us.webp" alt="One Of Us" width="668" height="408"></h1>
         <nav id="main-menu" class="main-menu" aria-label="Menu utama">
           <button class="menu-option is-selected" type="button" data-menu-action="play" aria-current="true">
-            <img src="/assets/ui/papan-menu/main.webp" alt="Main" width="572" height="180">
+            <img src="assets/ui/papan-menu/main.webp" alt="Main" width="572" height="180">
           </button>
           <button class="menu-option" type="button" data-menu-action="customize" aria-current="false">
             <span class="menu-sign">Kustomisasi</span>
           </button>
           <button class="menu-option" type="button" data-menu-action="help" aria-current="false">
-            <img src="/assets/ui/papan-menu/cara-bermain.webp" alt="Cara bermain" width="472" height="124">
+            <img src="assets/ui/papan-menu/cara-bermain.webp" alt="Cara bermain" width="472" height="124">
           </button>
           <button class="menu-option" type="button" data-menu-action="settings" aria-current="false">
-            <img src="/assets/ui/papan-menu/pengaturan.webp" alt="Pengaturan" width="452" height="124">
+            <img src="assets/ui/papan-menu/pengaturan.webp" alt="Pengaturan" width="452" height="124">
           </button>
         </nav>
         <button id="menu-credits" class="button button-white button-small" type="button">Kredit</button>
@@ -119,7 +119,7 @@
         </header>
         <div class="credits">
           <div class="credits-roll">
-            <h1 id="credits-title"><img src="/assets/ui/logo/logo-one-of-us.webp" alt="One Of Us" width="668" height="408"></h1>
+            <h1 id="credits-title"><img src="assets/ui/logo/logo-one-of-us.webp" alt="One Of Us" width="668" height="408"></h1>
             <h2>Dibuat oleh</h2>
             <ul>
               <li>Muhammad Iqbal Habibi</li>
@@ -197,7 +197,7 @@
 
         <div class="tutorial-top">
           <button id="tutorial-exit" class="icon-button" type="button" aria-label="Keluar tutorial">
-            <img src="/assets/ui/tombol/ikon-keluar.webp" alt="" width="100" height="100">
+            <img src="assets/ui/tombol/ikon-keluar.webp" alt="" width="100" height="100">
           </button>
           <div class="tutorial-task" aria-live="polite">
             <span id="tutorial-step"></span>
@@ -258,7 +258,7 @@
         </button>
         <div class="tutorial-top">
           <button id="testmap-exit" class="icon-button" type="button" aria-label="Keluar tes map">
-            <img src="/assets/ui/tombol/ikon-keluar.webp" alt="" width="100" height="100">
+            <img src="assets/ui/tombol/ikon-keluar.webp" alt="" width="100" height="100">
           </button>
           <div class="tutorial-task">
             <h1 id="testmap-title">Tes map</h1>
@@ -325,7 +325,7 @@
         <h1 id="lobby-title" class="sr-only">Ruang tunggu</h1>
         <header class="lobby-header">
           <button id="leave-button" class="icon-button" type="button" aria-label="Keluar room">
-            <img src="/assets/ui/tombol/ikon-keluar.webp" alt="" width="100" height="100">
+            <img src="assets/ui/tombol/ikon-keluar.webp" alt="" width="100" height="100">
           </button>
           <div class="room-code-block">
             <span>Kode room</span>
@@ -333,7 +333,7 @@
             <button id="copy-code" class="button button-white button-small" type="button">Salin</button>
           </div>
           <span class="count-chip">
-            <img src="/assets/ui/ikon-putih/pemain.webp" alt="Pemain"><span id="player-count"></span>
+            <img src="assets/ui/ikon-putih/pemain.webp" alt="Pemain"><span id="player-count"></span>
           </span>
         </header>
         <ul id="player-list" class="player-list" aria-live="polite"></ul>
@@ -387,7 +387,7 @@
         <div class="tutorial-top">
           <div class="game-side">
             <button id="game-exit" class="icon-button" type="button" aria-label="Keluar dari pertandingan">
-              <img src="/assets/ui/tombol/ikon-keluar.webp" alt="" width="100" height="100">
+              <img src="assets/ui/tombol/ikon-keluar.webp" alt="" width="100" height="100">
             </button>
             <ul id="game-clues" class="game-clues" aria-label="Keterangan terbaru"></ul>
           </div>
@@ -420,7 +420,7 @@
 
         <button id="game-kill" class="kill-button" type="button" aria-label="Bunuh (Q)" hidden>
           <kbd>Q</kbd>
-          <img src="/assets/item/mencurigakan/pisau-dapur-256.webp" alt="" width="256" height="256">
+          <img src="assets/item/mencurigakan/pisau-dapur-256.webp" alt="" width="256" height="256">
           <strong>Bunuh</strong>
           <span id="game-kill-time"></span>
         </button>
@@ -491,8 +491,8 @@
       </section>
     </main>
 
-    <script src="/socket.io/socket.io.js"></script>
-    <script src="/assets/karakter/pemain/karakter.js"></script>
-    <script type="module" src="/js/main.js"></script>
+    <script src="socket.io/socket.io.js"></script>
+    <script src="assets/karakter/pemain/karakter.js"></script>
+    <script type="module" src="js/main.js"></script>
   </body>
 </html>

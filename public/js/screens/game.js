@@ -10,6 +10,7 @@ import { LEAD_SECONDS, PART_SECONDS, loadCutscene } from "../game/cutscenes.js";
 import { hush, playMusic, playSound, preloadSounds, speak } from "../audio.js";
 import { renderVolume } from "../volume-panel.js";
 import { loadProgress } from "../account.js";
+import { ASSETS } from "../paths.js";
 import { showEnding } from "./ending.js";
 
 // Layar pertandingan. Server menentukan tahap, waktu, dan hasil lewat "match:state";
@@ -469,7 +470,7 @@ function startSession({ options, act, onNotice, onLeave, onLobby }) {
       const icons = make("span", "vote-items");
       icons.append(...target.opened.items.map((item) => {
         const icon = document.createElement("img");
-        icon.src = `/assets/${items.get(item).ikon}`;
+        icon.src = ASSETS + items.get(item).ikon;
         icon.alt = items.get(item).nama;
         icon.title = items.get(item).nama;
         return icon;
@@ -735,7 +736,7 @@ function startSession({ options, act, onNotice, onLeave, onLobby }) {
     const item = items.get(id);
     itemReturn = overlay === "notebook" ? "notebook" : null;
     shownItem = id;
-    element("item-picture").src = `/assets/${item.ikonBesar}`;
+    element("item-picture").src = ASSETS + item.ikonBesar;
     element("item-name").textContent = item.nama;
     element("item-trait").textContent = item.ciri || "Barang biasa yang aman.";
     element("item-hold").hidden = !walkingPhase() || !state.me.alive || !state.me.bag.includes(id);

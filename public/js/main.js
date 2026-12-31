@@ -14,10 +14,15 @@ import "./motion.js";
 import { createMenuStage } from "./menu-stage.js";
 import { createRouter } from "./core/router.js";
 import { hush, playMusic, playSound } from "./audio.js";
+import { BUILD } from "./build-info.js";
 import { TAB, dropToken, loadProgress, loadToken, saveProgress, saveToken } from "./account.js";
 
 // Token dikirim saat menyambung, bukan lewat alamat, supaya tidak tercatat di log mana pun.
-const socket = window.io({ transports: ["websocket"], auth: (send) => send({ token: loadToken() }) });
+// Build web statis tanpa SERVER_URL tidak punya server, jadi soketnya tidak pernah disambungkan.
+const hasServer = !BUILD.web || Boolean(BUILD.serverUrl);
+const socket = window.io(BUILD.serverUrl || undefined, {
+  transports: ["websocket"], autoConnect: hasServer, auth: (send) => send({ token: loadToken() })
+});
 const notice = document.querySelector("#notice");
 // Layar lain memakai menu-1. Musik pertandingan diatur screens/game.js menurut tahapnya.
 const SCREEN_MUSIC = {
@@ -42,9 +47,11 @@ const router = createRouter({
     playMusic(SCREEN_MUSIC[name] || "menu-1");
   }
 });
+const SERVER_WAIT = 10_000; // milidetik
 const RECONNECTING = "Koneksi terputus. Menyambungkan lagi, slotmu disimpan 30 detik.";
 let currentRoom = null;
-let appConfig = null;
+let appConfig = BUILD.config; // diganti kiriman server begitu tersambung
+let reaching = false; // sedang menunggu server multiplayer
 // Kunci untuk masuk lagi kalau koneksi putus atau halaman dimuat ulang saat bermain.
 // Halaman uji membuka enam klien sekaligus, jadi tiap klien punya kunci sendiri.
 const SEAT_KEY = `murder-mystery.seat${TAB}`;
@@ -72,6 +79,7 @@ function menuActions() {
     onCustomize: () => router.show("customize", customizeContext()),
     onHelp: () => router.show("help", { onBack: () => router.back() }),
     onSettings: () => router.show("settings", {
+      hasServer,
       hasCode: loadProgress().hasRecoveryCode,
       onCreateCode: () => ask("account:recovery-code"),
       onRecover: recoverProgress,
@@ -84,10 +92,48 @@ function menuActions() {
 function modeActions() {
   return {
     onTutorial: () => enterWorld("tutorial"),
-    onTestMap: appConfig && !appConfig.allowBots ? null : () => enterWorld("testmap"),
-    onMultiplayer: () => router.show("home", homeContext()),
-    onBack: () => router.back()
+    onTestMap: BUILD.web || (appConfig && !appConfig.allowBots) ? null : () => enterWorld("testmap"),
+    onMultiplayer: openMultiplayer,
+    onBack: () => {
+      showNotice("");
+      router.back();
+    }
   };
+}
+
+// Di build web statis servernya bisa tidak ada, mati, atau butuh beberapa detik untuk bangun.
+async function openMultiplayer() {
+  if (!BUILD.web || socket.connected) {
+    router.show("home", homeContext());
+    return;
+  }
+  if (!hasServer) {
+    showNotice("Multiplayer tidak tersedia di versi ini. Tutorial tetap bisa dimainkan.");
+    return;
+  }
+  if (reaching) {
+    return;
+  }
+  reaching = true;
+  showNotice("Menghubungi server multiplayer...");
+  const connected = await new Promise((resolve) => {
+    const finish = () => {
+      clearTimeout(timer);
+      socket.off("connect", finish);
+      resolve(socket.connected);
+    };
+    const timer = setTimeout(finish, SERVER_WAIT);
+    socket.on("connect", finish);
+  });
+  reaching = false;
+  if (router.current() !== "mode") {
+    return;
+  }
+  if (connected) {
+    router.show("home", homeContext());
+  } else {
+    showNotice("Server multiplayer sedang tidak bisa dihubungi. Coba lagi nanti. Tutorial tetap bisa dimainkan.");
+  }
 }
 
 // Tutorial dan tes map berjalan di browser, tetapi memakai pilihan karakter dari server.
@@ -102,7 +148,7 @@ function enterWorld(screen) {
     onExit: () => router.back(),
     onMultiplayer: () => {
       router.back();
-      router.show("home", homeContext());
+      openMultiplayer();
     },
     onError: showNotice
   });
@@ -120,7 +166,14 @@ function customizeContext() {
     character: loadProgress().character || appConfig?.defaultCharacter,
     options: appConfig?.characterOptions,
     progress: loadProgress(),
-    onChange: (character) => request("player:customize", { character }),
+    offline: BUILD.web && !socket.connected,
+    onChange: (character) => {
+      if (BUILD.web && !socket.connected) {
+        saveProgress({ ...loadProgress(), character });
+        return;
+      }
+      request("player:customize", { character });
+    },
     onBuy: async (character) => {
       const { ok } = await request("account:buy", { id: character.accessory });
       if (ok) {
@@ -270,7 +323,9 @@ window.addEventListener("pagehide", () => {
 window.addEventListener("pageshow", (event) => {
   if (event.persisted) {
     showStartPrompt();
-    socket.connect();
+    if (hasServer) {
+      socket.connect();
+    }
   }
 });
 

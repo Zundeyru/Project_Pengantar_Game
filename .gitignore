@@ -2,6 +2,10 @@
 node_modules/.cache/
 npm-debug.log*
 
+# Hasil npm run build:web
+/dist/
+/one-of-us-web.zip
+
 # Progres pemain dan rahasia server
 /data/
 *.db

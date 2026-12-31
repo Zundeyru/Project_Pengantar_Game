@@ -1,5 +1,7 @@
 // Avatar memakai penggambar bersama di assets/karakter/pemain/karakter.js (window.Karakter).
 // Bagian ini hanya menerjemahkan pilihan dari server ke gaya karakter tersebut.
+import { ASSETS } from "./paths.js";
+
 const EXPRESSIONS = {
   round: { mata: "bulat", mulut: "senyum" },
   line: { mata: "ngantuk", mulut: "datar" },
@@ -36,7 +38,7 @@ function accessoryMarkup(id) {
 }
 
 function imagePath(id) {
-  return `/assets/karakter/aksesori/${IMAGE_ACCESSORIES[id]}.webp`;
+  return `${ASSETS}karakter/aksesori/${IMAGE_ACCESSORIES[id]}.webp`;
 }
 
 // SVG yang dijadikan gambar kanvas tidak boleh memuat file luar, jadi gambarnya disisipkan dulu.

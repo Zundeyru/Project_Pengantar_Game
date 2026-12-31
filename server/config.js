@@ -13,6 +13,9 @@ module.exports = Object.freeze({
   allowBots: !production,
   port: Number(env.PORT) || 3000,
   publicOrigin: (env.PUBLIC_ORIGIN || "").replace(/\/+$/, ""),
+  // Situs lain yang boleh menyambung, misalnya hosting build web statis. Dicek satu per satu, tanpa pola.
+  allowedOrigins: Object.freeze((env.ALLOWED_ORIGINS || "").split(",")
+    .map((origin) => origin.trim().replace(/\/+$/, "")).filter(Boolean)),
   trustProxy: Number(env.TRUST_PROXY ?? (production ? 1 : 0)), // jumlah proxy di depan server
   dbPath,
   backup: Object.freeze({

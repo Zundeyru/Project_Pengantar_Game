@@ -1,8 +1,10 @@
 // Daftar 36 item dari assets/data/item.json: nama, ciri, ikon 256, dan ikon besar 512.
+import { ASSETS } from "../paths.js";
+
 let itemsPromise = null;
 
 export function loadItems() {
-  itemsPromise ||= fetch("/assets/data/item.json").then(async (response) => {
+  itemsPromise ||= fetch(`${ASSETS}data/item.json`).then(async (response) => {
     if (!response.ok) {
       throw new Error(`Daftar item tidak bisa dimuat (${response.status}).`);
     }
@@ -19,7 +21,7 @@ export function makeItemButton(item, onClick) {
   button.type = "button";
   button.className = "item-button";
   const picture = document.createElement("img");
-  picture.src = `/assets/${item.ikon}`;
+  picture.src = ASSETS + item.ikon;
   picture.alt = "";
   picture.width = 256;
   picture.height = 256;

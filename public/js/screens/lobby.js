@@ -1,4 +1,5 @@
 import { createCharacterSvg } from "../character.js";
+import { ASSETS } from "../paths.js";
 
 export function show({ room, selfId, config, actions }) {
   document.querySelector("#lobby-screen").hidden = false;
@@ -80,7 +81,7 @@ function renderLobby(room, selfId, config, actions) {
     slot.classList.toggle("is-self", player.id === selfId);
     if (player.isHost) {
       const crown = document.createElement("img");
-      crown.src = "/assets/ui/ikon/mahkota.webp";
+      crown.src = `${ASSETS}ui/ikon/mahkota.webp`;
       crown.alt = "Host";
       slot.firstElementChild.prepend(crown);
     }
@@ -106,7 +107,7 @@ function renderLobby(room, selfId, config, actions) {
     slot.classList.add("is-empty");
     const image = document.createElement("img");
     image.className = "empty-slot";
-    image.src = "/assets/ui/kendali/slot-kosong.webp";
+    image.src = `${ASSETS}ui/kendali/slot-kosong.webp`;
     image.alt = "";
     slot.append(image);
     playerList.append(slot);

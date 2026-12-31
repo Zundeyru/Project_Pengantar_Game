@@ -13,6 +13,13 @@ if (config.production && !/^https:\/\/[^/]+$/.test(config.publicOrigin)) {
   stop("PUBLIC_ORIGIN wajib diisi di produksi, contoh: https://game.example.com (tanpa garis miring di akhir).");
 }
 
+// Alamat lengkap saja, jadi "*" dan "null" (iframe tanpa allow-same-origin) tidak pernah lolos.
+const badOrigin = config.allowedOrigins.find((origin) =>
+  !/^https?:\/\/[^*]+$/.test(origin) || !URL.canParse(origin) || new URL(origin).origin !== origin);
+if (badOrigin) {
+  stop(`ALLOWED_ORIGINS berisi "${badOrigin}". Isi dengan alamat lengkap dipisah koma, contoh: https://situs-a.com,https://situs-b.com`);
+}
+
 let store;
 try {
   store = new ProgressStore(config.dbPath);

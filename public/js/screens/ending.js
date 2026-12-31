@@ -3,6 +3,7 @@ import { INTRO_SECONDS, SCREENS, createEndingStage, screenFor } from "../game/en
 import { playSound } from "../audio.js";
 import { isMotionReduced } from "../motion.js";
 import { isUnlocked } from "../account.js";
+import { ASSETS } from "../paths.js";
 
 const PANEL_SLIDE = 0.7; // detik
 const COUNT_SECONDS = 1.4;
@@ -50,7 +51,7 @@ export function showEnding(container, { state, options, items, progress, onLobby
     viewerId: me.id,
     players,
     impostorId: ending.impostorId,
-    weapon: `/assets/${weapon.ikon}`,
+    weapon: ASSETS + weapon.ikon,
     victimName: ending.victim,
     options,
     reduced
@@ -82,7 +83,7 @@ export function showEnding(container, { state, options, items, progress, onLobby
     const who = make("figure");
     who.append(createCharacterSvg(impostor.character, options), make("figcaption", "", `Impostor: ${impostor.name}${impostor.id === me.id ? " (kamu)" : ""}`));
     const picture = document.createElement("img");
-    picture.src = `/assets/${weapon.ikonBesar}`;
+    picture.src = ASSETS + weapon.ikonBesar;
     picture.alt = "";
     const what = make("figure");
     what.append(picture, make("figcaption", "", `Alat: ${weapon.nama}`));

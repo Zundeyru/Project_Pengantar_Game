@@ -3,7 +3,7 @@ import { isMotionReduced, setMotionReduced } from "../motion.js";
 
 let current = {};
 
-export function show({ onBack, hasCode, onCreateCode, onRecover }) {
+export function show({ onBack, hasServer, hasCode, onCreateCode, onRecover }) {
   current = { onCreateCode, onRecover };
   document.querySelector("#settings-screen").hidden = false;
   document.querySelector("#settings-back").onclick = onBack;
@@ -11,6 +11,7 @@ export function show({ onBack, hasCode, onCreateCode, onRecover }) {
   const motion = document.querySelector("#settings-motion");
   motion.checked = isMotionReduced();
   motion.onchange = () => setMotionReduced(motion.checked);
+  document.querySelector(".progress-panel").hidden = !hasServer;
   showProgress(hasCode);
 }
 

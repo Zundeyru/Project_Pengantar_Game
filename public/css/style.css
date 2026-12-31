@@ -1,20 +1,20 @@
 @font-face {
   font-family: "Lilita One";
-  src: url("/assets/ui/font/lilita-one-latin-400-normal.woff2") format("woff2");
+  src: url("../assets/ui/font/lilita-one-latin-400-normal.woff2") format("woff2");
   font-display: swap;
 }
 
 @font-face {
   font-family: Rubik;
   font-weight: 500;
-  src: url("/assets/ui/font/rubik-latin-500-normal.woff2") format("woff2");
+  src: url("../assets/ui/font/rubik-latin-500-normal.woff2") format("woff2");
   font-display: swap;
 }
 
 @font-face {
   font-family: Rubik;
   font-weight: 700;
-  src: url("/assets/ui/font/rubik-latin-700-normal.woff2") format("woff2");
+  src: url("../assets/ui/font/rubik-latin-700-normal.woff2") format("woff2");
   font-display: swap;
 }
 
@@ -118,10 +118,10 @@ button:disabled {
   background: var(--night) center / cover no-repeat;
 }
 
-.scene-desk { background-image: url("/assets/ui/latar/latar-meja.webp"); }
-.scene-counter { background-image: url("/assets/ui/latar/latar-loket-online.webp"); }
-.scene-room { background-image: url("/assets/ui/latar/latar-room.webp"); }
-.scene-dressing { background-image: url("/assets/ui/latar/latar-ruang-ganti.webp"); }
+.scene-desk { background-image: url("../assets/ui/latar/latar-meja.webp"); }
+.scene-counter { background-image: url("../assets/ui/latar/latar-loket-online.webp"); }
+.scene-room { background-image: url("../assets/ui/latar/latar-room.webp"); }
+.scene-dressing { background-image: url("../assets/ui/latar/latar-ruang-ganti.webp"); }
 
 .is-centered {
   align-items: center;
@@ -151,15 +151,15 @@ button:disabled {
   min-height: 6.25rem;
   padding: 0 1rem;
   border: 2rem solid transparent;
-  border-image: url("/assets/ui/tombol/kosong-kuning.webp") 32 fill stretch;
+  border-image: url("../assets/ui/tombol/kosong-kuning.webp") 32 fill stretch;
   background: none;
   font: 400 2.1rem/2rem var(--title-font);
   white-space: nowrap;
 }
 
-.button-white { border-image-source: url("/assets/ui/tombol/kosong-putih.webp"); }
-.button-red { border-image-source: url("/assets/ui/tombol/kosong-tomat.webp"); }
-.button-teal { border-image-source: url("/assets/ui/tombol/kosong-toska.webp"); }
+.button-white { border-image-source: url("../assets/ui/tombol/kosong-putih.webp"); }
+.button-red { border-image-source: url("../assets/ui/tombol/kosong-tomat.webp"); }
+.button-teal { border-image-source: url("../assets/ui/tombol/kosong-toska.webp"); }
 
 .button:not(:disabled):hover {
   filter: brightness(1.06);
@@ -170,7 +170,7 @@ button:disabled {
 }
 
 .button:disabled {
-  border-image: url("/assets/ui/tombol/kosong-besar-mati.webp") 40 fill stretch;
+  border-image: url("../assets/ui/tombol/kosong-besar-mati.webp") 40 fill stretch;
   color: #5d566b;
 }
 
@@ -183,7 +183,7 @@ button:disabled {
   width: 2rem;
   height: 2rem;
   margin-right: 0.8rem;
-  background: url("/assets/ui/ikon/kembali.webp") center / contain no-repeat;
+  background: url("../assets/ui/ikon/kembali.webp") center / contain no-repeat;
   content: "";
   vertical-align: middle;
 }
@@ -219,11 +219,18 @@ button:disabled {
   font-weight: 700;
   text-align: center;
   transform: translateX(-50%);
+  pointer-events: none; /* tidak menghalangi tombol di bawahnya */
 }
 
 body:has(#game-screen:not([hidden])) .notice {
   top: 0.5rem;
   padding-block: 0.5rem;
+}
+
+/* Di layar pilih mode, bagian atas berisi papan nama. */
+body:has(#mode-screen:not([hidden])) .notice {
+  top: auto;
+  bottom: 2rem;
 }
 
 .notice:empty {
@@ -288,7 +295,7 @@ body:has(#game-screen:not([hidden])) .notice {
   height: 7.75rem;
   place-items: center;
   padding: 0 3rem 0.8rem 2rem;
-  background: url("/assets/ui/papan-menu/kosong-kiri.webp") center / 100% 100% no-repeat;
+  background: url("../assets/ui/papan-menu/kosong-kiri.webp") center / 100% 100% no-repeat;
   font: 400 2.85rem/1 var(--title-font);
 }
 
@@ -376,7 +383,7 @@ kbd + kbd {
   gap: 1.8rem;
   padding: 2.5rem;
   border: 2.5rem solid transparent;
-  border-image: url("/assets/ui/panel/panel-popup.webp") 40 fill stretch;
+  border-image: url("../assets/ui/panel/panel-popup.webp") 40 fill stretch;
   text-align: center;
 }
 
@@ -404,7 +411,7 @@ kbd + kbd {
   min-height: 5.4rem;
   padding: 0 1rem;
   border: 1.2rem solid transparent;
-  border-image: url("/assets/ui/panel/isian.webp") 24 fill stretch;
+  border-image: url("../assets/ui/panel/isian.webp") 24 fill stretch;
   background: none;
   font-weight: 700;
 }
@@ -421,7 +428,7 @@ kbd + kbd {
   width: 69.25rem;
   height: 34.25rem;
   grid-template-columns: 76.5% 1fr;
-  background: url("/assets/ui/panel/tiket-gabung.webp") center / 100% 100% no-repeat;
+  background: url("../assets/ui/panel/tiket-gabung.webp") center / 100% 100% no-repeat;
 }
 
 .ticket-main {
@@ -464,7 +471,7 @@ kbd + kbd {
   width: 7rem;
   height: 8.25rem;
   place-items: center;
-  background: url("/assets/ui/panel/kotak-kode.webp") center / 100% 100% no-repeat;
+  background: url("../assets/ui/panel/kotak-kode.webp") center / 100% 100% no-repeat;
   font: 400 4rem/1 var(--title-font);
 }
 
@@ -629,7 +636,7 @@ kbd + kbd {
   height: 2.8rem;
   border: 0.3rem solid var(--line);
   border-radius: 50%;
-  background: var(--teal) url("/assets/ui/ikon/centang.webp") center / 65% no-repeat;
+  background: var(--teal) url("../assets/ui/ikon/centang.webp") center / 65% no-repeat;
   content: "";
 }
 
@@ -976,7 +983,7 @@ kbd + kbd {
     height: auto;
     grid-template-columns: 1fr;
     border: 2.5rem solid transparent;
-    border-image: url("/assets/ui/panel/panel-popup.webp") 40 fill stretch;
+    border-image: url("../assets/ui/panel/panel-popup.webp") 40 fill stretch;
     background: none;
   }
 
@@ -1110,11 +1117,11 @@ kbd + kbd {
   border-radius: 2.3rem;
   margin: 0;
   appearance: none;
-  background: url("/assets/ui/kendali/saklar-mati.webp") center / 100% 100%;
+  background: url("../assets/ui/kendali/saklar-mati.webp") center / 100% 100%;
   cursor: pointer;
 }
 
-.switch input:checked { background-image: url("/assets/ui/kendali/saklar-nyala.webp"); }
+.switch input:checked { background-image: url("../assets/ui/kendali/saklar-nyala.webp"); }
 
 /* Kode pemulihan */
 .progress-panel {
@@ -1125,6 +1132,7 @@ kbd + kbd {
   font-size: 1.5rem;
 }
 
+.progress-panel[hidden] { display: none; }
 .progress-panel h2 { font-size: 2.4rem; }
 
 .button-row {

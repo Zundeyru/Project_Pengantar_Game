@@ -9,6 +9,7 @@
   },
   "scripts": {
     "start": "node server/index.js",
+    "build:web": "node tools/build-web.js",
     "test": "node --test"
   },
   "dependencies": {
